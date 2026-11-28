@@ -5,18 +5,25 @@ static void centre_line(int y,const felucca_font_t *font,const char *label,uint1
     cv_text((240-text_w(font,label))/2,y,font,label,color);
 }
 
-static void opening_title(void)
+static void opening_title(int y)
 {
     cv_begin(240,28,OCEAN);
     centre_line(0,&FONT_M,"SEAMONSTER CHOIR",FOAM);
-    cv_blit(0,0);
+    cv_blit(0,y);
+}
+
+/* The platform calls this before the audio engine and the first portrait. */
+void app_splash(void)
+{
+    lcd_fill(0,0,240,240,OCEAN);
+    opening_title(109);
 }
 
 static void cast_card(int beat)
 {
     static const uint8_t cast[]={2,5,9};
     int id=cast[beat];
-    opening_title(); unpack_portrait(id);
+    opening_title(0); unpack_portrait(id);
     lcd_sync(); lcd_blit(36,30,TILE,TILE,portrait); lcd_sync();
     cv_begin(240,41,OCEAN);
     centre_line(1,&FONT_B,creatures[id].name,TIDE);
@@ -33,9 +40,9 @@ static const struct credit_line credits[CREDIT_PAGES][3]={
 
 static void credit_card(int page,int at_boot)
 {
-    opening_title();
+    opening_title(0);
     cv_begin(240,24,OCEAN);
-    centre_line(0,&FONT_T,"CREDITS   /   2.7.1",TIDE);
+    centre_line(0,&FONT_T,"CREDITS   /   " APP_VERSION,TIDE);
     cv_blit(0,31);
     for(int i=0;i<3;i++) {
         cv_begin(240,48,OCEAN);

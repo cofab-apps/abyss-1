@@ -1,7 +1,39 @@
 // Observe the shipped app's first LCD, its natural exit, four DAC notes and credits controls.
 import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
 import {readFileSync,writeFileSync} from 'node:fs';
 import {join} from 'node:path';
+
+// Read the first stable title before the DAC starts. Rendering a full audio block
+// with the usual instruction budget can jump directly to the first portrait.
+export function capturePowerOnTitle({boot, chip, screen, shots}) {
+    boot(undefined, undefined, false);
+    let lastRevision = -1;
+    let settled = 0;
+    for (let step = 0; step < 3000; step++) {
+        chip.fm1_render(128, 60000);
+        assert.equal(chip.fm1_halted(), 0);
+        const revision = chip.fm1_lcd_revision();
+        settled = revision === lastRevision ? settled + 1 : 0;
+        lastRevision = revision;
+        if (!revision || settled !== 3) continue;
+        const frame = screen();
+        const background = frame[0];
+        let left = 240, right = -1, top = 240, bottom = -1;
+        for (let y = 0; y < 240; y++) {
+            for (let x = 0; x < 240; x++) {
+                if (frame[y * 240 + x] === background) continue;
+                left = Math.min(left, x); right = Math.max(right, x);
+                top = Math.min(top, y); bottom = Math.max(bottom, y);
+            }
+        }
+        if (right < left) continue;
+        assert.ok(top > 60 && bottom < 175, 'expected the power-on title before any portrait');
+        shots('power-on');
+        return {leftMargin: left, rightMargin: 239 - right, top, bottom};
+    }
+    assert.fail('cold boot did not show a title');
+}
 
 export function checkOpening({boot,chip,run,enc,btn,shots,screen,out,movieStart,movieEnd,hash,flashPart,clock}) {
     const gold=(31<<11)|(50<<5)|12;
@@ -15,7 +47,15 @@ export function checkOpening({boot,chip,run,enc,btn,shots,screen,out,movieStart,
     const key=(id,on)=>chip.fm1_key(id,Number(on));
     const openCredits=()=>{key(7,true);run(30);btn(3);key(7,false);run(35);};
     const flash=()=>Buffer.from(new Uint8Array(chip.memory.buffer,chip.fm1_flash(),chip.fm1_flash_len()).slice());
+    const powerOn = capturePowerOnTitle({boot, chip, screen, shots});
+    assert.ok(Math.min(powerOn.leftMargin, powerOn.rightMargin) >= 16,
+        'power-on title reaches an LCD edge: ' + JSON.stringify(powerOn));
+    const powerOnLine = pixels(109,27);
     freshOpening();run(2);const title=pixels(0,27);shots('opening-hydra');
+    // The complete lettering was reviewed on the 2.7.1 Hydra frame.
+    const reviewedTitle = 'e1060bdbace1ce57273cf1df6a7dec6e46572b91c73303e7f269da21ea5c8a25';
+    assert.equal(createHash('sha256').update(title).digest('hex'), reviewedTitle);
+    assert.ok(title.equals(powerOnLine), 'splash must draw the complete reviewed title');
     const start=chip.fm1_ms(),starved=chip.fm1_starved();
     movieStart('opening');const dac=[];let duration=0;
     const cues=[[1000,'opening-ness'],[1950,'opening-bloop'],[2900,'opening-credit']];
@@ -44,6 +84,10 @@ export function checkOpening({boot,chip,run,enc,btn,shots,screen,out,movieStart,
     run(2050);assert.ok(pixels(31,175).equals(page1),'credits stay open for reading');
     btn(3);const page2=pixels(31,175);shots('credits-art');enc(0,1);
     const page3=pixels(31,175);shots('credits-tools');assert.notDeepEqual(page2,page1);assert.notDeepEqual(page3,page2);
+    for (const card of ['opening-ness','opening-bloop','opening-credit','credits-maker','credits-art','credits-tools']) {
+        const nativeHeader = readFileSync(join(out,card+'.rgb')).subarray(0,27*480);
+        assert.ok(nativeHeader.equals(title), 'incomplete title on '+card);
+    }
     enc(0,1);assert.ok(pixels(31,175).equals(page1),'wrap forward');enc(0,-1);assert.ok(pixels(31,175).equals(page3),'wrap backward');
     btn(8);assert.ok(pixels(0,193).equals(restored),'HOME returns to same portrait');assert.ok(flash().equals(initialFlash),'credits did not write flash');
     enc(0,3);run(680);const ness=pixels(0,193);openCredits();key(16,true);const manualExitRms=run(80);key(16,false);run(500);
@@ -52,6 +96,6 @@ export function checkOpening({boot,chip,run,enc,btn,shots,screen,out,movieStart,
     freshOpening();run(45);key(16,true);const skipRms=run(110);assert.ok(skipRms>.005);
     assert.notDeepEqual(pixels(0,27),title);key(16,false);run(600);assert.ok(run(50)<.0001);
     writeFileSync(join(out,'opening.json'),JSON.stringify({firmwareSha256:hash,flashPart,clock,
-        visibleMs:duration,missedDacRefills:missed,motif,manualExitRms,earlyKeyRms:skipRms,
+        powerOn,visibleMs:duration,missedDacRefills:missed,motif,manualExitRms,earlyKeyRms:skipRms,
         creditsPages:3,unchangedFlash:true},null,2)+'\n');
 }

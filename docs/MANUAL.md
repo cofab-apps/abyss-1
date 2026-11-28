@@ -1,8 +1,8 @@
-# Seamonster Choir 2.7.1 User Manual
+# Seamonster Choir 2.7.2 User Manual
 
-**Illustrated guide to the 2.7.1 beta for the M-VAVE FM-1.** The five-second opening leads to Hydra’s large portrait. Tap **GLO**, then follow the lit white keys at your own pace. To bring a second monster into the music, tap **GLO** to leave the trail and try [Call & Answer](#trade-calls).
+**Illustrated guide to the 2.7.2 beta for the M-VAVE FM-1.** The five-second opening leads to Hydra’s large portrait. Tap **GLO**, then follow the lit white keys at your own pace. To bring a second monster into the music, tap **GLO** to leave the trail and try [Call & Answer](#trade-calls).
 
-[ABYSS-1 project page, player and firmware](../README.md) · [Button map and combinations](#button-map-and-combinations) · [2.7.1 feature definition](FEATURES.md) · [2.7.1 release notes](MONSTER-KEYS.md#opening-and-credits-beta-271)
+[ABYSS-1 project page, player and firmware](../README.md) · [Button map and combinations](#button-map-and-combinations) · [2.7.2 feature definition](FEATURES.md) · [2.7.2 release notes](MONSTER-KEYS.md#power-on-title-fix-beta-272)
 
 **SELECT** is the rotary knob beside MASTER. **SEL** is a separate button on the right, labeled **SCL** on the simulator. **PLAY** means the physical **PLAY/STOP** button. In this guide, count **white keys** along the long bottom row of 16, starting at the left. The shorter raised keys above them are separate expressive keys.
 
@@ -20,13 +20,17 @@
 | Make a loop and arrange three songs | [Loop a phrase](#loop-a-phrase) · [Put three songs in shells](#put-three-songs-in-shells) |
 | Work out why a control did something unexpected | [Controls by screen](#controls-by-screen) · [Troubleshooting](#when-something-sounds-wrong) |
 
-The opening and credits illustrations were captured from the 2.7.1 package in the FM-1 simulator. The other illustrated controls retain their 2.7.0 captures. Physical testing of 2.7.1 is pending.
+The opening and credits illustrations were captured from the 2.7.2 package in the FM-1 simulator. The other illustrated controls retain their 2.7.0 captures. Physical testing of 2.7.2 is pending.
 
 ## Opening and credits
 
+Switch on the FM-1. **SEAMONSTER CHOIR** appears on one line in the middle of the dark screen, with room on both sides. The first monster appears automatically.
+
+![The complete name centered on the first 240 × 240 FM-1 screen, before the first portrait.](../evidence/choir/2.7.2/power-on.png)
+
 When the first portrait appears, listen for **D, F, A, high D**. Hydra, Loch Ness and The Bloop appear in time with the first three notes. The last note introduces **Created by Gabor Varga**. After five seconds the normal Hydra portrait appears, ready for play. MASTER controls the opening volume. Press a piano key during the opening to skip ahead and sound that note immediately.
 
-![Opening portraits and creator card captured on the native LCD.](../evidence/choir/2.7.1/opening.png)
+![Opening portraits and creator card captured on the native LCD.](../evidence/choir/2.7.2/opening.png)
 
 **Read at your own pace.** From any solo portrait, with the piano keys up and the solo recorder idle, hold the **GLO panel button** and tap **SEL**. Release GLO. The simulator labels SEL **SCL**. The credits stay open and silent until you leave.
 
@@ -37,9 +41,9 @@ When the first portrait appears, listen for **D, F, A, high D**. Hydra, Loch Nes
 | Tap HOME | Return to the portrait you opened the credits from. |
 | Press a piano key | Return to that monster and play the note immediately. |
 
-![All three retrievable pages from the FM-1 display, showing creator, artwork and technology credits.](../evidence/choir/2.7.1/credits.png)
+![All three retrievable pages from the FM-1 display, showing creator, artwork and technology credits.](../evidence/choir/2.7.2/credits.png)
 
-Opening the credits keeps the current monster, its edits, and the saved songs. The page position lasts only while the credits are open. The next visit starts on the creator page. [Watch with the captured instrument sound](../evidence/choir/2.7.1/opening.mp4) · [Full credits, individual SCP authors and license notices](../LICENSING.md)
+Opening the credits keeps the current monster, its edits, and the saved songs. The page position lasts only while the credits are open. The next visit starts on the creator page. [Watch with the captured instrument sound](../evidence/choir/2.7.2/opening.mp4) · [Full credits, individual SCP authors and license notices](../LICENSING.md)
 
 ## Meet a monster
 
@@ -320,4 +324,4 @@ A solo take holds up to 30 seconds or 512 changes of gesture, whichever comes fi
 | Shelf PLAY gives no song. | **NO NOTES: RECORD IN CHOIR** means the order has no recorded notes to play. Exit with GLO, tap REC in the choir, play a phrase, stop it and save it in a shell. A saved cast by itself is silent. |
 | The recording plays once, or stops sooner than expected. | The large portrait replays a solo take once. Use HOME and the four-seat recorder for a continuous 32-step loop. Shelf PLAY ends after the last playable entry in the order. |
 
-[ABYSS-1 project page](../README.md) · [2.7.1 feature definition](FEATURES.md) · [2.7.1 test results and hardware playtest](MONSTER-KEYS.md#opening-and-credits-beta-271)
+[ABYSS-1 project page](../README.md) · [2.7.2 feature definition](FEATURES.md) · [2.7.2 test results and hardware playtest](MONSTER-KEYS.md#power-on-title-fix-beta-272)

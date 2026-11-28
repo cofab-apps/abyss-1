@@ -2,7 +2,8 @@
 #pragma once
 #include "plat.h"
 #define APP_NAME "Seamonster Choir"
-#define APP_SPLASH_RGB RGB(84, 231, 204)
+#define APP_SPLASH
+void app_splash(void);
 #define APP_BLOCK 128u
 #define APP_CANVAS_PX (240u * 68u)
 #define APP_TOUCH

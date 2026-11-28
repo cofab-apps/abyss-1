@@ -1,0 +1,138 @@
+{
+  "firmware": "seamonster-choir-2.7.2.fwsc",
+  "firmwareId": "FM-1_85020702",
+  "bytes": 858216,
+  "sha256": "251a210078ed1586b6bb91664b5d106a533e4a85796d0a1b62b97d13a8abc955",
+  "cleanRebuildIdentical": true,
+  "models": {
+    "p25q80": {
+      "baseline271": {
+        "firmwareSha256": "444381e8b612409c00f1cd6da2389959e18643f163688fb95977115dda6b78da",
+        "flashPart": "p25q80",
+        "clock": 60,
+        "leftMargin": 0,
+        "rightMargin": 0,
+        "top": 96,
+        "bottom": 116
+      },
+      "opening": {
+        "firmwareSha256": "251a210078ed1586b6bb91664b5d106a533e4a85796d0a1b62b97d13a8abc955",
+        "flashPart": "p25q80",
+        "clock": 60,
+        "powerOn": {
+          "leftMargin": 26,
+          "rightMargin": 27,
+          "top": 112,
+          "bottom": 127
+        },
+        "visibleMs": 4979,
+        "missedDacRefills": 0,
+        "motif": [
+          {
+            "hz": 293.6812761344278,
+            "peak": 0.039703369140625
+          },
+          {
+            "hz": 349.2005481955231,
+            "peak": 0.039764404296875
+          },
+          {
+            "hz": 440.05219527172244,
+            "peak": 0.039764404296875
+          },
+          {
+            "hz": 587.369871402327,
+            "peak": 0.07879638671875
+          }
+        ],
+        "manualExitRms": 0.10838110002496068,
+        "earlyKeyRms": 0.04437266388895303,
+        "creditsPages": 3,
+        "unchangedFlash": true
+      },
+      "passedSuites": [
+        "choir",
+        "dorian",
+        "ensemble",
+        "finale",
+        "first-song",
+        "guide",
+        "intro",
+        "monsters",
+        "rows",
+        "sample",
+        "sea",
+        "sound",
+        "voices"
+      ]
+    },
+    "uc25hq80": {
+      "baseline271": {
+        "firmwareSha256": "444381e8b612409c00f1cd6da2389959e18643f163688fb95977115dda6b78da",
+        "flashPart": "uc25hq80",
+        "clock": 100,
+        "leftMargin": 0,
+        "rightMargin": 0,
+        "top": 96,
+        "bottom": 116
+      },
+      "opening": {
+        "firmwareSha256": "251a210078ed1586b6bb91664b5d106a533e4a85796d0a1b62b97d13a8abc955",
+        "flashPart": "uc25hq80",
+        "clock": 100,
+        "powerOn": {
+          "leftMargin": 26,
+          "rightMargin": 27,
+          "top": 112,
+          "bottom": 127
+        },
+        "visibleMs": 4997,
+        "missedDacRefills": 0,
+        "motif": [
+          {
+            "hz": 293.63580055744814,
+            "peak": 0.040252685546875
+          },
+          {
+            "hz": 349.2005481955231,
+            "peak": 0.04034423828125
+          },
+          {
+            "hz": 440.05219527172244,
+            "peak": 0.040252685546875
+          },
+          {
+            "hz": 587.2799632634318,
+            "peak": 0.0797119140625
+          }
+        ],
+        "manualExitRms": 0.10838110002496068,
+        "earlyKeyRms": 0.044364648938999045,
+        "creditsPages": 3,
+        "unchangedFlash": true
+      },
+      "passedSuites": [
+        "choir",
+        "dorian",
+        "ensemble",
+        "finale",
+        "first-song",
+        "guide",
+        "intro",
+        "monsters",
+        "rows",
+        "sample",
+        "sea",
+        "sound",
+        "voices"
+      ]
+    }
+  },
+  "titleCheck": "First stable 240 \u00d7 240 LCD before the DAC starts. Margins count unpainted columns. The fixed title matches the reviewed Hydra header pixel for pixel, including on all intro and credits cards.",
+  "timing": "From the first portrait to playable Hydra, excluding platform startup.",
+  "browser": [
+    "PASS simulator launch, exact package, boot, touch note and release. Idle 0.00000, note peak 0.09161",
+    "PASS Hydra LCD matches the firmware capture, SELECT audibly changes creature and returns to Hydra."
+  ],
+  "physical": "Physical FM-1 acceptance of the 2.7.2 power-on title is pending."
+}

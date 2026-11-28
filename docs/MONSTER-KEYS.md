@@ -1,10 +1,18 @@
 # Seamonster Choir release notes
 
-**2.7.1 beta** is the current release for the M-VAVE FM-1. [ABYSS-1 project page](../README.md) · [2.7.1 User Manual](MANUAL.md) · [Button map and combinations](MANUAL.md#button-map-and-combinations) · [2.7.1 feature definition](FEATURES.md)
+**2.7.2 beta** is the current release for the M-VAVE FM-1. [ABYSS-1 project page](../README.md) · [2.7.2 User Manual](MANUAL.md) · [Button map and combinations](MANUAL.md#button-map-and-combinations) · [2.7.2 feature definition](FEATURES.md)
+
+## Power-on title fix beta 2.7.2
+
+On 2.7.1 the first and last letters of SEAMONSTER CHOIR were clipped on the platform splash. The first portrait had already replaced that screen when the earlier opening test began. The 2.7.2 splash uses the same centered lettering as the portraits and credits. Both simulated flash models showed the complete name, with 26 pixels clear on the left and 27 on the right. [Compare the two power-on screens](../evidence/choir/2.7.2/title-comparison.png)
+
+The regression captures the LCD before the first portrait and compares the complete title with the reviewed native lettering. The old package fails the edge check. From the first portrait to solo play, the opening measured 4.979 seconds on Puya at 60 MHz and 4.997 seconds on UC at 100 MHz. The DAC played D–F–A–high D with zero missed refills on both. The early piano key and all three retrievable credits pages passed. Physical verification of the first screen is pending.
+
+Firmware ID `FM-1_85020702`. A clean rebuild matched SHA-256 `251a210078ed1586b6bb91664b5d106a533e4a85796d0a1b62b97d13a8abc955`. [FM-1 firmware](../builds/seamonster-choir-2.7.2.fwsc) · [2.7.2 illustrated manual](MANUAL.md#opening-and-credits) · [Recorded opening](../evidence/choir/2.7.2/opening.mp4) · [Simulator results](../evidence/choir/2.7.2/results.json)
 
 ## Opening and credits beta 2.7.1
 
-[FM-1 firmware](../builds/seamonster-choir-2.7.1.fwsc) · [2.7.1 illustrated manual](MANUAL.md#opening-and-credits) · [Watch the startup with DAC audio](../evidence/choir/2.7.1/opening.mp4) · [Per-model measurements](../evidence/choir/2.7.1/results.json)
+[FM-1 firmware](../builds/seamonster-choir-2.7.1.fwsc) · [2.7.1 illustrated manual](https://github.com/cofab-apps/abyss-1/blob/606699e55cc7c84ba78cebbcbf87208a57c4688b/docs/MANUAL.md#opening-and-credits) · [Watch the startup with DAC audio](../evidence/choir/2.7.1/opening.mp4) · [Per-model measurements](../evidence/choir/2.7.1/results.json)
 
 Three monster portraits introduce a rising D–F–A–D motif, followed by Gabor Varga’s creator card. The first playable key can interrupt the intro. Hold GLO and tap SEL from an idle solo portrait for all three credits pages. HOME returns to the selected monster. The credits were opened, paged, closed and compared against the device’s simulated flash without a write. For hardware acceptance, listen at normal MASTER volume, interrupt a second cold start, and check that the credits can be read at arm’s length.
 

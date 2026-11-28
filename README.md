@@ -1,18 +1,18 @@
-# ABYSS-1 · Seamonster Choir 2.7.1 beta
+# ABYSS-1 · Seamonster Choir 2.7.2 beta
 
 Seamonster Choir turns the M-VAVE FM-1 into a playable cast of 20 sea monsters. Follow a creature’s melody, shape its voice with four knobs, or give four singers a call to sing back together.
 
-**[Play 2.7.1 in the browser](https://joakimeriksson.github.io/fm1-emu/?package=https%3A%2F%2Fraw.githubusercontent.com%2Fcofab-apps%2Fabyss-1%2Fmain%2Fbuilds%2Fseamonster-choir-2.7.1.fwsc&name=Seamonster%20Choir&embed=1&mhz=60)** · **[Download the 2.7.1 FM-1 firmware](https://raw.githubusercontent.com/cofab-apps/abyss-1/main/builds/seamonster-choir-2.7.1.fwsc)**
+**[Play 2.7.2 in the browser](https://joakimeriksson.github.io/fm1-emu/?package=https%3A%2F%2Fraw.githubusercontent.com%2Fcofab-apps%2Fabyss-1%2Fmain%2Fbuilds%2Fseamonster-choir-2.7.2.fwsc&name=Seamonster%20Choir&embed=1&mhz=60)** · **[Download the 2.7.2 FM-1 firmware](https://raw.githubusercontent.com/cofab-apps/abyss-1/main/builds/seamonster-choir-2.7.2.fwsc)**
 
-**[2.7.1 User Manual](docs/MANUAL.md)** (illustrated) · [Button map and combinations](docs/MANUAL.md#button-map-and-combinations) · [2.7.1 feature definition](docs/FEATURES.md) · [2.7.1 release notes and test results](docs/MONSTER-KEYS.md#opening-and-credits-beta-271)
+**[2.7.2 User Manual](docs/MANUAL.md)** (illustrated) · [Button map and combinations](docs/MANUAL.md#button-map-and-combinations) · [2.7.2 feature definition](docs/FEATURES.md) · [2.7.2 release notes and test results](docs/MONSTER-KEYS.md#power-on-title-fix-beta-272)
 
-## New in 2.7.1
+## New in 2.7.2
 
-Lernaean Hydra, Loch Ness Monster and The Bloop appear as a four-note call rises from D to the next D. The final card credits Gabor Varga. Five seconds after the first portrait, the instrument opens on Hydra. Press a note at any point to join in immediately.
+The first screen now shows the whole name, **SEAMONSTER CHOIR**, centered on the FM-1 display. The 2.7.1 splash clipped its first and last letters. When Hydra appears, the five-second musical opening begins. Press a piano key during the music to play immediately.
 
-![Three moments from the native FM-1 opening: Hydra, The Bloop and the creator credit.](evidence/choir/2.7.1/opening.png)
+![Power-on LCDs side by side. The first and last letters are clipped in 2.7.1 on the left. The full title fits in 2.7.2 on the right.](evidence/choir/2.7.2/title-comparison.png)
 
-To read the credits later, start at a solo portrait, hold **GLO** and tap **SEL**. Release GLO. Tap SEL to turn the page and HOME to return. [Watch and hear the opening](evidence/choir/2.7.1/opening.mp4) · [Illustrated credits controls](docs/MANUAL.md#opening-and-credits)
+To read the credits later, start at a solo portrait, hold **GLO** and tap **SEL**. Release GLO. Tap SEL to turn the page and HOME to return. [Watch and hear the opening](evidence/choir/2.7.2/opening.mp4) · [Illustrated credits controls](docs/MANUAL.md#opening-and-credits)
 
 ## Quick start
 
@@ -33,13 +33,15 @@ To read the credits later, start at a solo portrait, hold **GLO** and tap **SEL*
 
 ## Verification and playtesting
 
-**Simulator.** The packaged 2.7.1 firmware was exercised on a Puya P25Q80 at 60 MHz and a UC25HQ80 at 100 MHz. The opening’s timing, pitches, key-to-play shortcut, all three credits pages and return to the selected portrait were checked on both. [Versioned results](evidence/choir/2.7.1/results.json)
+**Simulator.** The packaged 2.7.2 firmware was exercised on a Puya P25Q80 at 60 MHz and a UC25HQ80 at 100 MHz. On both models the first screen had 26 pixels of space before the S and 27 after the R. The same complete title was checked on the three portraits and every credits page. The opening timing, four pitches, key-to-play shortcut and return to the selected portrait were also checked. [Versioned results](evidence/choir/2.7.2/results.json)
 
-**Physical FM-1.** The opening, speaker level and credits shortcut await a hands-on 2.7.1 playtest. The earlier 2.1.0 installation and portraits were verified on a physical Puya FM-1. [Test scope and release notes](docs/MONSTER-KEYS.md#opening-and-credits-beta-271)
+**Physical FM-1.** The opening, speaker level and credits shortcut await a hands-on 2.7.2 playtest. The earlier 2.1.0 installation and portraits were verified on a physical Puya FM-1. [Test scope and release notes](docs/MONSTER-KEYS.md#power-on-title-fix-beta-272)
 
 Played it with a child? Tell us which light they followed first, which sound they liked, and where they needed help. [Report a playtest or bug](https://github.com/cofab-apps/abyss-1/issues/new?template=playtest.yml) · [Suggest a feature](https://github.com/cofab-apps/abyss-1/issues/new?template=feature-idea.yml)
 
 ## Earlier releases
+
+- **2.7.1** introduced the five-second opening and retrievable credits. [Firmware](builds/seamonster-choir-2.7.1.fwsc) · [2.7.1 illustrated manual](https://github.com/cofab-apps/abyss-1/blob/606699e55cc7c84ba78cebbcbf87208a57c4688b/docs/MANUAL.md)
 
 - **2.7.0** added three singing styles, reversible Anger and Cavern, MIDI drums and the DX7 guest helper. [2.7.0 firmware](builds/seamonster-choir-2.7.0.fwsc) · [2.7.0 illustrated manual](https://github.com/cofab-apps/abyss-1/blob/03b30803d6291f5fc2127c49d1a76b67a85355f3/docs/MANUAL.md)
 

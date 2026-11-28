@@ -16,7 +16,7 @@ jobs:
       - run: python3 -m pip install Pillow==13.0.0
       - run: python3 scripts/check-player-docs.py
       - run: sh scripts/build-monsters.sh
-      - run: cmp out/monster-keys.fwsc builds/seamonster-choir-2.7.1.fwsc
+      - run: cmp out/monster-keys.fwsc builds/seamonster-choir-2.7.2.fwsc
       - run: sha256sum -c evidence/checksums.txt
       - run: |
           for mode in monsters choir rows sea sample ensemble sound guide voices dorian first-song finale intro; do

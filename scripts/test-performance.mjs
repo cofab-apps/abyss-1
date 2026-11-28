@@ -89,7 +89,12 @@ function movieEnd() {
     fs.closeSync(video);
     if(panelVideo!==undefined) fs.closeSync(panelVideo);
 }
-if (process.argv.includes('--intro')) {
+if (process.argv.includes('--before-title')) {
+    const {capturePowerOnTitle}=await import('./test-intro.mjs');
+    const bounds=capturePowerOnTitle({boot,chip,screen,shots});
+    assert.equal(bounds.leftMargin,0); assert.equal(bounds.rightMargin,0);
+    fs.writeFileSync(path.join(out,'clipped-title.json'),JSON.stringify({firmwareSha256:hash(file),flashPart,clock,...bounds},null,2)+'\n');
+} else if (process.argv.includes('--intro')) {
     const {checkOpening}=await import('./test-intro.mjs');
     checkOpening({boot,chip,run,enc,btn,shots,screen,out,movieStart,movieEnd,hash:hash(file),flashPart,clock});
 } else if (process.argv.includes('--finale')) {

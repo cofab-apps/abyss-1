@@ -77,3 +77,10 @@ b86f8ed59be717469613eadd9764eacebebac714047bdd8f6bfd8b3f96d8782d  evidence/choir
 512238ffc0d834086a135a957d582c50e7e99dee060d783c10405ad2861f6309  evidence/choir/2.7.1/opening.mp4
 4be051033763f5b251148bebb3e3dd1464eda982db089c381069ff990a5a8c4d  evidence/choir/2.7.1/opening.png
 b30fbc7d543dfe37d973b3413a406d872bc844a1f06cd31729a4b65078406d54  evidence/choir/2.7.1/results.json
+251a210078ed1586b6bb91664b5d106a533e4a85796d0a1b62b97d13a8abc955  builds/seamonster-choir-2.7.2.fwsc
+20741d7b99ec50a9764566d8d909bb0bcaf72a3b710432791059e9ade243e669  evidence/choir/2.7.2/credits.png
+cfd096707c652b7472a34f37f3b299ae875f58ecbfac7786f2380cccf35c08f2  evidence/choir/2.7.2/opening.mp4
+8973d530d5bed1c29d670843a2e13e588131fbf92803a54e04a7aa4f094fa5c6  evidence/choir/2.7.2/opening.png
+5fbbcaa3363e6580941bf38a7b34ab7bf2c21c5d49ef8209b613ee266bd8f9e4  evidence/choir/2.7.2/power-on.png
+e9c30cc9e2805b72d36d8f379bcbdad1f0de5669742bb20f9eb3dcab355090f5  evidence/choir/2.7.2/results.json
+43e380277dc051e49d752f8be037ccb67388635d2061ad774ce79ae9c7a9910b  evidence/choir/2.7.2/title-comparison.png
