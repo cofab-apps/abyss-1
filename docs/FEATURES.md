@@ -1,6 +1,14 @@
-# Seamonster Choir 2.5.0 beta — feature definition
+# Seamonster Choir 2.6.0 beta — feature definition
 
-Seamonster Choir turns the M-VAVE FM-1 into an instrument for playing by ear. A child can give each creature a voice, decide who enters a chord, record a musical exchange, and arrange three short songs into a performance. This page defines the behavior of the downloadable beta. The player manual gives the button sequences. [Illustrated manual](MANUAL.md) · [Play or download](../README.md) · [Release measurements](MONSTER-KEYS.md#sound-design-beta-250)
+Seamonster Choir turns the M-VAVE FM-1 into an instrument for playing by ear. A child can give each creature a voice, decide who enters a chord, record a musical exchange, and arrange three short songs into a performance. This page defines the behavior of the downloadable beta. The player manual gives the button sequences. [Illustrated manual](MANUAL.md) · [Play or download](../README.md) · [Release measurements](MONSTER-KEYS.md#field-guide-and-glow-trail-beta-260)
+
+## Portrait field guide and Glow Trail
+
+Each of the twenty solo portraits has its own three-line card. The gold line gives the film’s metric size, including height for Scylla. Two original captions describe visible traits. Playing a key restores the keyboard view. The name and full portrait stay in place. [Film scenes and wording](FIELD-GUIDE.md)
+
+Tap GLO in solo to play a four-step pattern with the current monster’s sound. A bright physical white-key stripe, a gold LCD key and four progress marks guide the player. A fresh press on the target advances one step. Other notes sound freely. The pattern repeats and uses one of six contours shared by related voices. The game adds no automatic note. Tap GLO again to read the card. The setting starts afresh at boot.
+
+Solo SAVE holds one sound in RAM. GLO + SAVE recalls its monster, four voice settings, global synth and sea edits, register and octave arpeggiator. GLO + PLAY auditions the creature without replaying or replacing the solo take. Neither combo writes a song slot. In the choir, quick GLO recalls shell A and a hold opens the shelf. [Every panel button, combo and control light](MANUAL.md#button-map-and-combinations)
 
 ## The twenty voices
 
@@ -61,4 +69,4 @@ The solo keyboard can play four notes, including four independent Hydra chords. 
 
 ## Verification and hardware scope
 
-The 2.5.0 package is `FM-1_85020500`. The release report records the emulator runs and DAC comparisons. Gabor’s documented physical boot, portraits and played notes apply to 2.1.0 on a Puya FM-1. The remaining listening test is whether a player can identify the new voices without the screen and hear the low layers on the built-in speaker. [Current and earlier hardware evidence](MONSTER-KEYS.md) · [Run the checks](../BUILDING.md)
+The 2.6.0 package is `FM-1_85020600`. The release report records the emulator runs and DAC comparisons. Gabor’s documented physical boot, portraits and played notes apply to 2.1.0 on a Puya FM-1. The remaining listening test is whether a player can identify the new voices without the screen and hear the low layers on the built-in speaker. [Current and earlier hardware evidence](MONSTER-KEYS.md) · [Run the checks](../BUILDING.md)

@@ -12,7 +12,7 @@ struct gesture_state {
 struct tape_event { uint32_t at; struct gesture_state state; };
 static struct tape_event takes[2][EVENTS];
 static struct gesture_state live_state, replay_state;
-static int take_bank, tape_mode, draft_count, take_count, cursor;
+static int take_bank, tape_mode, draft_count, take_count, take_cursor;
 static uint32_t tape_start, take_length;
 static uint8_t prior_preview;
 
@@ -55,7 +55,7 @@ static void capture_event(uint32_t now,uint32_t keys)
 }
 static void begin_replay(uint32_t now)
 {
-    live_state=get_state(0); cursor=0; tape_start=now; tape_mode=REPLAY;
+    live_state=get_state(0); take_cursor=0; tape_start=now; tape_mode=REPLAY;
     replay_state=(struct gesture_state){0};
     redraw=1;
 }
@@ -67,12 +67,12 @@ static uint32_t replay_event(uint32_t now)
 {
     uint32_t elapsed=now-tape_start;
     if(elapsed>=take_length) { end_replay(); return 0; }
-    while(cursor<take_count && takes[take_bank][cursor].at<=elapsed) {
-        struct gesture_state s=takes[take_bank][cursor].state;
-        if((cursor && s.preview!=replay_state.preview) || (!cursor && !s.keys)) {
+    while(take_cursor<take_count && takes[take_bank][take_cursor].at<=elapsed) {
+        struct gesture_state s=takes[take_bank][take_cursor].state;
+        if((take_cursor && s.preview!=replay_state.preview) || (!take_cursor && !s.keys)) {
             ++preview_serial; preview_until=now+450;
         }
-        set_state(&s); replay_state=s; ++cursor;
+        set_state(&s); replay_state=s; ++take_cursor;
     }
     return replay_state.keys;
 }

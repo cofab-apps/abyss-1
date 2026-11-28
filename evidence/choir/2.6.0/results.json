@@ -1,0 +1,71 @@
+{
+  "build": "FM-1_85020600",
+  "packageBytes": 858216,
+  "models": {
+    "p25q80": {
+      "firmwareSha256": "45df3f9e438bba49a31eb2c2e2881389ac00f1f7ee0a442fe52a573fd15afb65",
+      "flashPart": "p25q80",
+      "clock": 60,
+      "hydraTrail": [
+        4,
+        4,
+        6,
+        8,
+        9,
+        4
+      ],
+      "auditionRms": 0.04673211925740154,
+      "takeRestRms": 0.00019465611849459811,
+      "keyboardInputs": 27,
+      "panelPixels": [
+        1280,
+        820
+      ],
+      "missed": 0,
+      "suites": [
+        "choir",
+        "ensemble",
+        "guide",
+        "monsters",
+        "rows",
+        "sample",
+        "sea",
+        "sound"
+      ]
+    },
+    "uc25hq80": {
+      "firmwareSha256": "45df3f9e438bba49a31eb2c2e2881389ac00f1f7ee0a442fe52a573fd15afb65",
+      "flashPart": "uc25hq80",
+      "clock": 100,
+      "hydraTrail": [
+        4,
+        4,
+        6,
+        8,
+        9,
+        4
+      ],
+      "auditionRms": 0.046732146892219065,
+      "takeRestRms": 0.00019465611849459811,
+      "keyboardInputs": 27,
+      "panelPixels": [
+        1280,
+        820
+      ],
+      "missed": 0,
+      "suites": [
+        "choir",
+        "ensemble",
+        "guide",
+        "monsters",
+        "rows",
+        "sample",
+        "sea",
+        "sound"
+      ]
+    }
+  },
+  "restingPortraitsComparedWith": "2.5.0",
+  "reviewedCards": 20,
+  "physicalUAT": "open"
+}

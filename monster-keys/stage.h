@@ -125,6 +125,17 @@ static void signet(int k)
 static void guidance(int guide,uint32_t keys)
 {
     cv_begin(240,47,OCEAN);
+    if(pocket_notice) {
+        cv_text(8,10,&FONT_B,pocket_notice,ink[3]); cv_blit(0,193); return;
+    }
+    if(!keys && focus<0 && !trail_on && !editor && !sea_page && !tide_arp && tape_mode==TAPE_IDLE) {
+        for(int i=0;i<3;i++)
+            cv_text(5,15*i,&FONT_S,field_notes[animal][i],i?FOAM:ink[3]);
+        cv_text(197,4,&FONT_T,"GLO",ink[3]);
+        cv_text(197,18,&FONT_T,"TRAIL",FOAM);
+        for(int i=0;i<4;i++) cv_rect(198+i*6,37-i*2,4,3,ink[3]);
+        cv_blit(0,193); return;
+    }
     if(editor) {
         uint8_t *values=page_values();
         cv_text(8,0,&FONT_S,page_title[editor],FOAM);
@@ -135,7 +146,10 @@ static void guidance(int guide,uint32_t keys)
         }
         cv_blit(0,193); return;
     }
-    for(int k=0;k<4;k++) {
+    if(trail_visible() && focus<0) {
+        cv_text(8,0,&FONT_S,"FOLLOW THE LIGHT",ink[3]);
+        for(int i=0;i<4;i++) cv_rect(159+i*17,6,12,5,i==trail_step?ink[3]:STONE);
+    } else for(int k=0;k<4;k++) {
         int x=11+k*59;
         cv_rect(x,3,8,6,ink[k]); cv_rect(x+2,1,4,2,ink[k]);
         cv_rect(x+10,5,36,3,STONE);
@@ -153,7 +167,7 @@ static void guidance(int guide,uint32_t keys)
             int key=white_ids[w], x=8+w*14;
             int active=(keys>>key)&1u;
             if(key+1<NKEYS && (raised&(1u<<(key+1)))) active|=(keys>>(key+1))&1u;
-            cv_rect(x,19,12,24,active?ink[3]:(!keys && guide==w?TIDE:FOAM));
+            cv_rect(x,19,12,24,active?ink[3]:(guide==w && trail_visible()?ink[3]:!keys && guide==w?TIDE:FOAM));
             if(key+1<NKEYS && (raised&(1u<<(key+1))))
                 cv_rect(x+8,19,4,12,(keys & (1u<<(key+1)))?ink[0]:OCEAN);
         }
@@ -260,7 +274,7 @@ static void paint_choir(void)
     else cv_text(5,25,&FONT_S,"REC    PLAY    ARP",FOAM);
     cv_blit(0,198);
     plat_lights((running?LED_PLAY_GREEN:0)|((armed>=0||recording>=0)?1u<<B_REC:0),
-                musical_keys,0,strum?pad_keys():0,2);
+                musical_keys,!running && armed<0 ? 1u<<B_GLO : 0,strum?pad_keys():0,2);
     redraw=0;
 }
 static void paint_shelf(void)
@@ -310,7 +324,7 @@ static void paint_shelf(void)
     cv_text(7,44,&FONT_S,"GLO BACK",FOAM); cv_blit(0,172);
     uint32_t pads=0;
     for(int i=0;i<3;i++) if(shell_used[i]) pads|=1u<<white_ids[i];
-    plat_lights(running?LED_PLAY_GREEN:0,0,0,pads,2);
+    plat_lights((1u<<B_GLO)|(running?LED_PLAY_GREEN:0),0,0,pads,2);
     redraw=0;
 }
 static int sample_visible;
@@ -370,7 +384,7 @@ void app_frame(void)
     }
     if(shelf) { paint_shelf(); return; }
     if(choir_mode) { paint_choir(); return; }
-    int guide=4+(int)((now/800u)%3u)*2;
+    int guide=trail_visible()?trail_key():4+(int)((now/800u)%3u)*2;
     int singing=musical_keys || (int32_t)(preview_until-now)>0;
     unsigned force=0;
     for(int k=0;k<NKEYS;k++) if((musical_keys&(1u<<k)) && finger_force[k]>force) force=finger_force[k];
@@ -385,7 +399,13 @@ void app_frame(void)
         if(redraw || fresh || focus!=old_focus) for(int k=0;k<4;k++) signet(k);
         guidance(guide,musical_keys);
         uint32_t lights=tape_mode==RECORD?(1u<<B_REC):tape_mode==REPLAY?LED_PLAY_GREEN:0;
-        plat_lights(lights,musical_keys,LED_PLAY_GREEN,musical_keys?0:1u<<white_ids[guide],2);
+        uint32_t lit_keys=musical_keys;
+        if(trail_visible()) { lights|=1u<<B_GLO; lit_keys|=1u<<white_ids[guide]; }
+        if(editor) lights|=1u<<(editor==MOTION?B_LFO:editor==FILTER?B_EDIT:B_ENV);
+        if(sea_page) lights|=1u<<B_FX;
+        if(tide_arp) lights|=1u<<B_ARP;
+        if(register_shift) lights|=1u<<(register_shift<0?B_OCTDN:B_OCTUP);
+        plat_lights(lights,lit_keys,LED_PLAY_GREEN|(1u<<B_GLO),musical_keys?0:1u<<white_ids[guide],2);
         old_guide=guide; old_focus=focus; redraw=0;
     }
 }

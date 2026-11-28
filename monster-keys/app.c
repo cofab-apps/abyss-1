@@ -380,12 +380,16 @@ void app_init(void)
 }
 
 #include "tape.h"
+#include "trail.h"
 
 static void input_monster(void)
 {
     uint32_t now=plat_ms(), keys=plat_keys(), buttons=plat_buttons();
     uint32_t press=buttons & ~previous_buttons;
     previous_buttons=buttons;
+    if(choir_mode || sample_mode || (press&((1u<<B_HOME)|(1u<<B_SEQ)|(1u<<B_ARP)))) {
+        glo_pending=GLO_UP; pocket_notice=0;
+    }
     if (choir_mode && !shelf && (press & (1u<<B_ENV)) && !keys) touch_on(!touch_is_on());
     if (touch_is_on()) { touch_poll(); keys=touch_keys(); }
     static uint32_t rock_start[NKEYS], prior_contacts;
@@ -465,12 +469,15 @@ static void input_monster(void)
         end_replay();
         press &= ~(1u<<B_PLAY);
     }
+    solo_shortcuts(&press,buttons,now);
     if (nav) {
+        trail_step=0; pocket_notice=0;
         select_animal(((animal+nav)%SPECIES+SPECIES)%SPECIES);
         focus=-1;
         if (!keys) { ++preview_serial; preview_until=now+450; }
     }
 
+    if (press & ((1u<<B_OCTDN)|(1u<<B_OCTUP))) redraw=1;
     if (press & (1u<<B_OCTDN)) register_shift=clamp(register_shift-1,-1,1);
     if (press & (1u<<B_OCTUP)) register_shift=clamp(register_shift+1,-1,1);
     if (press & (1u<<B_REC)) {
@@ -499,6 +506,9 @@ static void input_monster(void)
     if (focus>=0 && (int32_t)(now-focus_until)>=0) {focus=-1; redraw=1;}
     if (tape_mode==RECORD) capture_event(now,keys);
     if (tape_mode==REPLAY) keys=replay_event(now);
+    if(trail_visible() && (keys & ~scanned_keys & (1u<<white_ids[trail_key()]))) {
+        trail_step=(trail_step+1)%4; redraw=1;
+    }
     musical_keys=keys;
     if (keys!=scanned_keys) {scanned_keys=keys; redraw=1;}
 }

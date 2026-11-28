@@ -89,9 +89,12 @@ function movieEnd() {
     fs.closeSync(video);
     if(panelVideo!==undefined) fs.closeSync(panelVideo);
 }
-if (process.argv.includes('--sound') || process.argv.includes('--cast')) {
+if (process.argv.includes('--guide')) {
+    const {checkGuide}=await import('./test-guide.mjs');
+    checkGuide({boot,chip,run,enc,btn,shots,screen,out,panelFrame,hash:hash(file),flashPart,clock});
+} else if (process.argv.includes('--sound') || process.argv.includes('--cast')) {
     const {checkSound}=await import('./test-sound.mjs');
-    checkSound({boot,chip,run,enc,btn,shots,out,movieStart,movieEnd},process.argv.includes('--cast'));
+    checkSound({firmwareHash:hash(file),boot,chip,run,enc,btn,shots,out,movieStart,movieEnd},process.argv.includes('--cast'));
 } else if (process.argv.includes('--ensemble')) {
     const {checkEnsemble} = await import('./test-ensemble.mjs');
     checkEnsemble({boot,chip,run,enc,btn,shots,screen,out,movieStart,movieEnd});

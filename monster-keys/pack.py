@@ -1,6 +1,9 @@
 """Pack the portrait atlas and build the four vowel tables for each creature."""
 from math import cos, exp, log2, pi, sin
 from pathlib import Path
+import csv
+import json
+import re
 import sys
 from PIL import Image
 
@@ -39,6 +42,15 @@ def emit(out, typ, name, values):
     out.write("};\n")
 
 with (OUT/"monster-data.h").open("w") as out:
+    with (ROOT/"field-guide.tsv").open() as guide:
+        rows = list(csv.reader(guide, delimiter="\t"))[1:]
+    cast = re.findall(r'^    \{"([^"]+)",', (ROOT/"voices.h").read_text(), re.M)
+    assert len(rows) == 20 and [row[0] for row in rows] == cast, "field guide must follow the playable cast"
+    out.write("static const char *const field_notes[][3] = {\n")
+    for name, second, *traits in rows:
+        assert 0 <= int(second) < 499 and len(traits) == 3
+        out.write("{" + ",".join(json.dumps("- " + trait) for trait in traits) + "},\n")
+    out.write("};\n")
     atlas = Image.open(ROOT/"bestiary.png").convert("RGB")
     assert atlas.size == (4*SIZE, 5*SIZE)
     palettes, packed = [], bytearray()

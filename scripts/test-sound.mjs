@@ -6,7 +6,7 @@ import {join} from 'node:path';
 
 import {changedSectors,packSectors} from '../simulator/persistence.js';
 
-export function checkSound({boot,chip,run,enc,btn,shots,out,movieStart,movieEnd},baseline) {
+export function checkSound({firmwareHash,boot,chip,run,enc,btn,shots,out,movieStart,movieEnd},baseline) {
     const key=(index,on)=>chip.fm1_key(14+index,Number(on));
     const rms=a=>Math.sqrt(a.reduce((sum,x)=>sum+x*x,0)/a.length);
     const energy=(a,hz)=>{
@@ -40,7 +40,7 @@ export function checkSound({boot,chip,run,enc,btn,shots,out,movieStart,movieEnd}
         extracts.push({name,id,rms:rms(a),peak,missed});
         assert.ok(peak<.97 && rms(a)>.002 && missed===0,name+' clean solo');
     }
-    const evidence={firmware:baseline?'2.4.0':'2.5.0',extracts};
+    const evidence={firmwareSha256:firmwareHash,extracts};
     if(!baseline) {
         // Dry Hydra has a minor third, fifth and octave above a A3 input transposed down five semitones.
         boot();enc(4,-24);enc(5,-24);run(450);key(7,true);run(170);

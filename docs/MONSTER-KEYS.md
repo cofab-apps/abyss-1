@@ -2,6 +2,21 @@
 
 For the current instrument, see the [feature definition](FEATURES.md) and [illustrated player manual](MANUAL.md). This page records versioned tests, hardware evidence and open checks.
 
+## Field guide and Glow Trail beta 2.6.0
+
+[FM-1 firmware](../builds/seamonster-choir-2.6.0.fwsc) · [Native LCDs](../evidence/choir/2.6.0/field-guide.png) · [Follow the lights on the simulator panel](../evidence/choir/2.6.0/glow-trail.webp) · [Measured results](../evidence/choir/2.6.0/results.json) · [Panel map and combos](MANUAL.md#button-map-and-combinations)
+
+All 20 solo portraits now show the size from the reference film and two visible traits. GLO leads a child through a four-note melody, SAVE keeps a sound in a session pocket, and two GLO combinations recall or audition a voice. The shelf also remembers its own selection independently of the solo replay position. Firmware ID `FM-1_85020600`, 858216 bytes. A clean rebuild matched SHA-256 `45df3f9e438bba49a31eb2c2e2881389ac00f1f7ee0a442fe52a573fd15afb65`.
+
+| Tested on the packaged simulator | Result |
+|---|---|
+| Puya P25Q80 at 60 MHz and UC25HQ80 at 100 MHz | All eight suites passed on both targets. The guide run played all 27 note inputs and missed zero DAC refills on each. The choir, recorder, sampler, synth, earlier saved-song fixtures and shell regressions also passed. |
+| Portrait content | The original film supplies the on-screen size of every creature. We reviewed all 60 caption lines on the native LCD. All twenty 168 × 168 resting portraits matched the 2.5.0 package pixel for pixel. |
+| Trail and shortcuts | The scanned LEDs followed Hydra’s keys 4, 6, 8 and 9, then returned to 4. An off-pattern note sounded and left the target in place. GLO + SAVE restored an edited voice. GLO + PLAY made an audible call and the earlier solo take retained its rest. Reboot cleared the pocket. |
+| Browser | Touch Chromium fetched the release bytes, displayed Hydra, played and released a note, and browsed away and back. |
+
+**Physical UAT for Gabor.** On the FM-1 at normal viewing distance, read Scylla’s height and point out the two traits. Give a child Hydra and let them find and follow the first four lit white keys without counting for them. Try the light in daylight, try both GLO combinations one-handed, then enter the choir and hold GLO to open the shells. Record where the eyes or fingers hesitate. This release has simulator evidence. The earlier physical boot and play result below is for 2.1.0 on Puya.
+
 ## Sound design beta 2.5.0
 
 [Compare five voices by ear](../evidence/choir/2.5.0/listen.mp4) · [Native editor screens](../evidence/choir/2.5.0/sound-pages.png) · [Target measurements](../evidence/choir/2.5.0/results.json) · [Firmware](../builds/seamonster-choir-2.5.0.fwsc) · [Reproduce](../BUILDING.md)
