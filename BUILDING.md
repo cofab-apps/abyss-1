@@ -6,11 +6,7 @@ From the repository root, use Linux x86-64, Git, curl, Python 3.12 with Pillow 1
 sh scripts/build-monsters.sh
 cmp out/monster-keys.fwsc builds/seamonster-choir-2.6.1.fwsc
 sha256sum -c evidence/checksums.txt
-node scripts/test-performance.mjs simulator out/monster-keys.fwsc out/test-60 --monsters
-ABYSS_MHZ=100 node scripts/test-performance.mjs simulator out/monster-keys.fwsc out/test-100 --monsters
-node scripts/test-performance.mjs simulator out/monster-keys.fwsc out/choir60 --choir
-ABYSS_MHZ=100 node scripts/test-performance.mjs simulator out/monster-keys.fwsc out/choir100 --choir
-for mode in rows sea sample ensemble sound guide voices dorian first-song; do
+for mode in monsters choir rows sea sample ensemble sound guide voices dorian first-song; do
     node scripts/test-performance.mjs simulator out/monster-keys.fwsc "out/$mode-60" "--$mode"
     ABYSS_FLASH=uc25hq80 ABYSS_MHZ=100 node scripts/test-performance.mjs simulator out/monster-keys.fwsc "out/$mode-100" "--$mode"
 done
