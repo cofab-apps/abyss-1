@@ -363,6 +363,7 @@ static void render_monsters(int32_t *lr, uint32_t n, uint32_t master_q12)
 }
 
 #include "sampler.h"
+#include "opening.h"
 #include "duet.h"
 static int16_t guest_pcm[CLIP_MAX] __attribute__((section(".pool")));
 static int guest_length;
@@ -401,6 +402,7 @@ void app_render(int32_t *lr,uint32_t n,uint32_t master)
     }
     if(sample_mode) render_sampler(lr,n,master);
     else { render_monsters(lr,n,master); render_drums(lr,n,master); }
+    opening_audio(lr,n,master);
 }
 
 void app_panic(void)
@@ -432,6 +434,24 @@ static void input_monster(void)
     uint32_t press=buttons & ~previous_buttons;
     previous_buttons=buttons;
     duet_input(now);
+    if(keys || press || (opening_live && now-opening_at>=INTRO_MS)) dismiss_opening();
+    /* The GLO tap normally acts on release. Consume it before SEL can browse. */
+    if(credits_page<0 && !choir_mode && !sample_mode && !keys && tape_mode==TAPE_IDLE &&
+       (buttons&(1u<<B_GLO)) && (press&(1u<<B_SEL))) {
+        credits_page=0; glo_pending=GLO_UP; redraw=1; return;
+    }
+    if(credits_page>=0) {
+        int move=plat_enc(EN_SELECT);
+        (void)plat_enc(EN_PRESET); (void)plat_enc(EN_ALGO);
+        for(int k=0;k<4;k++) (void)plat_enc(EN_K1+k);
+        if(keys || (press&(1u<<B_HOME))) {
+            credits_page=-1; press&=~(1u<<B_HOME); redraw=1;
+        } else {
+            move+=!!(press&(1u<<B_SEL));
+            if(move) { credits_page=wrap_index(credits_page+move,CREDIT_PAGES); redraw=1; }
+            return;
+        }
+    }
     if(choir_mode || sample_mode || (press&((1u<<B_HOME)|(1u<<B_SEQ)|(1u<<B_ARP)))) {
         glo_pending=GLO_UP; pocket_notice=0;
     }
@@ -528,6 +548,7 @@ static void input_monster(void)
     if (press & (1u<<B_SEL)) ++nav;
     int delta[4], gesture=nav || keys;
     for (int i=0;i<4;++i) {delta[i]=plat_enc(EN_K1+i); gesture|=delta[i]!=0;}
+    if(gesture) dismiss_opening();
     if (tape_mode==REPLAY && (gesture || press)) {
         end_replay();
         press &= ~(1u<<B_PLAY);

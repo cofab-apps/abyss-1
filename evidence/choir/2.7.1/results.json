@@ -1,0 +1,154 @@
+{
+  "firmware": "seamonster-choir-2.7.1.fwsc",
+  "firmwareId": "FM-1_85020701",
+  "bytes": 858216,
+  "sha256": "444381e8b612409c00f1cd6da2389959e18643f163688fb95977115dda6b78da",
+  "cleanRebuildIdentical": true,
+  "models": {
+    "p25q80": {
+      "suites": [
+        "choir",
+        "dorian",
+        "ensemble",
+        "finale",
+        "first-song",
+        "guide",
+        "intro",
+        "monsters",
+        "rows",
+        "sample",
+        "sea",
+        "sound",
+        "voices"
+      ],
+      "opening": {
+        "firmwareSha256": "444381e8b612409c00f1cd6da2389959e18643f163688fb95977115dda6b78da",
+        "flashPart": "p25q80",
+        "clock": 60,
+        "visibleMs": 4995,
+        "missedDacRefills": 0,
+        "motif": [
+          {
+            "hz": 293.6812761344278,
+            "peak": 0.039703369140625
+          },
+          {
+            "hz": 349.2005481955231,
+            "peak": 0.039764404296875
+          },
+          {
+            "hz": 440.05219527172244,
+            "peak": 0.039764404296875
+          },
+          {
+            "hz": 587.369871402327,
+            "peak": 0.07879638671875
+          }
+        ],
+        "manualExitRms": 0.10838110002496068,
+        "earlyKeyRms": 0.04437266388895303,
+        "creditsPages": 3,
+        "unchangedFlash": true
+      },
+      "nativeUsb": {
+        "flashPart": "p25q80",
+        "mhz": 60,
+        "enumerated": "Seamonster Choir",
+        "drumRms": [
+          0.02512092900782316,
+          0.09288499002568605,
+          0.05634025693330555,
+          0.023324341137258637,
+          0.04014081259786781
+        ],
+        "transferAcknowledgements": 232,
+        "samplesAccepted": 22050,
+        "guestPlaybackRms": 0.044332550855269444,
+        "usbCallRms": 0.052307376603314276,
+        "usbGapRms": 0.0,
+        "usbAnswerRms": 0.07658616938335329,
+        "afterStopRms": 0.0
+      }
+    },
+    "uc25hq80": {
+      "suites": [
+        "choir",
+        "dorian",
+        "ensemble",
+        "finale",
+        "first-song",
+        "guide",
+        "intro",
+        "monsters",
+        "rows",
+        "sample",
+        "sea",
+        "sound",
+        "voices"
+      ],
+      "opening": {
+        "firmwareSha256": "444381e8b612409c00f1cd6da2389959e18643f163688fb95977115dda6b78da",
+        "flashPart": "uc25hq80",
+        "clock": 100,
+        "visibleMs": 4988,
+        "missedDacRefills": 0,
+        "motif": [
+          {
+            "hz": 293.63580055744814,
+            "peak": 0.040252685546875
+          },
+          {
+            "hz": 349.2005481955231,
+            "peak": 0.04034423828125
+          },
+          {
+            "hz": 440.05219527172244,
+            "peak": 0.040252685546875
+          },
+          {
+            "hz": 587.2799632634318,
+            "peak": 0.0797119140625
+          }
+        ],
+        "manualExitRms": 0.10838110002496068,
+        "earlyKeyRms": 0.044364648938999045,
+        "creditsPages": 3,
+        "unchangedFlash": true
+      },
+      "nativeUsb": {
+        "flashPart": "uc25hq80",
+        "mhz": 100,
+        "enumerated": "Seamonster Choir",
+        "drumRms": [
+          0.025120549289512423,
+          0.0928847855636523,
+          0.056339693987311756,
+          0.02332421649849842,
+          0.0401403874373692
+        ],
+        "transferAcknowledgements": 232,
+        "samplesAccepted": 22050,
+        "guestPlaybackRms": 0.0443240971386119,
+        "usbCallRms": 0.052307376603314276,
+        "usbGapRms": 0.0,
+        "usbAnswerRms": 0.07658616938335329,
+        "afterStopRms": 0.0
+      }
+    }
+  },
+  "measurement": "First native title card through first transition to playable portrait, sampled in 128-frame DAC blocks. Times exclude platform boot.",
+  "browser": [
+    "PASS simulator launch, exact package, boot, touch note and release. Idle 0.00000, note peak 0.04449",
+    "PASS Hydra LCD matches the firmware capture, SELECT audibly changes creature and returns to Hydra."
+  ],
+  "browserSampler": {
+    "generatedAlgorithmsRendered": 32,
+    "distinctWavs": 32,
+    "wavFrames": 22050,
+    "rateHz": 11025,
+    "previewPlayed": true,
+    "mockMidiTransferSamplesCompared": 22050,
+    "corruptBankRejected": true
+  },
+  "physical": "2.7.1 UAT pending"
+}

@@ -1,6 +1,12 @@
-# Seamonster Choir 2.7.0 beta — feature definition
+# Seamonster Choir 2.7.1 beta — feature definition
 
-Seamonster Choir turns the M-VAVE FM-1 into an instrument for playing by ear. A child can give each creature a voice, decide who enters a chord, record a musical exchange, and arrange three short songs into a performance. This page defines the behavior of the downloadable beta. The player manual gives the button sequences. [Illustrated 2.7.0 User Manual](MANUAL.md) · [Play or download](../README.md) · [Release measurements](MONSTER-KEYS.md#prototype-finale-beta-270)
+Seamonster Choir turns the M-VAVE FM-1 into an instrument for playing by ear. A child can give each creature a voice, decide who enters a chord, record a musical exchange, and arrange three short songs into a performance. This page defines the behavior of the downloadable beta. The player manual gives the button sequences. [Illustrated 2.7.1 User Manual](MANUAL.md) · [Play or download](../README.md) · [Release measurements](MONSTER-KEYS.md#opening-and-credits-beta-271)
+
+## Five-second opening and retrievable credits
+
+The first three native portrait cards show Hydra, Loch Ness and The Bloop. A four-note D minor arpeggio sounds at master volume and ends on the creator card. At five seconds the app enters ordinary solo play. An early piano press dismisses the opening and plays the selected note. The motif is independent of the voice pockets, recorder and shell sampler.
+
+From a solo portrait with the keys up and recorder idle, hold GLO and tap SEL to reopen the credits. SEL or the SELECT encoder pages through the creator, artwork sources and music technology. HOME returns to the same monster. A piano key returns and sounds immediately. The view is temporary and does not write flash. [Illustrated controls](MANUAL.md#opening-and-credits) · [LCD timing and DAC results](../evidence/choir/2.7.1/results.json)
 
 ## Singing styles, effects order, MIDI duet and DX7 guests
 
@@ -84,4 +90,4 @@ The solo keyboard can play four notes, including four independent Hydra chords. 
 
 ## Verification and hardware scope
 
-The 2.7.0 package is `FM-1_85020700`. All twelve simulator suites passed on both flash models. A full 2.7.0 hardware playtest is planned, including whether the lights can be followed in daylight and the lowest voices can be distinguished on the built-in speaker. Physical boot, portraits and pitched notes were verified on a Puya FM-1 with 2.1.0. [Current and earlier hardware evidence](MONSTER-KEYS.md) · [Run the checks](../BUILDING.md)
+The 2.7.1 package is `FM-1_85020701`. All thirteen simulator suites passed on both flash models. A full 2.7.1 hardware playtest is planned, including whether the lights can be followed in daylight and the lowest voices can be distinguished on the built-in speaker. Physical boot, portraits and pitched notes were verified on a Puya FM-1 with 2.1.0. [Current and earlier hardware evidence](MONSTER-KEYS.md) · [Run the checks](../BUILDING.md)

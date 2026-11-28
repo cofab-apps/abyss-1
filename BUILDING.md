@@ -4,9 +4,9 @@ From the repository root, use Linux x86-64, Git, curl, Python 3.12 with Pillow 1
 
 ```sh
 sh scripts/build-monsters.sh
-cmp out/monster-keys.fwsc builds/seamonster-choir-2.7.0.fwsc
+cmp out/monster-keys.fwsc builds/seamonster-choir-2.7.1.fwsc
 sha256sum -c evidence/checksums.txt
-for mode in monsters choir rows sea sample ensemble sound guide voices dorian first-song finale; do
+for mode in monsters choir rows sea sample ensemble sound guide voices dorian first-song finale intro; do
     node scripts/test-performance.mjs simulator out/monster-keys.fwsc "out/$mode-60" "--$mode"
     ABYSS_FLASH=uc25hq80 ABYSS_MHZ=100 node scripts/test-performance.mjs simulator out/monster-keys.fwsc "out/$mode-100" "--$mode"
 done
@@ -24,7 +24,7 @@ python3 scripts/render-guide-evidence.py out/monsters-60 out/guide-60 out/guide-
 The 2.7.0 manual was illustrated from the released package on the simulated Puya model at 60 MHz. From the repository root:
 
 ```sh
-package=builds/seamonster-choir-2.7.0.fwsc
+package=builds/seamonster-choir-2.7.1.fwsc
 for mode in guide monsters rows sea sound sample voices dorian first-song; do
     node scripts/test-performance.mjs simulator "$package" "out/manual/$mode" "--$mode"
 done
@@ -34,7 +34,7 @@ python3 scripts/render-manual-pictures.py out/manual out/manual-pictures
 
 For direct comparisons with the previous package, use `--before-voices` and `--before-song` on the 2.6.0 package. On 2.7.0 use `--voices`, `--first-song` and `--dorian`. The last suite records the first eight long keys on a dry Loch Ness whistle and a held B at eight Depth positions. Read the Hz and cents measured from the DAC in `dorian.json`.
 
-The panel image is taken at the same instant as the native LCD capture of all four strummed seats. The LCD strips are assembled from the individual frames without redrawing their controls. [2.7.0 User Manual](docs/MANUAL.md)
+The panel image is taken at the same instant as the native LCD capture of all four strummed seats. The LCD strips are assembled from the individual frames without redrawing their controls. [2.7.1 User Manual](docs/MANUAL.md)
 
 The guide suite compares all twenty portrait and caption regions against the reviewed pixels, reads the scanned LEDs after actual key presses, tests the sound pocket across a reboot, and plays every note input. [2.7.0 results](evidence/choir/2.7.0/results.json)
 
@@ -54,7 +54,7 @@ For the touch-panel check, install Python Playwright and a compatible Chromium. 
 
 ```sh
 python3 scripts/test-sample-io.py --browser
-python3 scripts/test-simulator-launch.py simulator builds/seamonster-choir-2.7.0.fwsc
+python3 scripts/test-simulator-launch.py simulator builds/seamonster-choir-2.7.1.fwsc
 ```
 
 [Target and measured results](docs/MONSTER-KEYS.md) · [Source pins](docs/sources.lock)
@@ -65,8 +65,15 @@ Run `python3 scripts/test-dx7-loader.py out/dx7` with Playwright and Chromium in
 
 ```sh
 for chip in p25q80 uc25hq80; do
-    python3 scripts/test-usb-duet.py "$FM1_LIVE" builds/seamonster-choir-2.7.0.fwsc out/dx7/test-voice.wav "out/usb-$chip" "$chip"
+    python3 scripts/test-usb-duet.py "$FM1_LIVE" builds/seamonster-choir-2.7.1.fwsc out/dx7/test-voice.wav "out/usb-$chip" "$chip"
 done
 ```
 
 The `--finale` firmware suite also reads the native LCD and DAC, checks the external clock through the simulated MIDI IN jack, and opens a pocket and recorded shell created by 2.6.1. Run `python3 scripts/render-finale.py out/finale-60 out/dx7 out/usb-p25q80 out/finale-review` to assemble the native LCD stills, two listening comparisons and USB recording. Hardware acceptance remains open.
+
+
+## Capture the opening
+
+Run `node scripts/test-performance.mjs simulator builds/seamonster-choir-2.7.1.fwsc out/opening --intro`. The test starts at cold boot, times the visible cards from the native LCD, measures four notes from the DAC, interrupts a second boot, pages through the credits, returns to play and compares the emulated flash. Set `ABYSS_FLASH=uc25hq80 ABYSS_MHZ=100` to repeat on the UC model. Other suites wait until the opening has finished.
+
+Run `python3 scripts/render-opening.py out/opening out/opening-review` to turn the RGB565 frames and 44.1 kHz stereo capture into the illustrated plates and the five-second review film.

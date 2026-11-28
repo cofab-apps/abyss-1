@@ -1,4 +1,4 @@
-# Seamonster Choir 2.7.0 Field Guide
+# Seamonster Choir 2.7.1 Field Guide
 
 These are the sizes shown in MetaVine Labs’ 3D animated comparison. Each film link opens the scene for that creature. Two short clues describe details a child can spot in the animation. The portraits and playable sounds were made for Seamonster Choir. [Original film](https://www.youtube.com/watch?v=VciSINFWAzw) · [Art and character credits](../LICENSING.md)
 
@@ -25,4 +25,4 @@ These are the sizes shown in MetaVine Labs’ 3D animated comparison. Each film 
 | World Serpent | 40,075 km long | Coils around Earth | Red overlapping scales | [7:35](https://www.youtube.com/watch?v=VciSINFWAzw&t=455s) |
 | Space Bloop | 127,560 km long | A bright eye in space | Rows of jagged teeth | [7:55](https://www.youtube.com/watch?v=VciSINFWAzw&t=475s) |
 
-[Play the trail in the 2.7.0 User Manual](MANUAL.md#meet-a-monster) · [Text packed into the firmware](../monster-keys/field-guide.tsv)
+[Play the trail in the 2.7.1 User Manual](MANUAL.md#meet-a-monster) · [Text packed into the firmware](../monster-keys/field-guide.tsv)

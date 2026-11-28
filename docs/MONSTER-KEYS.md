@@ -1,10 +1,18 @@
 # Seamonster Choir release notes
 
-**2.7.0 beta** is the current release for the M-VAVE FM-1. [ABYSS-1 project page](../README.md) · [2.7.0 User Manual](MANUAL.md) · [Button map and combinations](MANUAL.md#button-map-and-combinations) · [2.7.0 feature definition](FEATURES.md)
+**2.7.1 beta** is the current release for the M-VAVE FM-1. [ABYSS-1 project page](../README.md) · [2.7.1 User Manual](MANUAL.md) · [Button map and combinations](MANUAL.md#button-map-and-combinations) · [2.7.1 feature definition](FEATURES.md)
+
+## Opening and credits beta 2.7.1
+
+[FM-1 firmware](../builds/seamonster-choir-2.7.1.fwsc) · [2.7.1 illustrated manual](MANUAL.md#opening-and-credits) · [Watch the startup with DAC audio](../evidence/choir/2.7.1/opening.mp4) · [Per-model measurements](../evidence/choir/2.7.1/results.json)
+
+Three monster portraits introduce a rising D–F–A–D motif, followed by Gabor Varga’s creator card. The first playable key can interrupt the intro. Hold GLO and tap SEL from an idle solo portrait for all three credits pages. HOME returns to the selected monster. The credits were opened, paged, closed and compared against the device’s simulated flash without a write. For hardware acceptance, listen at normal MASTER volume, interrupt a second cold start, and check that the credits can be read at arm’s length.
+
+Firmware ID `FM-1_85020701`. Clean rebuild SHA-256 `444381e8b612409c00f1cd6da2389959e18643f163688fb95977115dda6b78da`. Physical 2.7.1 UAT is open.
 
 ## Prototype finale beta 2.7.0
 
-[FM-1 firmware](../builds/seamonster-choir-2.7.0.fwsc) · [2.7.0 illustrated manual](MANUAL.md) · [Native LCD and DAC review](../evidence/choir/2.7.0/review.mp4) · [Per-model results](../evidence/choir/2.7.0/results.json)
+[FM-1 firmware](../builds/seamonster-choir-2.7.0.fwsc) · [2.7.0 illustrated manual](https://github.com/cofab-apps/abyss-1/blob/03b30803d6291f5fc2127c49d1a76b67a85355f3/docs/MANUAL.md) · [Native LCD and DAC review](../evidence/choir/2.7.0/review.mp4) · [Per-model results](../evidence/choir/2.7.0/results.json)
 
 - Hold FX and tap EDIT for Whistle, Hollow Bell and Double Growl. Solo pockets keep each monster’s choice. Shells keep one style per seat.
 - Hold FX and tap LFO to reverse the distortion and cavern reflections, including during loop playback.

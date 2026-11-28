@@ -27,7 +27,7 @@ play = events[-1][0] + 260
 script = out / "usb-events.txt"
 script.write_text(";".join(f"{t}:{packet}" for t, packet in events))
 env = dict(os.environ, FM1_USB_SEND="@"+str(script),
-           FM1_BENCH_KEYS=f"4200:SEQ,4300:SEQ^,{play}:PLAY,{play+100}:PLAY^")
+           FM1_BENCH_KEYS=f"1300:C4@90,1380:C4^,4200:SEQ,4300:SEQ^,{play}:PLAY,{play+100}:PLAY^")
 with (out / "usb.log").open("w") as log:
     subprocess.run([exe, "--fwsc", package, "--mhz", mhz, "--flash-chip", part, "--usb",
                     "--shot", str(play+2300), "--record", "-", "--lcd-only"],

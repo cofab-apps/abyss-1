@@ -1,24 +1,22 @@
-# ABYSS-1 · Seamonster Choir 2.7.0 beta
+# ABYSS-1 · Seamonster Choir 2.7.1 beta
 
 Seamonster Choir turns the M-VAVE FM-1 into a playable cast of 20 sea monsters. Follow a creature’s melody, shape its voice with four knobs, or give four singers a call to sing back together.
 
-**[Play 2.7.0 in the browser](https://joakimeriksson.github.io/fm1-emu/?package=https%3A%2F%2Fraw.githubusercontent.com%2Fcofab-apps%2Fabyss-1%2Fmain%2Fbuilds%2Fseamonster-choir-2.7.0.fwsc&name=Seamonster%20Choir&embed=1&mhz=60)** · **[Download the 2.7.0 FM-1 firmware](https://raw.githubusercontent.com/cofab-apps/abyss-1/main/builds/seamonster-choir-2.7.0.fwsc)**
+**[Play 2.7.1 in the browser](https://joakimeriksson.github.io/fm1-emu/?package=https%3A%2F%2Fraw.githubusercontent.com%2Fcofab-apps%2Fabyss-1%2Fmain%2Fbuilds%2Fseamonster-choir-2.7.1.fwsc&name=Seamonster%20Choir&embed=1&mhz=60)** · **[Download the 2.7.1 FM-1 firmware](https://raw.githubusercontent.com/cofab-apps/abyss-1/main/builds/seamonster-choir-2.7.1.fwsc)**
 
-**[2.7.0 User Manual](docs/MANUAL.md)** (illustrated) · [Button map and combinations](docs/MANUAL.md#button-map-and-combinations) · [2.7.0 feature definition](docs/FEATURES.md) · [2.7.0 release notes and test results](docs/MONSTER-KEYS.md#prototype-finale-beta-270)
+**[2.7.1 User Manual](docs/MANUAL.md)** (illustrated) · [Button map and combinations](docs/MANUAL.md#button-map-and-combinations) · [2.7.1 feature definition](docs/FEATURES.md) · [2.7.1 release notes and test results](docs/MONSTER-KEYS.md#opening-and-credits-beta-271)
 
-## New in 2.7.0
+## New in 2.7.1
 
-Hold one key and let the same monster whistle, ring like a hollow bell or growl an octave beneath your finger. Hold **FX** and tap **EDIT** to try each style. [Singing styles in the manual](docs/MANUAL.md#sing-one-note-three-ways)
+Lernaean Hydra, Loch Ness Monster and The Bloop appear as a four-note call rises from D to the next D. The final card credits Gabor Varga. Five seconds after the first portrait, the instrument opens on Hydra. Press a note at any point to join in immediately.
 
-![Three pictured singing styles on the native Loch Ness portrait.](evidence/choir/2.7.0/styles.png)
+![Three moments from the native FM-1 opening: Hydra, The Bloop and the creator credit.](evidence/choir/2.7.1/opening.png)
 
-- Hold **FX** and tap **LFO** to swap Anger and Cavern. Listen to a short call twice and compare how its echo fades. [Effects order](docs/MANUAL.md#swap-the-two-sea-effects)
-- Play four drum sounds from a DAW or pad track on **MIDI channel 10** while a child plays the choir. The DAW can set the loop tempo. [Notes and clock](docs/MANUAL.md#drum-with-a-second-player)
-- Pick a patch from your own **DX7 bank**, preview its two-second note and give it to a monster in Shell Sampler. [Local sample helper](docs/MANUAL.md#turn-a-dx7-voice-into-a-guest-singer)
+To read the credits later, start at a solo portrait, hold **GLO** and tap **SEL**. Release GLO. Tap SEL to turn the page and HOME to return. [Watch and hear the opening](evidence/choir/2.7.1/opening.mp4) · [Illustrated credits controls](docs/MANUAL.md#opening-and-credits)
 
 ## Quick start
 
-1. Press **Start** in the browser, or begin at Hydra’s large portrait on the FM-1. Hold one white key to hear four pitches enter in succession.
+1. Press **Start** in the browser or switch on the FM-1. Let the intro finish or press a white key. Hold one white key to hear four pitches enter in succession.
 2. Release the key and tap **GLO**. Counting the white keys from the left, play **4 → 6 → 8 → 9** at your own pace. The light returns to 4. Tap **GLO** again to read Hydra’s clues.
 3. For a duet, tap **ARP** from a fresh solo screen. Play two short notes with a gap, then lift your fingers. Bloop answers in the second bar with the same rhythm. [Build a four-singer exchange](docs/MANUAL.md#trade-calls)
 
@@ -35,13 +33,15 @@ Hold one key and let the same monster whistle, ring like a hollow bell or growl 
 
 ## Verification and playtesting
 
-**Simulator.** The published 2.7.0 package was tested on the Puya P25Q80 model at 60 MHz and the UC25HQ80 model at 100 MHz. All twelve firmware suites passed on both. The virtual USB host also transferred a complete DX7-derived sample and played the four drum notes on each model. All 27 note inputs were played, and zero missed audio refills were recorded during the guide test. [Watch the LCD and hear the DAC](evidence/choir/2.7.0/review.mp4) · [Per-model measurements](evidence/choir/2.7.0/results.json)
+**Simulator.** The packaged 2.7.1 firmware was exercised on a Puya P25Q80 at 60 MHz and a UC25HQ80 at 100 MHz. The opening’s timing, pitches, key-to-play shortcut, all three credits pages and return to the selected portrait were checked on both. [Versioned results](evidence/choir/2.7.1/results.json)
 
-**Physical FM-1.** A full 2.7.0 hardware playtest is planned. The earlier 2.1.0 installation, portrait display and pitched notes were verified on a Puya FM-1. [Physical test plan and earlier results](docs/MONSTER-KEYS.md#prototype-finale-beta-270)
+**Physical FM-1.** The opening, speaker level and credits shortcut await a hands-on 2.7.1 playtest. The earlier 2.1.0 installation and portraits were verified on a physical Puya FM-1. [Test scope and release notes](docs/MONSTER-KEYS.md#opening-and-credits-beta-271)
 
 Played it with a child? Tell us which light they followed first, which sound they liked, and where they needed help. [Report a playtest or bug](https://github.com/cofab-apps/abyss-1/issues/new?template=playtest.yml) · [Suggest a feature](https://github.com/cofab-apps/abyss-1/issues/new?template=feature-idea.yml)
 
 ## Earlier releases
+
+- **2.7.0** added three singing styles, reversible Anger and Cavern, MIDI drums and the DX7 guest helper. [2.7.0 firmware](builds/seamonster-choir-2.7.0.fwsc) · [2.7.0 illustrated manual](https://github.com/cofab-apps/abyss-1/blob/03b30803d6291f5fc2127c49d1a76b67a85355f3/docs/MANUAL.md)
 
 - **2.6.1** put the live keyboard in D Dorian and separated the twenty saved voices. [Firmware](builds/seamonster-choir-2.6.1.fwsc) · [Illustrated manual](https://github.com/cofab-apps/abyss-1/blob/9d520e70702077ec17e01e55d2b15fc8ab1d627c/docs/MANUAL.md)
 

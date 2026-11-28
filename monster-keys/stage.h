@@ -204,9 +204,11 @@ static void guidance(int guide,uint32_t keys)
     cv_blit(0,193);
 }
 
+static int drawn_card=-1;
 void app_ui_init(void)
 {
     lcd_fill(0,0,240,240,OCEAN);
+    drawn_card=portrait_id=-1;
     redraw=1;
 }
 static int grid_visible, grid_id[SEATS]={-2,-2,-2,-2}, grid_light[SEATS];
@@ -406,10 +408,12 @@ static void paint_sampler(void)
     plat_lights((sample_arm?(1u<<B_REC):0)|(sample_pos>=0?LED_PLAY_GREEN:0),musical_keys,0,0,0);
     redraw=0;
 }
+#include "credits.h"
 void app_frame(void)
 {
     input_monster();
     uint32_t now=plat_ms();
+    if(opening_frame(now)) return;
     if(now-previous_paint<65 && !redraw) return;
     previous_paint=now;
     if(sample_visible!=sample_mode) {

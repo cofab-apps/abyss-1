@@ -74,7 +74,7 @@ with sync_playwright() as playwright:
         assert response.ok
         actual_hash = hashlib.sha256(response.body()).hexdigest()
     assert actual_hash == hashlib.sha256(Path(package).read_bytes()).hexdigest()
-    page.wait_for_function("Number(document.querySelector('#status').textContent.match(/([0-9.]+) s$/)?.[1]) >= 2", timeout=60000)
+    page.wait_for_function("Number(document.querySelector('#status').textContent.match(/([0-9.]+) s$/)?.[1]) >= 7", timeout=60000)
     assert "60 MHz" in page.locator("#status").inner_text()
     page.locator("#panel").scroll_into_view_if_needed()
     panel = page.locator("#panel").bounding_box()

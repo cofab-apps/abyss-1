@@ -72,3 +72,8 @@ f0fc5e08a1d4ce30111124ad9c8f21a9ec29e97f05c4940e1fc8f711151fadb8  evidence/choir
 9622a8b844658b89787a3b15d2419ac0359e58531cff623ac7abe7bd638f2aef  evidence/choir/2.7.0/review.mp4
 c7b2e3a20317e45550f26022927f322412367bb10dc25ee67e1fbbad84669d8e  evidence/choir/2.7.0/styles.png
 b86f8ed59be717469613eadd9764eacebebac714047bdd8f6bfd8b3f96d8782d  evidence/choir/2.7.0/usb-duet.mp3
+444381e8b612409c00f1cd6da2389959e18643f163688fb95977115dda6b78da  builds/seamonster-choir-2.7.1.fwsc
+3ee4041a2f2cfd3f38bd30eb1f9f3a592161f8f44144bf33af074792ecf036cd  evidence/choir/2.7.1/credits.png
+512238ffc0d834086a135a957d582c50e7e99dee060d783c10405ad2861f6309  evidence/choir/2.7.1/opening.mp4
+4be051033763f5b251148bebb3e3dd1464eda982db089c381069ff990a5a8c4d  evidence/choir/2.7.1/opening.png
+b30fbc7d543dfe37d973b3413a406d872bc844a1f06cd31729a4b65078406d54  evidence/choir/2.7.1/results.json

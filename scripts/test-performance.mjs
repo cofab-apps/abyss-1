@@ -65,13 +65,13 @@ function chipInput(bytes) {
     new Uint8Array(chip.memory.buffer, at, bytes.length).set(bytes);
     return at;
 }
-function boot(saved, packageBytes=file) {
+function boot(saved, packageBytes=file, settle=true) {
     // Select the flash before each boot, including the saved-favourite restart.
     chip.fm1_flash_part(flashPart === 'uc25hq80' ? 1 : 0);
     const at = chipInput(packageBytes);
     assert.equal(chip.fm1_boot_fwsc(at, packageBytes.length, 0, 0, clock), 0);
     if (saved?.length) assert.equal(chip.fm1_flash_restore(chipInput(saved),saved.length),0);
-    run(1300, false, true);
+    if(settle) { run(1300,false,true); run(1200); }
 }
 function btn(id){chip.fm1_key(id,1);run(50);chip.fm1_key(id,0);run(70);}
 function enc(id,d){chip.fm1_enc(id,d);run(105);}
@@ -89,7 +89,10 @@ function movieEnd() {
     fs.closeSync(video);
     if(panelVideo!==undefined) fs.closeSync(panelVideo);
 }
-if (process.argv.includes('--finale')) {
+if (process.argv.includes('--intro')) {
+    const {checkOpening}=await import('./test-intro.mjs');
+    checkOpening({boot,chip,run,enc,btn,shots,screen,out,movieStart,movieEnd,hash:hash(file),flashPart,clock});
+} else if (process.argv.includes('--finale')) {
     const {checkFinale}=await import('./test-finale.mjs');
     checkFinale({boot,chip,run,enc,btn,shots,screen,out,movieStart,movieEnd,hash:hash(file),flashPart,clock});
 } else if (process.argv.includes('--first-song') || process.argv.includes('--before-song')) {

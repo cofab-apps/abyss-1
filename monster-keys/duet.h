@@ -15,6 +15,7 @@ static void drum_message(int note,int velocity)
     for(int i=0;i<DRUMS;i++) if(note==drum_notes[i]) {
         struct drum_hit *d=&drums[i];
         if(velocity) {
+            dismiss_opening();
             if(i==CLOSED_HAT) drums[OPEN_HAT].left=0;
             *d=(struct drum_hit){drum_lengths[i],drum_lengths[i],0,(unsigned)velocity};
         } else if(d->left>512) d->left=512;

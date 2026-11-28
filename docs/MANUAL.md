@@ -1,8 +1,8 @@
-# Seamonster Choir 2.7.0 User Manual
+# Seamonster Choir 2.7.1 User Manual
 
-**Illustrated guide to the 2.7.0 beta for the M-VAVE FM-1.** Start at Hydra’s large portrait. Tap **GLO**, then follow the lit white keys at your own pace. To bring a second monster into the music, tap **GLO** to leave the trail and try [Call & Answer](#trade-calls).
+**Illustrated guide to the 2.7.1 beta for the M-VAVE FM-1.** The five-second opening leads to Hydra’s large portrait. Tap **GLO**, then follow the lit white keys at your own pace. To bring a second monster into the music, tap **GLO** to leave the trail and try [Call & Answer](#trade-calls).
 
-[ABYSS-1 project page, player and firmware](../README.md) · [Button map and combinations](#button-map-and-combinations) · [2.7.0 feature definition](FEATURES.md) · [2.7.0 release notes](MONSTER-KEYS.md#prototype-finale-beta-270)
+[ABYSS-1 project page, player and firmware](../README.md) · [Button map and combinations](#button-map-and-combinations) · [2.7.1 feature definition](FEATURES.md) · [2.7.1 release notes](MONSTER-KEYS.md#opening-and-credits-beta-271)
 
 **SELECT** is the rotary knob beside MASTER. **SEL** is a separate button on the right, labeled **SCL** on the simulator. **PLAY** means the physical **PLAY/STOP** button. In this guide, count **white keys** along the long bottom row of 16, starting at the left. The shorter raised keys above them are separate expressive keys.
 
@@ -10,6 +10,7 @@
 |---|---|
 | Change the voice or effects order | [Three singing styles](#sing-one-note-three-ways) · [Two effect orders](#swap-the-two-sea-effects) |
 | Play with a DAW or import an FM sound | [MIDI drum duet](#drum-with-a-second-player) · [DX7 guest singer](#turn-a-dx7-voice-into-a-guest-singer) |
+| Read the credits again | [Opening and credits](#opening-and-credits) |
 | Read the portrait or play the lit key | [Meet a monster](#meet-a-monster) · [Button map and combinations](#button-map-and-combinations) |
 | Play a multi-headed voice, shape a note or arpeggiate a chord | [Sound design controls](#design-a-monsters-sound) |
 | Pick a voice, make it growl or dive | [Shape the voice](#shape-the-voice) · [Dive underwater](#dive-underwater) |
@@ -19,7 +20,26 @@
 | Make a loop and arrange three songs | [Loop a phrase](#loop-a-phrase) · [Put three songs in shells](#put-three-songs-in-shells) |
 | Work out why a control did something unexpected | [Controls by screen](#controls-by-screen) · [Troubleshooting](#when-something-sounds-wrong) |
 
-The LCD and panel illustrations in this manual were captured from the packaged 2.7.0 firmware in the FM-1 simulator. Earlier audio and video examples are labeled with the version recorded. A full physical FM-1 playtest of 2.7.0 is planned.
+The opening and credits illustrations were captured from the 2.7.1 package in the FM-1 simulator. The other illustrated controls retain their 2.7.0 captures. Physical testing of 2.7.1 is pending.
+
+## Opening and credits
+
+When the first portrait appears, listen for **D, F, A, high D**. Hydra, Loch Ness and The Bloop appear in time with the first three notes. The last note introduces **Created by Gabor Varga**. After five seconds the normal Hydra portrait appears, ready for play. MASTER controls the opening volume. Press a piano key during the opening to skip ahead and sound that note immediately.
+
+![Opening portraits and creator card captured on the native LCD.](../evidence/choir/2.7.1/opening.png)
+
+**Read at your own pace.** From any solo portrait, with the piano keys up and the solo recorder idle, hold the **GLO panel button** and tap **SEL**. Release GLO. The simulator labels SEL **SCL**. The credits stay open and silent until you leave.
+
+| Gesture | What happens |
+|---|---|
+| Tap SEL or turn the SELECT knob one click right | Advance through creator, portrait sources and technology credits. Three markers show the current page. Advancing from page three returns to page one. |
+| Turn SELECT one click left | Turn back one page. |
+| Tap HOME | Return to the portrait you opened the credits from. |
+| Press a piano key | Return to that monster and play the note immediately. |
+
+![All three retrievable pages from the FM-1 display, showing creator, artwork and technology credits.](../evidence/choir/2.7.1/credits.png)
+
+Opening the credits keeps the current monster, its edits, and the saved songs. The page position lasts only while the credits are open. The next visit starts on the creator page. [Watch with the captured instrument sound](../evidence/choir/2.7.1/opening.mp4) · [Full credits, individual SCP authors and license notices](../LICENSING.md)
 
 ## Meet a monster
 
@@ -58,6 +78,7 @@ All 14 control buttons have a job from the large portrait. The table also shows 
 |---|---|---|
 | FX + EDIT | Hold FX and tap EDIT on a portrait or occupied choir seat. | The next singing style lights up. |
 | FX + LFO | Hold FX and tap LFO. | The displayed order of Anger and Cavern swaps. |
+| GLO + SEL | On a solo portrait with the keys up and the recorder idle, hold GLO and tap SEL. | Read the credits. SEL advances and HOME returns. |
 | GLO + PLAY | On the solo portrait hold GLO, tap PLAY, then let go. | Hear a short creature call even with a recorded solo take. Ordinary PLAY still plays the take. |
 | GLO + SAVE | On the solo portrait hold GLO, tap SAVE, then let go. | The current monster stays selected and its own saved settings return. The trail stays in its previous state. |
 | White + paired raised key | Keep the white key down and lean onto the raised key just to its right. | The pitch bends. Holding the pair grows into a rougher sound over 0.7 seconds. |
@@ -299,4 +320,4 @@ A solo take holds up to 30 seconds or 512 changes of gesture, whichever comes fi
 | Shelf PLAY gives no song. | **NO NOTES: RECORD IN CHOIR** means the order has no recorded notes to play. Exit with GLO, tap REC in the choir, play a phrase, stop it and save it in a shell. A saved cast by itself is silent. |
 | The recording plays once, or stops sooner than expected. | The large portrait replays a solo take once. Use HOME and the four-seat recorder for a continuous 32-step loop. Shelf PLAY ends after the last playable entry in the order. |
 
-[ABYSS-1 project page](../README.md) · [2.7.0 feature definition](FEATURES.md) · [2.7.0 test results and hardware playtest](MONSTER-KEYS.md#prototype-finale-beta-270)
+[ABYSS-1 project page](../README.md) · [2.7.1 feature definition](FEATURES.md) · [2.7.1 test results and hardware playtest](MONSTER-KEYS.md#opening-and-credits-beta-271)
