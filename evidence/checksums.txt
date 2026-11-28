@@ -29,3 +29,11 @@ df4751e91f8d0123cbef7b8ce2820ec12ff9244b149e104066ce918dc9168bb7  evidence/choir
 dc76972de3d1722a224c875e039911b44ff074641139bf698045ffa5dee13552  evidence/choir/2.6.0/field-guide.png
 afe91b9519583d94a8a0141466393b7120759fd5c3379cbdb23d68924888c92e  evidence/choir/2.6.0/glow-trail.webp
 5379e8a0d992fef5c5b9741684bc0abf0fb94c2f9d9fdbfb905be8b30fb7bba3  evidence/choir/2.6.0/results.json
+bbbab216f23519fe98111df16e9179039493e670005f0455d063fe8220ffd57d  evidence/choir/2.6.0/manual/four-turns.png
+6dace3a1e806b7f0b17f779f4c7c02509d724d14dedf33d41624f68423526f43  evidence/choir/2.6.0/manual/guest.png
+9f15913d23cd36dc05e845a02ec513cb5c1ea3c0aafee7449612d7503ecffcff  evidence/choir/2.6.0/manual/sampler.png
+4b61568de26a7758373e67f73ba46d0b9d47adbea208c7cdd9dfd1bef2602df6  evidence/choir/2.6.0/manual/shell-order.png
+16c4574d549d8445fbbe92a3eea0a1e1f6f1ec1a131b4151a3b97d014335636a  evidence/choir/2.6.0/manual/sound-pages.png
+ec3c44dcbddf5c3c289975e82dfbd2fd23c76e880e1cb5a341994c19745f8d97  evidence/choir/2.6.0/manual/strum-panel.webp
+4c2f42bf731a6c03281584398d6dcc09ccf9a7289afdef1ed889980bbc3be2b1  evidence/choir/2.6.0/manual/voice-and-sea.png
+f0fc5e08a1d4ce30111124ad9c8f21a9ec29e97f05c4940e1fc8f711151fadb8  evidence/choir/2.6.0/manual/voice-pocket.png

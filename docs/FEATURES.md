@@ -1,6 +1,6 @@
 # Seamonster Choir 2.6.0 beta — feature definition
 
-Seamonster Choir turns the M-VAVE FM-1 into an instrument for playing by ear. A child can give each creature a voice, decide who enters a chord, record a musical exchange, and arrange three short songs into a performance. This page defines the behavior of the downloadable beta. The player manual gives the button sequences. [Illustrated manual](MANUAL.md) · [Play or download](../README.md) · [Release measurements](MONSTER-KEYS.md#field-guide-and-glow-trail-beta-260)
+Seamonster Choir turns the M-VAVE FM-1 into an instrument for playing by ear. A child can give each creature a voice, decide who enters a chord, record a musical exchange, and arrange three short songs into a performance. This page defines the behavior of the downloadable beta. The player manual gives the button sequences. [Illustrated 2.6.0 User Manual](MANUAL.md) · [Play or download](../README.md) · [Release measurements](MONSTER-KEYS.md#field-guide-and-glow-trail-beta-260)
 
 ## Portrait field guide and Glow Trail
 
@@ -12,7 +12,7 @@ Solo SAVE holds one sound in RAM. GLO + SAVE recalls its monster, four voice set
 
 ## The twenty voices
 
-Play the same key and hold it for one second. The first sound, the pitches that join it and the sustained rhythm are part of each preset. These are original musical interpretations of the portraits. [Hear five before-and-after examples](../evidence/choir/2.5.0/listen.mp4) · [Portrait provenance](../LICENSING.md)
+Play the same key and hold it for one second. The first sound, the pitches that join it and the sustained rhythm are part of each preset. These are original musical interpretations of the portraits. [Hear five voices in 2.4.0 and 2.5.0](../evidence/choir/2.5.0/listen.mp4) · [Portrait provenance](../LICENSING.md)
 
 | Monster | Listen for | Monster | Listen for |
 |---|---|---|---|
@@ -69,4 +69,4 @@ The solo keyboard can play four notes, including four independent Hydra chords. 
 
 ## Verification and hardware scope
 
-The 2.6.0 package is `FM-1_85020600`. The release report records the emulator runs and DAC comparisons. Gabor’s documented physical boot, portraits and played notes apply to 2.1.0 on a Puya FM-1. The remaining listening test is whether a player can identify the new voices without the screen and hear the low layers on the built-in speaker. [Current and earlier hardware evidence](MONSTER-KEYS.md) · [Run the checks](../BUILDING.md)
+The 2.6.0 package is `FM-1_85020600`. All eight simulator suites passed on both flash models. A full 2.6.0 hardware playtest is planned, including whether the lights can be followed in daylight and the lowest voices can be distinguished on the built-in speaker. Physical boot, portraits and pitched notes were verified on a Puya FM-1 with 2.1.0. [Current and earlier hardware evidence](MONSTER-KEYS.md) · [Run the checks](../BUILDING.md)

@@ -1,6 +1,8 @@
-# Seamonster Choir 2.6.0 beta — player manual
+# Seamonster Choir 2.6.0 User Manual
 
-**Make your first exchange.** Start the [browser instrument](../README.md) or switch on an FM-1 running this beta. From a fresh solo screen, press **ARP**, play two short notes, then lift both fingers. Hydra calls in the first bar. Bloop answers in the next. Leave a gap between the notes and listen for the same gap in the answer.
+**Illustrated guide to the 2.6.0 beta for the M-VAVE FM-1.** Start at Hydra’s large portrait. Tap **GLO**, then follow the lit white keys at your own pace. To bring a second monster into the music, tap **GLO** to leave the trail and try [Call & Answer](#trade-calls).
+
+[ABYSS-1 project page, player and firmware](../README.md) · [Button map and combinations](#button-map-and-combinations) · [2.6.0 feature definition](FEATURES.md) · [2.6.0 release notes](MONSTER-KEYS.md#field-guide-and-glow-trail-beta-260)
 
 **SELECT** is the rotary knob beside MASTER. **SEL** is a separate button on the right, labeled **SCL** on the simulator. **PLAY** means the physical **PLAY/STOP** button. In this guide, count **white keys** along the long bottom row of 16, starting at the left. The shorter raised keys above them are separate expressive keys.
 
@@ -15,7 +17,7 @@
 | Make a loop and arrange three songs | [Loop a phrase](#loop-a-phrase) · [Put three songs in shells](#put-three-songs-in-shells) |
 | Work out why a control did something unexpected | [Controls by screen](#controls-by-screen) · [Troubleshooting](#when-something-sounds-wrong) |
 
-The sound-page pictures show 2.5.0 on the native simulator LCD. The choir, sampler and song-shelf examples were recorded on 2.4.0. For an audible example, the 23-second recording starts with a forward and reverse strum, then plays a sampled reply and three saved songs. [Watch and listen](../evidence/choir/2.4.0/ensemble.mp4)
+The LCD and panel illustrations in this manual were captured from the packaged 2.6.0 firmware in the FM-1 simulator. Earlier audio and video examples are labeled with the version recorded. A full physical FM-1 playtest of 2.6.0 is planned.
 
 ## Meet a monster
 
@@ -57,6 +59,8 @@ All 14 control buttons have a job from the large portrait. The table also shows 
 
 Use the solo trail with the transport idle. Opening an editor or starting a take gives that screen priority. Tapping GLO from an editor or the octave arpeggiator goes straight to trail play. On a computer with the simulator focused, **6** is GLO, **8** is SAVE and **Space** is PLAY.
 
+![The 2.6.0 LCD when GLO + SAVE is tried with an empty pocket, after SAVE stores Hydra, and after GLO + SAVE recalls her.](../evidence/choir/2.6.0/manual/voice-pocket.png)
+
 ## Give Bloop your sound
 
 1. From a fresh solo screen press **ARP**, then **PLAY** to leave the game with Hydra and Bloop seated. Turn **SELECT** two seats to bottom-left Bloop. On an existing choir, select the seat you want to use.
@@ -64,7 +68,7 @@ Use the solo trail with the transport idle. Opening an editor or starting a take
 3. Press **REC**, play a short click and press **REC** again. Check the waveform and press **PLAY** to audition it. At the bottom, **SAVE > THE BLOOP** identifies the singer that will receive it.
 4. Press **SAVE**. The four-seat choir returns, with a small cyan waveform beside Bloop. To keep the arrangement in shell A, press **SAVE** again on this choir screen after stopping playback and releasing the keys.
 
-![Left to right: Crab’s captured waveform with Bloop as the destination, Bloop with a cyan guest marker, and the same seat with a red missing marker after reboot.](../evidence/choir/2.4.0/guide/guest.png)
+![Bloop has a cyan waveform marker after a clip is assigned. After reboot the marker turns red and the display reads GUEST MISSING.](../evidence/choir/2.6.0/manual/guest.png)
 
 Press **ARP**, play your call and release the keys. Bloop answers in your rhythm with the captured sound. Higher notes play the clip faster. Choose any other seat before opening the sampler to move the guest there. One choir seat can use the sample at a time. Recording into the sampler again leaves the assigned clip available until you assign another. To give the seat its original synth voice back, select it, open **SEQ**, press **EDIT**, and return with **SEQ**.
 
@@ -74,7 +78,7 @@ A song remembers the guest seat. The audio clip lives in RAM. After power-off th
 
 From the stopped choir with all keys up, hold **EDIT** for just over half a second until **STRUM THE CHOIR** appears. Hold one of the eight leftmost white keys. Sweep the four rightmost white keys. From left to right they play the top-left, top-right, bottom-left and bottom-right portraits. Sweep backwards or pause between two singers. Each synth singer sustains while the same root stays down. A sampled guest plays to the end of its clip. Tap a pad again to rearticulate it, or lift the root to release everyone. Empty seats stay quiet. Hold EDIT again for one-key harmony. REC, ARP and PLAY also leave strum mode.
 
-![Simulator panel with the far-left root held and all four portraits sounding.](../evidence/choir/2.4.0/guide/strum-panel.png)
+![Simulator panel with the far-left root held and all four portraits sounding.](../evidence/choir/2.6.0/manual/strum-panel.webp)
 
 | White keys | What your hand does |
 |---|---|
@@ -90,7 +94,7 @@ While the choir is stopped, release the keys and hold **GLO** for just over half
 
 Tap one of the **first three white keys** to hear one pass of its saved song. To make an order, press **REC**, then tap three occupied shells on those same keys. For **C → A → B**, tap the third, first and second white keys. Repeated shells are allowed. The third tap saves the order. **PLAY** performs the three songs once, 32 steps each. Press PLAY again to stop early. Both preview and chain playback return you to your working song.
 
-![Three moments from one C–A–B performance. The cyan progress line moves beneath C, then A, then B.](../evidence/choir/2.4.0/guide/shell-order.png)
+![Three moments from one C–A–B performance. The cyan progress line moves beneath C, then A, then B.](../evidence/choir/2.6.0/manual/shell-order.png)
 
 **Try it by ear.** Record two short low notes and save them in A. Record one high note and save it in B. Choose a different monster, record a third phrase and save it in C. Preview them with the three lowest white keys. In the pictures, the white underline stays under your selected shell and the shorter cyan bar shows which shell is playing. A full C–A–B performance lasts 14.4 seconds, including any rests you recorded.
 
@@ -102,7 +106,7 @@ Tap **Start** in the [player](../README.md). From a fresh solo screen, press **A
 
 With four occupied seats, the first note starts the clock. The top-left singer gets beats 1–2, then the top-right gets beats 3–4. In bar two, the bottom-left answers the first call and the bottom-right answers the second. Follow the gold marker and leave gaps for the replies. A row with one singer gives that monster all four beats. If the lower row is empty, ARP adds a partner.
 
-![Reading left to right across each row, the gold marker and lit border move from the two callers above to the two answering singers below.](../evidence/choir/2.4.0/guide/four-turns.png)
+![Reading left to right across each row, the gold marker and lit border move from the two callers above to the two answering singers below.](../evidence/choir/2.6.0/manual/four-turns.png)
 
 | When | What to do or listen for |
 |---|---|
@@ -121,7 +125,7 @@ Press **HOME** for the four portrait seats. From a fresh choir, tap **SEL** thre
 
 On the solo screen, turn SELECT, PRESETS or ALGORITHM to browse. Each position selects one portrait and its voice. Change creatures with your fingers off the keys to hear a short audition. Hold several white keys to play up to four notes of the same creature. OCT− and OCT+ move the register one octave below or above the middle setting.
 
-![Hydra on the solo screen, the green Wobble meter, and the red Depth meter on Loch Ness Monster.](../evidence/choir/2.4.0/guide/voice-and-sea.png)
+![Hydra’s red Mouth meter, El Gran Maja’s yellow Cave meter and the red Sea FX Depth meter on Loch Ness Monster.](../evidence/choir/2.6.0/manual/voice-and-sea.png)
 
 K1 opens the mouth, K2 adds teeth, K3 adds wobble and K4 adds cave echo. In the choir each seat remembers its own settings. A paired raised key bends a held white note. Hold both for up to 0.7 seconds to open and roughen the sound. Releasing the raised key takes you back to the white note.
 
@@ -131,7 +135,7 @@ For continuous force on a physical keyboard, hold ENV for at least 0.55 seconds 
 
 Start on the large portrait. Choose **Lernaean Hydra** and hold one white key. Listen for the root, minor third, fifth and upper octave entering about 30 milliseconds apart. Choose **Crab Monster** and play three short notes like a drummer. Then play one long **Colossal Whale** note. Give it time to swell. These sound designs interpret the portraits. The instrument generates them each time you play.
 
-![Native solo LCD showing LFO rates and destinations, the four envelope stages, and filter and oscillator amounts.](../evidence/choir/2.5.0/sound-pages.png)
+![Native solo LCD showing LFO rates and destinations, the four envelope stages, and filter and oscillator amounts.](../evidence/choir/2.6.0/manual/sound-pages.png)
 
 | Press on the solo screen | K1 | K2 | K3 | K4 |
 |---|---|---|---|---|
@@ -175,6 +179,8 @@ Press **SEQ** from a solo monster or the choir. Shell Sampler starts with a play
 
 The sampler holds one mono clip in RAM at 11,025 samples per second. It plays one sample voice at a time. Switching out of the sampler keeps the clip for this session. Switching off reloads the starter chirp. **SAVE in the sampler assigns the clip and returns to the choir. SAVE in the choir writes the arrangement and sea settings to shell A.** Keep original recordings on the computer.
 
+![Shell Sampler showing a monster source in Pitched Keys and a USB Audio source in Four Slices. SAVE names the destination singer on both screens.](../evidence/choir/2.6.0/manual/sampler.png)
+
 ### Load a sound from a computer
 
 **Transfer an audio file.** Download [sample-loader.html](../tools/sample-loader.html) using GitHub’s download button and open the saved file in a browser with Web MIDI SysEx support. Connect USB, press SEQ on the FM-1, click **Find MIDI ports** and select the FM-1 for both directions. Choose the file and starting second, then **Send to sampler**. Wait for **Clip received** before playing. The loader uses the first two seconds from your chosen start and checks the completed transfer. If the browser requires a local web server, run `python3 -m http.server 8000` in the folder containing the downloaded file and open `http://localhost:8000/sample-loader.html`.
@@ -217,4 +223,4 @@ A solo take holds up to 30 seconds or 512 changes of gesture, whichever comes fi
 | A shell preview works, but PLAY shows **EMPTY SHELL**. | Preview needs only the shell you tapped. PLAY needs all three positions in the order to point to occupied shells. With only A filled, try shelf REC and tap A three times. |
 | The recording plays once, or stops sooner than expected. | The large portrait replays a solo take once. Use HOME and the four-seat recorder for a continuous 32-step loop. Shelf PLAY ends after three complete phrases. |
 
-[Play or download](../README.md) · [Feature definition](FEATURES.md) · [Measured results and physical UAT](MONSTER-KEYS.md)
+[ABYSS-1 project page](../README.md) · [2.6.0 feature definition](FEATURES.md) · [2.6.0 test results and hardware playtest](MONSTER-KEYS.md#field-guide-and-glow-trail-beta-260)

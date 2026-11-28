@@ -6,8 +6,16 @@ For a playback issue, include the firmware version, device or browser, exact ges
 
 ## Keep the player documentation with the release
 
-When a change reaches players, update the [feature definition](docs/FEATURES.md) with its behavior, limits and observable acceptance criteria. Update the [player manual](docs/MANUAL.md) in the same release with the starting screen, exact gestures, expected sound or screen response, and what survives a power cycle. Keep the README links and the simulator’s chosen package in step. Development ideas belong in the backlog until a playable package ships.
+Use the package selected by `simulator/firmwares.json` as the release version. Keep the same order on the ABYSS-1 project page for each release:
 
-If a screen, control or visual cue changes, take a fresh image from the packaged simulator. Place it beside the instructions it explains and give it descriptive alt text. The 2.4.0 guide pictures came from the Puya 60 MHz target. Four-turn frames came from the rows suite. The guest sequence shows the sampler immediately after capture, the assigned seat and the missing seat after reboot. The strum illustration uses the simulator panel renderer with the active LCD and LEDs. The shell sequence shows C, A and B partway through their phrases. Keep simulator and physical evidence labeled separately.
+1. Give the version and release status, followed by the browser player, downloadable firmware, illustrated **X.Y.Z User Manual**, combinations, feature definition and current release notes.
+2. Under **New in X.Y.Z**, introduce the changes with a native picture and a gesture a player can try.
+3. Give a **Quick start** and a **What you can play** table covering the instrument as it works in this release.
+4. Under **Verification and playtesting**, give simulator results and physical-device results separately. Identify the version and hardware for any physical result. Mark a planned playtest as planned.
+5. Put earlier versions, recordings and credits after the current release information.
 
-Run `python3 scripts/check-player-docs.py` from the checkout. The firmware workflow runs the same release-heading and local-link checks. Check changed gestures against the actual package as described in [BUILDING.md](BUILDING.md).
+Use the title **Seamonster Choir X.Y.Z User Manual** at the stable **docs/MANUAL.md** path. Update the manual, its button combinations, the feature definition and the current release summary alongside any change to released behavior. For each gesture, include its starting screen, what to press or hold, what is heard or displayed, and what survives a restart. Credit the creator in the README. Describe test outcomes in neutral language and link to the evidence.
+
+Use the packaged simulator to capture changed visual cues. Keep pictures beside the instructions they explain, add descriptive alt text, and label the source version of older recordings. [Reproduce the manual illustrations](BUILDING.md#capture-the-user-manual-illustrations)
+
+Run `python3 scripts/check-player-docs.py` before calling a release live. It checks the project page structure, current player and download, versioned guide titles, button-combination link, illustrations and release notes. The firmware workflow runs the same check.

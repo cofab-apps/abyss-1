@@ -1,6 +1,6 @@
-# Seamonster Choir
+# Seamonster Choir release notes
 
-For the current instrument, see the [feature definition](FEATURES.md) and [illustrated player manual](MANUAL.md). This page records versioned tests, hardware evidence and open checks.
+**2.6.0 beta** is the current release for the M-VAVE FM-1. [ABYSS-1 project page](../README.md) · [2.6.0 User Manual](MANUAL.md) · [Button map and combinations](MANUAL.md#button-map-and-combinations) · [2.6.0 feature definition](FEATURES.md)
 
 ## Field guide and Glow Trail beta 2.6.0
 
@@ -11,11 +11,11 @@ All 20 solo portraits now show the size from the reference film and two visible 
 | Tested on the packaged simulator | Result |
 |---|---|
 | Puya P25Q80 at 60 MHz and UC25HQ80 at 100 MHz | All eight suites passed on both targets. The guide run played all 27 note inputs and missed zero DAC refills on each. The choir, recorder, sampler, synth, earlier saved-song fixtures and shell regressions also passed. |
-| Portrait content | The original film supplies the on-screen size of every creature. We reviewed all 60 caption lines on the native LCD. All twenty 168 × 168 resting portraits matched the 2.5.0 package pixel for pixel. |
+| Portrait content | The original film supplies the on-screen size of every creature. All 60 caption lines were reviewed on the native simulator LCD. All twenty 168 × 168 resting portraits matched the 2.5.0 package pixel for pixel. |
 | Trail and shortcuts | The scanned LEDs followed Hydra’s keys 4, 6, 8 and 9, then returned to 4. An off-pattern note sounded and left the target in place. GLO + SAVE restored an edited voice. GLO + PLAY made an audible call and the earlier solo take retained its rest. Reboot cleared the pocket. |
 | Browser | Touch Chromium fetched the release bytes, displayed Hydra, played and released a note, and browsed away and back. |
 
-**Physical UAT for Gabor.** On the FM-1 at normal viewing distance, read Scylla’s height and point out the two traits. Give a child Hydra and let them find and follow the first four lit white keys without counting for them. Try the light in daylight, try both GLO combinations one-handed, then enter the choir and hold GLO to open the shells. Record where the eyes or fingers hesitate. This release has simulator evidence. The earlier physical boot and play result below is for 2.1.0 on Puya.
+**Physical FM-1 playtest — planned.** The full 2.6.0 instrument is due to be tested on hardware. Checks include the speaker and headphone output, all 14 panel controls and their combinations, recording and replay, sampled voices, and shell recall after power-off. To check the new cues, read Scylla’s height at playing distance, follow Hydra’s four key lights in daylight and try both GLO combinations one-handed. The recorded physical installation and playback results are for [2.1.0 on a Puya FM-1](#physical-fm-1-with-puya-p25q80-flash).
 
 ## Sound design beta 2.5.0
 
@@ -146,9 +146,9 @@ On each model the first save changed sector `0xD8000`. After restoring the saved
 
 ### Physical FM-1 with Puya P25Q80 flash
 
-On 27 November 2026 Gabor installed the released package on a black M-VAVE FM-1. M-Flasher 0.10.0 reported stock 015, chip ID `0x856014` (1 MiB) and m-bootloader 2.3-6bc8f45 before the write. It identified the package as `FM-1_709020100`, saved a full backup and verified all 203 sectors in the write plan. The settings and Bluetooth erase option was selected for this installation.
+On 27 November 2026 the 2.1.0 package was installed on a black M-VAVE FM-1. M-Flasher 0.10.0 reported stock 015, chip ID `0x856014` (1 MiB) and m-bootloader 2.3-6bc8f45 before the write. It identified the package as `FM-1_709020100`, saved a full backup and verified all 203 sectors in the write plan. The settings and Bluetooth erase option was selected for this installation.
 
-After boot, the physical LCD showed Lernaean Hydra, Jacob Leviathan and The Bloop, including the Wobble control. Gabor’s phone video shows live key presses and captures pitched tones during play. Physical four-part looping, favourite recall after power-off, USB identity, installation from another firmware, switching away and a UC25HQ80 unit remain unverified.
+After boot, the physical LCD showed Lernaean Hydra, Jacob Leviathan and The Bloop, including the Wobble control. Live key presses and pitched tones were recorded on video during play. Physical four-part looping, favourite recall after power-off, USB identity, installation from another firmware, switching away and a UC25HQ80 unit remain unverified.
 
 ### Repeat the emulator checks
 

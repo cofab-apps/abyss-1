@@ -1,41 +1,49 @@
-# Seamonster Choir 2.6.0 beta
+# ABYSS-1 · Seamonster Choir 2.6.0 beta
 
-**[Play Seamonster Choir](https://joakimeriksson.github.io/fm1-emu/?package=https%3A%2F%2Fraw.githubusercontent.com%2Fcofab-apps%2Fabyss-1%2Fmain%2Fbuilds%2Fseamonster-choir-2.6.0.fwsc&name=Seamonster%20Choir&embed=1&mhz=60)** · [Download 2.6.0 beta for FM-1](builds/seamonster-choir-2.6.0.fwsc) · [Previous 2.5.0](builds/seamonster-choir-2.5.0.fwsc) · [Hear five voices before and after](evidence/choir/2.5.0/listen.mp4) · [See and hear the four turns and sea effects](evidence/choir/rows-and-sea-2.2.0.mp4)
+Seamonster Choir turns the M-VAVE FM-1 into a playable cast of 20 sea monsters. Follow a creature’s melody, shape its voice with four knobs, or give four singers a call to sing back together.
 
-Play twenty sea monsters on the M-VAVE FM-1. Trade singing calls, shape a four-part choir or turn a sound from home into an instrument.
+**[Play 2.6.0 in the browser](https://joakimeriksson.github.io/fm1-emu/?package=https%3A%2F%2Fraw.githubusercontent.com%2Fcofab-apps%2Fabyss-1%2Fmain%2Fbuilds%2Fseamonster-choir-2.6.0.fwsc&name=Seamonster%20Choir&embed=1&mhz=60)** · **[Download the 2.6.0 FM-1 firmware](https://raw.githubusercontent.com/cofab-apps/abyss-1/main/builds/seamonster-choir-2.6.0.fwsc)**
 
-**Try GLO on Hydra.** Read her three portrait clues, tap the top-row **GLO** button and play the white keys that light up: **4 → 6 → 8 → 9**. Save a sound you like with **SAVE**. Hold **GLO** and tap **SAVE** to bring it back during this session. [Native pictures and player guide](docs/MANUAL.md#meet-a-monster) · [All buttons and combos](docs/MANUAL.md#button-map-and-combinations)
+**[2.6.0 User Manual](docs/MANUAL.md)** (illustrated) · [Button map and combinations](docs/MANUAL.md#button-map-and-combinations) · [2.6.0 feature definition](docs/FEATURES.md) · [2.6.0 release notes and test results](docs/MONSTER-KEYS.md#field-guide-and-glow-trail-beta-260)
 
-**Try the voices first.** Start with Hydra. Hold one white key and listen as four heads enter on different pitches. Turn SELECT to Crab for sharp repeated knocks, or to SCP-169 for a struck low drone. On the large portrait, tap **LFO** for movement, **ENV** for the shape of the note, or **EDIT** for filters and oscillators. Hold **ARP** for just over half a second, release it, and hold two white keys to hear them climb into the next octave. [Sound controls and pictures](docs/MANUAL.md#design-a-monsters-sound)
+## New in 2.6.0
 
-Tap **Start**, press **HOME** and tap **SEL** three times to fill a fresh choir. Press **ARP**. Play a short call as the top-left monster, then another when the marker reaches the top right. Lift your fingers and the two monsters below sing your phrases back. Each turn lasts two beats. Press **PLAY** to stop and press it again to loop your exchange.
+![On the 2.6.0 simulator LCD, Hydra is 12 m long, Scylla is 103 m tall, and Hydra’s next playable key is lit in gold.](evidence/choir/2.6.0/field-guide.png)
 
-In **2.4.0**, a monster can answer with your own sampled sound. Hold **EDIT** in the stopped choir to strum four singers with your fingers. Hold **GLO** to save three songs and play them in the order you choose. [2.4 player controls](docs/MANUAL.md#give-bloop-your-sound) · [Physical playtest and simulator evidence](docs/MONSTER-KEYS.md#combined-hardware-beta-240)
+- **Portrait clues.** Each large portrait now shows the creature’s size in the reference film and two details to spot. Play a note to bring back the keyboard. [Meet all 20 monsters and jump to their film scenes](docs/FIELD-GUIDE.md)
+- **Glow Trail.** Tap the top-row **GLO** button. Four little bars show your place in the melody. A lit white key shows what to play next. Other keys still sound while the trail waits. [Watch the four lights on the simulator panel](evidence/choir/2.6.0/glow-trail.webp)
+- **A pocket for one sound.** Tap **SAVE** on the large portrait to keep your edited voice until power-off. Browse elsewhere, then hold **GLO** and tap **SAVE** to recall it. Hold **GLO** and tap **PLAY** for a short audition while keeping your recorded take. [Gestures and screen feedback](docs/MANUAL.md#button-map-and-combinations)
 
-## Come playtest
+## Quick start
 
-Can you teach four sea monsters a tune? Try it in the browser, on your own or with a child. Give the two top-row singers different calls, then listen for which monster answers each one. Tell us where you got stuck, or what you wanted the monsters to do next.
+1. Press **Start** in the browser, or begin at Hydra’s large portrait on the FM-1. Hold one white key to hear four pitches enter in succession.
+2. Release the key and tap **GLO**. Counting the white keys from the left, play **4 → 6 → 8 → 9** at your own pace. The light returns to 4. Tap **GLO** again to read Hydra’s clues.
+3. For a duet, tap **ARP** from a fresh solo screen. Play two short notes with a gap, then lift your fingers. Bloop answers in the second bar with the same rhythm. [Build a four-singer exchange](docs/MANUAL.md#trade-calls)
 
-[Suggest a feature](https://github.com/cofab-apps/abyss-1/issues/new?template=feature-idea.yml) · [Report a playtest or bug](https://github.com/cofab-apps/abyss-1/issues/new?template=playtest.yml)
+## What you can play
 
-![Four choir seats on the native FM-1 display](evidence/choir/four-singers.png)
-
-The screen shows four of the 20 portraits made for Monster Keys from Gabor Varga’s descriptions. His visual reference was MetaVine Labs’ [Legendary Sea Monsters 2025](https://www.youtube.com/watch?v=VciSINFWAzw). [Portrait atlas, SCP creator credits and artwork licence](LICENSING.md).
-
-| To play | On the FM-1 |
+| Try this | On the FM-1 |
 |---|---|
-| Build a choir | HOME opens four portrait seats. Tap SEL to fill an empty seat. SELECT moves the yellow marker. Turn PRESETS or ALGORITHM to change the portrait in that seat. It stays when you move on. |
-| Dive underwater | Press FX, hold a key and turn K1 to descend. K2 adds distorted bite, K3 sweeps a stereo flanger and K4 opens a cavern reverb. FX returns the knobs to the monster’s voice. |
-| Sample a sound | Press SEQ for Shell Sampler. Play its starter chirp, or press REC and play a monster. Press REC again to finish. ARP cycles pitched keys, backwards and four slices. [Load your own audio file](docs/MANUAL.md#load-a-sound-from-a-computer). |
-| Hear a chord | With transport stopped, hold one white key. The occupied seats add root, fifth, third and low octave. Each sounding monster lights up. |
-| Make a repeating song | REC arms one singer. The first note starts two bars. Your phrase repeats after 32 steps. Arm another seat to join on the next downbeat. PLAY stops or restarts them together. EDIT undoes the most recent take. |
-| Give one singer a sample | Select its seat, open SEQ, capture or import sound and press SAVE. The sampled seat follows live notes and recorded replies. |
-| Strum the four seats | Hold EDIT in the stopped choir. Hold a low white key and tap the four rightmost white keys in any order. |
-| Save or perform three songs | Hold GLO in the stopped choir. SELECT chooses a shell, SAVE stores, and the three lowest white keys preview. REC followed by three shell keys sets the order. PLAY performs it. Quick SAVE and GLO still use shell A. |
-| Whisper and growl | Hold a white note and rock onto its paired raised key. The bend grows into a growl over 0.7 seconds. In solo, hold and release ENV with all keys up to enable continuous finger pressure on the lower 20 keys. |
+| Shape a solo voice | Turn **SELECT** to choose a creature. The four voice knobs control Mouth, Teeth, Wobble and Cave. **LFO** adds movement, **ENV** shapes the note, and **EDIT** opens filters and oscillator blends. Hold **ARP** for at least 0.55 s and release to arpeggiate held keys across two octaves. [Sound controls](docs/MANUAL.md#design-a-monsters-sound) |
+| Dive underwater | Tap **FX**. K1 lowers and darkens the sound, K2 adds distortion, K3 adds a stereo swirl and K4 adds a cavern tail. [Sea effects](docs/MANUAL.md#dive-underwater) |
+| Build or strum a chord | Press **HOME**, then tap **SEL** three times in a fresh choir. Hold one white key to hear the seated singers together. To bring singers in one at a time, hold **EDIT** in the stopped choir, hold a low white key and tap one of the four rightmost white keys. [Strum the choir](docs/MANUAL.md#strum-the-choir) |
+| Record a repeating phrase | In the choir, **REC** arms the selected singer. The first note starts a 32-step loop. Choose another seat and arm it to record a second part. **PLAY/STOP** controls the loop and **EDIT** undoes the most recent take. [Loop a phrase](docs/MANUAL.md#loop-a-phrase) |
+| Give a monster your own sound | Select a choir seat and press **SEQ**. Capture a sound or load an audio file from a computer. **SAVE** assigns the clip to that singer. Clip audio lasts until power-off. [Shell Sampler](docs/MANUAL.md#catch-a-sound) |
+| Keep three songs | With the choir stopped and keys up, hold **GLO** to open the shells. Turn **SELECT** to choose A, B or C and press **SAVE** to store the arrangement. Saved songs and their play order survive power-off. [Songs in Shells](docs/MANUAL.md#put-three-songs-in-shells) |
 
-**Hardware.** Monster Choir 2.1.0 booted on a physical M-VAVE FM-1 with Puya P25Q80 flash after installation from stock 015. Gabor played notes, browsed portraits and brought up Bloop’s Wobble control. Version 2.6.0 passed the packaged simulator checks on both flash models. Listening on a physical speaker and headphones is open. The earlier 2.3.1 beta carries the Hub-compatible format for its firmware ID, `FM-1_85020301`. It passed on the simulated Puya P25Q80 and UC25HQ80. The real-device install from stock and another firmware, USB identity after boot, switch away and physical USB sample transfer are open. [2.6.0 results and hardware checklist](docs/MONSTER-KEYS.md#field-guide-and-glow-trail-beta-260) · [Previous hardware results](docs/MONSTER-KEYS.md#fm-1-hardware-compatibility).
+## Verification and playtesting
 
-[Illustrated player manual](docs/MANUAL.md) · [Current feature definition](docs/FEATURES.md) · [Verification and limitations](docs/MONSTER-KEYS.md) · [Rebuild](BUILDING.md) · [All 20 portraits](monster-keys/bestiary.png) · [Credits](LICENSING.md)
+**Simulator.** The published 2.6.0 package was tested on the Puya P25Q80 model at 60 MHz and the UC25HQ80 model at 100 MHz. All eight suites passed on both. All 27 note inputs were played, and zero missed audio refills were recorded during the guide test. [Versioned measurements](evidence/choir/2.6.0/results.json)
 
-Created by Gabor Varga, Zurich. Built on fm1-base. Browser player by Joakim Eriksson.
+**Physical FM-1.** A full 2.6.0 hardware playtest is planned. The earlier 2.1.0 installation, portrait display and pitched notes were verified on a Puya FM-1. [Physical test plan and earlier results](docs/MONSTER-KEYS.md#field-guide-and-glow-trail-beta-260)
+
+Played it with a child? Tell us which light they followed first, which sound they liked, and where they needed help. [Report a playtest or bug](https://github.com/cofab-apps/abyss-1/issues/new?template=playtest.yml) · [Suggest a feature](https://github.com/cofab-apps/abyss-1/issues/new?template=feature-idea.yml)
+
+## Earlier releases
+
+- **2.5.0** introduced individual sound designs and synth editors. [Firmware](builds/seamonster-choir-2.5.0.fwsc) · [Hear five voices before and after](evidence/choir/2.5.0/listen.mp4)
+- **2.4.0** introduced the guest singer, hand-strummed seats and three song shells. [Watch and hear the three modes](evidence/choir/2.4.0/ensemble.mp4) · [Release history](docs/MONSTER-KEYS.md)
+
+## Credits
+
+Seamonster Choir was created by **Gabor Varga** in Zurich and built on fm1-base. The browser simulator was developed by Joakim Eriksson. The portraits were made for the instrument from visual descriptions inspired by MetaVine Labs’ *Legendary Sea Monsters 2025*. [Portrait atlas](monster-keys/bestiary.png) · [Artwork, film and character credits](LICENSING.md) · [Build guide](BUILDING.md)

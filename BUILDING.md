@@ -23,6 +23,21 @@ To render the three field-guide screens and the four light positions from those 
 python3 scripts/render-guide-evidence.py out/test-60 out/guide-60 out/guide-pictures
 ```
 
+## Capture the user manual illustrations
+
+The 2.6.0 manual was illustrated from the released package on the simulated Puya model at 60 MHz. From the repository root:
+
+```sh
+package=builds/seamonster-choir-2.6.0.fwsc
+for mode in guide monsters rows sea sound sample; do
+    node scripts/test-performance.mjs simulator "$package" "out/manual/$mode" "--$mode"
+done
+ABYSS_PANEL_FILM=1 node scripts/test-performance.mjs simulator "$package" out/manual/ensemble --ensemble
+python3 scripts/render-manual-pictures.py out/manual out/manual-pictures
+```
+
+The panel image is taken at the same instant as the native LCD capture of all four strummed seats. The LCD strips are assembled from the individual frames without redrawing their controls. [2.6.0 User Manual](docs/MANUAL.md)
+
 The guide suite compares all twenty portrait and caption regions against the reviewed pixels, reads the scanned LEDs after actual key presses, tests the sound pocket across a reboot, and plays every note input. [2.6.0 results](evidence/choir/2.6.0/results.json)
 
 The ensemble suite writes native 240 × 240 RGB565 LCD frames at 10 fps and interleaved stereo signed 16-bit DAC samples at 44.1 kHz. The three capture names are `strum`, `guest-reply` and `shell-order`. Each suite also writes its measurements as JSON. [Combined results and review video](evidence/choir/2.4.0/)
