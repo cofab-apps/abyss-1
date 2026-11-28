@@ -14,6 +14,11 @@ static void adjust_sea(int k,int d,uint32_t now)
     sea[k]=clamp(sea[k]+7*d,0,127);
     focus=k; focus_until=now+1400; redraw=1;
 }
+static int submerged_note(int note)
+{
+    int degrees=(sea[DEPTH]*7+63)/127;
+    return clamp(note+scale_interval[note%12][7-degrees],0,111);
+}
 static void smooth_depth(void)
 {
     int diff=sea[DEPTH]*256-depth_q8;

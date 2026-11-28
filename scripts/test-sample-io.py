@@ -22,7 +22,7 @@ with tempfile.TemporaryDirectory() as temp:
 #include <stdint.h>
 #include <string.h>
 #include <stdlib.h>
-enum { NKEYS=27 }; enum { B_REC, B_SEL, B_ARP, B_PLAY, B_OCTDN, B_OCTUP };
+enum { NKEYS=27, LIVE_ROOT=50 }; enum { B_REC, B_SEL, B_ARP, B_PLAY, B_OCTDN, B_OCTUP };
 enum { EN_SELECT, EN_PRESET, EN_ALGO, EN_K1, SPECIES=20 };
 static int redraw, register_shift, depth_q8, animal;
 static uint32_t musical_keys,note_step[112];
@@ -37,7 +37,8 @@ static void sea_render(int32_t *p,unsigned n,int m) {}
 static void smooth_depth(void) {}
 static int clamp(int v,int a,int b){return v<a?a:v>b?b:v;}
 static void plat_usb_audio_route(int on) {}
-static void select_animal(int i) {}
+static int submerged_note(int n) { return n; }
+static void sampler_source(int i) {}
 static int plat_enc(int r) {return 0;}
 static int wrap_index(int v,int n) {return (v%n+n)%n;}
 static void adjust_sea(int i,int d,uint32_t now) {}

@@ -42,17 +42,17 @@ export function checkSound({firmwareHash,boot,chip,run,enc,btn,shots,out,movieSt
     }
     const evidence={firmwareSha256:firmwareHash,extracts};
     if(!baseline) {
-        // Dry Hydra has a minor third, fifth and octave above a A3 input transposed down five semitones.
-        boot();enc(4,-24);enc(5,-24);run(450);key(7,true);run(170);
+        // Dry Hydra has a minor third, fifth and octave above the D3 root.
+        boot();enc(4,-24);enc(5,-24);run(450);key(0,true);run(170);
         const hydra=run(64,true);
-        const headHz=[164.81,196.0,246.94,329.63]; // key 7: A3, Hydra -5 = E3
+        const headHz=[146.83,174.61,220,293.66]; // D, F, A, D
         const heads=headHz.map(f=>energy(hydra,f));
-        const off=energy(hydra,220);
+        const off=energy(hydra,196);
         assert.ok(heads.every(v=>v>.0005 && v>off*2),'four individually resolved Hydra pitches '+heads);
-        key(7,false);
+        key(0,false);
         // Dry Ness is a stable measuring note. Use low harmonics to detect vibrato and octave order.
         boot();enc(0,3);enc(4,-24);enc(5,-24);run(450);
-        function held(){key(7,true);run(100);const a=run(60,true);key(7,false);run(250);return a;}
+        function held(){key(2,true);run(100);const a=run(60,true);key(2,false);run(250);return a;}
         function panel(id){btn(id);run(10);}
         const clean=held();
         panel(6);enc(4,24);const rich=held();
@@ -63,27 +63,27 @@ export function checkSound({firmwareHash,boot,chip,run,enc,btn,shots,out,movieSt
         assert.ok(levels[2][1]/levels[2][0]<levels[1][1]/levels[1][0]*.8,'low-pass suppresses overtones');
         assert.ok(levels[3][0]<levels[1][0]*.6,'high-pass removes fundamental');
         enc(3,-24);enc(4,-24);panel(5);enc(2,8);enc(3,20);enc(4,10);enc(5,6);shots('motion');
-        key(7,true);run(100);const moving=run(260,true);key(7,false);run(150);
+        key(2,true);run(100);const moving=run(260,true);key(2,false);run(150);
         const motion=[];
         for(let i=0;i+2048<=moving.length;i+=2048) motion.push(frequency(moving.subarray(i,i+2048),276,385));
         assert.ok(Math.max(...motion)-Math.min(...motion)>22,'vibrato changes sustained pitch');
         for(let i=0;i<4;i++)enc(2+i,-24);
         panel(4);enc(2,24);enc(3,10);enc(4,10);enc(5,22);shots('contour');run(700);
-        key(7,true);const onset=rms(run(25,true));run(250);const sustain=run(50);
-        key(7,false);const release=run(60);run(500);const quiet=run(60);
+        key(2,true);const onset=rms(run(25,true));run(250);const sustain=run(50);
+        key(2,false);const release=run(60);run(500);const quiet=run(60);
         assert.ok(onset<sustain*.3 && release>sustain*.45 && quiet<.0002,'attack and release '+[onset,sustain,release,quiet]);
         // Turn sustain fully down and back up on a held key, isolating the envelope.
         enc(2,-24);enc(3,-24);enc(5,-24);enc(4,-24);run(500);
-        key(7,true);run(170);const zeroSustain=run(80);
-        enc(4,24);const raisedSustain=run(80);key(7,false);
+        key(2,true);run(170);const zeroSustain=run(80);
+        enc(4,24);const raisedSustain=run(80);key(2,false);
         assert.ok(zeroSustain<.0002 && raisedSustain>.02,'held sustain can close and reopen');
         boot();enc(0,3);enc(4,-24);enc(5,-24);run(450);
         chip.fm1_key(10,1);run(220);chip.fm1_key(10,0);run(80);shots('arp');
-        key(7,true);const arp=run(195,true);key(7,false);
+        key(2,true);const arp=run(195,true);key(2,false);
         const arpf=[2500,9800,17000].map(i=>frequency(arp.subarray(i,i+2048),225,750));
         assert.ok(arpf[1]>arpf[0]*1.9 && Math.abs(arpf[2]-arpf[0])<12,'root octave root '+arpf);
         // A two-note hand traverses both pitches, then both pitches an octave up.
-        run(220);key(7,true);key(11,true);const arpChord=run(240,true);key(7,false);key(11,false);
+        run(220);key(2,true);key(6,true);const arpChord=run(240,true);key(2,false);key(6,false);
         const order=[3600,10800,18000,25200].map(i=>frequency(arpChord.subarray(i,i+2048),225,990));
         assert.ok(order[1]>1.17*order[0] && order[2]>order[1] &&
             Math.abs(order[2]/order[0]-2)<.10 && Math.abs(order[3]/order[1]-2)<.10,
@@ -100,7 +100,9 @@ export function checkSound({firmwareHash,boot,chip,run,enc,btn,shots,out,movieSt
         assert.ok(old.length>0);
         boot(old);btn(8);btn(12);const recalled=run(100);btn(12);
         assert.ok(recalled>.003,'2.4 favourite plays after migration');
-        btn(8);panel(6);enc(2,9);btn(8);btn(9);run(200);
+        // The prior release can write a shared filter to an existing 2.4 shell.
+        boot(old,readFileSync(new URL('../builds/seamonster-choir-2.6.0.fwsc',import.meta.url)));
+        panel(6);enc(2,9);btn(8);btn(9);run(200);
         const upgraded=snapshot();boot(upgraded);
         const flash=Buffer.from(chip.memory.buffer,chip.fm1_flash(),chip.fm1_flash_len());
         const at=flash.indexOf('MCK1',0xd8000);

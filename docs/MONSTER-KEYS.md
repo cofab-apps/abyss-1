@@ -1,6 +1,18 @@
 # Seamonster Choir release notes
 
-**2.6.0 beta** is the current release for the M-VAVE FM-1. [ABYSS-1 project page](../README.md) · [2.6.0 User Manual](MANUAL.md) · [Button map and combinations](MANUAL.md#button-map-and-combinations) · [2.6.0 feature definition](FEATURES.md)
+**2.6.1 beta** is the current release for the M-VAVE FM-1. [ABYSS-1 project page](../README.md) · [2.6.1 User Manual](MANUAL.md) · [Button map and combinations](MANUAL.md#button-map-and-combinations) · [2.6.1 feature definition](FEATURES.md)
+
+## Dorian keys and independent voices beta 2.6.1
+
+[FM-1 firmware](../builds/seamonster-choir-2.6.1.fwsc) · [Illustrated 2.6.1 User Manual](MANUAL.md) · [Native LCD and DAC measurements](../evidence/choir/2.6.1/results.json)
+
+- Live keys play D Dorian. The arpeggiator, harmonies and seven descending Depth steps follow the scale. Saved song lanes retain their recorded pitches.
+- Each of the twenty solo voices has independent working edits and a persistent SAVE. Hold GLO and tap SAVE to restore only the selected monster. The choir retains its arrangement-wide synth and FX.
+- Call & Answer now shows when to play, listen or stop. Strum names the left-hand root and the lit right-hand keys. Shell PLAY can perform a single recorded shell. SEL loads it into the choir, where PLAY starts the loop.
+
+The clean build of firmware ID `FM-1_85020601` matched the 858,216-byte release package. SHA-256 `064f2b3bacf589852f85beecd41aba4c65ecdac3822022debb1bca2bd3163932`. [Hear the rising scale and descending Depth steps](../evidence/choir/2.6.1/dorian.mp4)
+
+Both user reports were reproduced on the packaged 2.6.0 simulator. After saving Hydra, the next creature inherited a full filter meter. One recorded shell in the default A–B–C order produced silence. Both cases were replayed on 2.6.1. Native LCD, keyboard input, scanned lights, stereo DAC and restored flash were exercised on simulated Puya P25Q80 at 60 MHz and UC25HQ80 at 100 MHz. All eleven suites passed on each target. A full physical 2.6.1 playtest is pending. For a hands-on check, save two contrasting monsters, restart, play the same melody on both and play one saved shell through the built-in speaker.
 
 ## Field guide and Glow Trail beta 2.6.0
 

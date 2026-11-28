@@ -10,18 +10,35 @@ static volatile uint32_t musical_keys;
 static uint32_t note_step[112], scanned_keys, previous_buttons, focus_until, preview_until;
 static int focus = -1, redraw = 1;
 static const uint8_t white_ids[] = PLAT_WHITE_KEYS;
-/* Every finger lands in the same pentatonic collection. The raised keys give
+/* The long keys start on D and ascend by Dorian scale degrees. The raised keys give
  * the neighbouring note a sharper articulated attack. */
 static const uint8_t key_pitch[NKEYS] = {
-    0,0,2,2,4,4,7,9,9,12,12,14,16,16,19,19,21,21,24,26,26,28,28,31,33,33,36
+    0,0,2,2,3,3,5,7,7,9,9,10,12,12,14,14,15,15,17,19,19,21,21,22,24,24,26
 };
+enum { LIVE_ROOT = 50 }; /* D3, MIDI 60 is middle C. */
+/* D Dorian uses the seven natural pitch classes. Precompute the intervals
+ * once so the DAC callback can move from any degree without searching. */
+static int8_t scale_interval[12][15]; /* Seven degrees down to seven up. */
+static void init_scale(void)
+{
+    static const int natural[]={0,2,4,5,7,9,11};
+    for(int pc=0;pc<12;pc++) {
+        int degree=0;
+        while(degree<6 && natural[degree+1]<=pc) ++degree;
+        for(int move=-7;move<=7;move++) {
+            int at=7+degree+move;
+            scale_interval[pc][7+move]=natural[at%7]+12*(at/7-1)-pc;
+        }
+        scale_interval[pc][7]=0; /* An existing song may contain a chromatic note. */
+    }
+}
 static const uint32_t raised = (1u<<1)|(1u<<3)|(1u<<5)|(1u<<8)|(1u<<10)|
     (1u<<13)|(1u<<15)|(1u<<17)|(1u<<20)|(1u<<22)|(1u<<25);
 
 struct call {
     uint32_t phase, companion, throat, nose, lfo, step, age;
     uint32_t head_phase[3], sub_phase, ring_phase;
-    int level, key, gated, accent, species, pressure, lp, hp;
+    int level, key, note, gated, accent, species, pressure, lp, hp;
 };
 static struct call calls[POLY];
 static int16_t echo_ring[RING];
@@ -48,7 +65,7 @@ static uint32_t voice_keys(int key)
 
 #include "sculpt.h"
 
-static void select_animal(int index)
+static void sampler_source(int index)
 {
     const struct species *p = &creatures[index];
     knob[0] = p->mouth; knob[1] = p->teeth; knob[2] = p->wobble; knob[3] = p->cave;
@@ -66,13 +83,14 @@ static void start_call(int key, int species)
             slot = i;
     }
     int k = key == NKEYS ? 7 : voice_key(key);
-    int note = clamp(48 + key_pitch[k] + creatures[species].transpose + 12*(register_shift+(key<NKEYS?arp_octave:0)), 24, 98);
+    int note = clamp(LIVE_ROOT + key_pitch[k] + creatures[species].transpose + 12*(register_shift+(key<NKEYS?arp_octave:0)), 24, 98);
     calls[slot] = (struct call){.key=key, .species=species, .gated=1, .level=1,
-        .step=note_step[note]};
+        .note=note, .step=note_step[note]};
 }
 
 static int speaker_sample(int sample,int master);
 #include "sea.h"
+#include "pockets.h"
 #include "choir.h"
 static void render_guest(struct call *,int32_t *,unsigned);
 
@@ -91,8 +109,13 @@ static void render_call(struct call *v, int32_t *mix, uint32_t n, const volatile
     const int8_t *b = a + 256;
     int onset = 255 - (int)(v->age < 11264 ? v->age*255u/11264u : 255u);
     int bend = p->scoop*onset + v->accent*160 + (movement*wobble >> 4);
-    uint32_t step = v->step + (int32_t)(v->step >> 14)*bend;
-    step-=(step>>8)*(depth_q8>>8);
+    int note=submerged_note(v->note);
+    if(v->species==19) {
+        unsigned orbit=(v->age/7350u)%4;
+        note+=scale_interval[note%12][orbit==2?14:orbit?11:7];
+    }
+    uint32_t base=note_step[clamp(note,0,111)];
+    uint32_t step=base+(int32_t)(base>>14)*bend;
     uint32_t second;
     int pulse = 128, type = p->type;
     if (type == CLACK) pulse = 28 + ((movement+126)*(movement+126) >> 9);
@@ -124,12 +147,6 @@ static void render_call(struct call *v, int32_t *mix, uint32_t n, const volatile
     step+=(int32_t)(step>>14)*(wave*sculpt.motion[1]>>3);
     int dive=age<9000?(int)(9000-age):0;
     step+=(step>>11)*(unsigned)(sig->drop*dive/210);
-    /* Space Bloop orbits in three registers while its key stays down. */
-    if(v->species==19) {
-        unsigned orbit=(age/7350u)%4;
-        if(orbit==1 || orbit==3) step=(step>>1)*3;
-        if(orbit==2) step*=2;
-    }
     if(type==CHOIR) second=step+(step>>1)+(step>>9);
     else if(type==WHALE) second=(step>>1)+(step>>9);
     else second=step*p->ratio;
@@ -157,7 +174,10 @@ static void render_call(struct call *v, int32_t *mix, uint32_t n, const volatile
     static const uint16_t ratios[20]={256,271,287,304,323,342,362,384,406,431,456,483,
         512,542,575,609,645,683,724,767};
     for(int h=0;h<sig->heads;h++) {
-        head_step[h]=(step>>8)*ratios[(int)sig->semitones[h]];
+        int interval=sig->semitones[h];
+        if(interval==3) interval=scale_interval[note%12][9]; /* Third */
+        if(interval==7 || interval==19) interval=scale_interval[note%12][11]+(interval==19?12:0);
+        head_step[h]=(step>>8)*ratios[interval];
         head_gain[h]=clamp(((int)age-(h+1)*sig->spacing_ms*44)/16,0,96);
     }
     for (uint32_t i=0; i<n; ++i) {
@@ -254,7 +274,7 @@ static void render_monsters(int32_t *lr, uint32_t n, uint32_t master_q12)
             if (s->note && (!v->gated || v->key!=s->note || v->species!=s->species ||
                             last_attack[i]!=s->attack)) {
                 *v=(struct call){.step=note_step[s->note], .species=s->species,
-                                 .key=s->note, .level=1, .gated=1};
+                                 .key=s->note, .note=s->note, .level=1, .gated=1};
             }
             last_attack[i]=s->attack;
             v->gated=!!s->note;
@@ -327,7 +347,7 @@ static int16_t guest_pcm[CLIP_MAX] __attribute__((section(".pool")));
 static int guest_length;
 static void render_guest(struct call *v,int32_t *part,unsigned n)
 {
-    unsigned step=v->step/(note_step[48]/1024u);
+    unsigned step=v->step/(note_step[LIVE_ROOT]/1024u);
     for(unsigned i=0;i<n;i++) {
         unsigned j=v->phase>>12;
         if(j+1>=(unsigned)guest_length) { v->level=0; break; }
@@ -346,8 +366,9 @@ static void adopt_guest(void)
     for(int i=0;i<guest_length;i++) hash=(hash^(uint16_t)guest_pcm[i])*16777619u;
     guest_signature=hash?hash:1;
     sample_mode=0; transfer_id=-1; sample_pos=-1; plat_usb_audio_route(0);
-    toggle_choir(); selected=sample_target;
-    if(song.seats[selected].species==EMPTY) assign_singer(selected,animal);
+    int source=animal;
+    open_voice(solo_id); toggle_choir(); selected=sample_target;
+    if(song.seats[selected].species==EMPTY) assign_singer(selected,source);
     song.guest_seat=selected+1; song.guest_hash=guest_signature;
     app_panic(); redraw=1;
 }
@@ -374,9 +395,10 @@ void app_init(void)
 {
     for (int i=0; i<112; ++i)
         note_step[i] = (uint32_t)(440.f*fm_exp2f((i-69)/12.f)*(4294967296.f/44100.f));
+    init_scale();
     sample_init();
-    select_animal(2);
     init_choir();
+    init_pockets();
 }
 
 #include "tape.h"
@@ -416,12 +438,14 @@ static void input_monster(void)
         if(sample_mode) {
             transfer_id=-1; sample_mode=0; sample_arm=sample_count=sample_stop=0;
             sample_pos=-1; plat_usb_audio_route(0);
+            open_voice(solo_id);
             if(sample_origin || (press&(1u<<B_HOME))) { toggle_choir(); selected=sample_target; }
         } else {
             if(tape_mode==REPLAY) end_replay();
             if(tape_mode==RECORD) finish_take(now);
             sample_origin=choir_mode; sample_target=choir_mode?selected:0;
             if(choir_mode) toggle_choir();
+            park_voice();
             sample_mode=1; plat_usb_audio_route(sample_usb);
         }
         app_panic(); redraw=1; return;
@@ -472,7 +496,8 @@ static void input_monster(void)
     solo_shortcuts(&press,buttons,now);
     if (nav) {
         trail_step=0; pocket_notice=0;
-        select_animal(((animal+nav)%SPECIES+SPECIES)%SPECIES);
+        park_voice();
+        open_voice(((animal+nav)%SPECIES+SPECIES)%SPECIES);
         focus=-1;
         if (!keys) { ++preview_serial; preview_until=now+450; }
     }

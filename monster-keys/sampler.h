@@ -48,7 +48,7 @@ static void capture_clip(const int32_t *pcm,unsigned n)
 static void render_sampler(int32_t *lr,unsigned n,int master)
 {
     static uint32_t prior_keys;
-    static int prior_audition, cursor=-1, increment, begin, end, attack;
+    static int prior_audition, cursor=-1, source_note=LIVE_ROOT, backwards, begin, end, attack;
     uint32_t keys=musical_keys, fresh=keys&~prior_keys;
     prior_keys=keys;
     if(sample_stop) { finish_sample(); cursor=-1; sample_stop=0; }
@@ -78,20 +78,22 @@ static void render_sampler(int32_t *lr,unsigned n,int master)
             begin=(white%4)*sample_len/4; end=((white%4)+1)*sample_len/4;
             pitch=12*register_shift;
         }
-        increment=(int)(note_step[48+pitch]/(note_step[48]/1024u));
-        if(sample_style==CLIP_BACK) { increment=-increment; cursor=(end-1)*4096; }
+        source_note=LIVE_ROOT+pitch;
+        backwards=sample_style==CLIP_BACK;
+        if(backwards) cursor=(end-1)*4096;
         else cursor=begin*4096;
         attack=0;
     }
     smooth_depth();
-    int rate=increment-(increment*(depth_q8>>8))/256;
+    int rate=(int)(note_step[submerged_note(source_note)]/(note_step[LIVE_ROOT]/1024u));
+    if(backwards) rate=-rate;
     const int16_t *clip=clips[sample_bank];
     for(unsigned i=0;i<n;i++) {
         int dry=0;
         if(cursor>=begin*4096 && cursor<end*4096) {
             int pos=cursor>>12, a=clip[pos], b=pos+1<end?clip[pos+1]:a;
             int v=a+((b-a)*(cursor&4095)>>12);
-            int edge=increment<0?pos-begin:end-1-pos;
+            int edge=backwards?pos-begin:end-1-pos;
             int fade=clamp(edge*4,0,64);
             if(attack<64) ++attack;
             if(fade>attack) fade=attack;
@@ -119,7 +121,7 @@ static void sampler_input(uint32_t keys,uint32_t press,uint32_t now)
     if(press&(1u<<B_OCTDN)) register_shift=clamp(register_shift-1,-1,1);
     if(press&(1u<<B_OCTUP)) register_shift=clamp(register_shift+1,-1,1);
     int move=plat_enc(EN_SELECT)+plat_enc(EN_PRESET)+plat_enc(EN_ALGO);
-    if(move) select_animal(wrap_index(animal+move,SPECIES));
+    if(move) sampler_source(wrap_index(animal+move,SPECIES));
     for(int k=0;k<4;k++) {
         int delta=plat_enc(EN_K1+k);
         if(delta) adjust_sea(k,delta,now);

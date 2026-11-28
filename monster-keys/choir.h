@@ -122,7 +122,21 @@ static void stop_choir(void)
 static void toggle_choir(void)
 {
     stop_choir();
-    if(!initialized) { assign_singer(0,animal); initialized=1; }
+    static int choir_octave;
+    if(choir_mode) {
+        choir_octave=register_shift;
+        song.patch=sculpt;
+        for(int k=0;k<4;k++) song.sea[k]=sea[k];
+        open_voice(solo_id);
+    } else {
+        park_voice();
+        if(!initialized) { assign_singer(0,animal); initialized=1; choir_octave=register_shift; }
+        else {
+            sculpt=song.patch;
+            for(int k=0;k<4;k++) sea[k]=song.sea[k];
+        }
+        register_shift=choir_octave;
+    }
     choir_mode=!choir_mode;
     selected=0; old_keys=0;
     musical_keys=0; redraw=1;
@@ -165,14 +179,28 @@ static void shelf_stop(void)
     if(shell_playing>=0) { stop_choir(); use_song(&working_song); }
     shell_playing=chain_at=-1;
 }
+/* A saved performance can contain just a cast. Only recorded shells sing. */
+static int playable_shell(int slot)
+{
+    if(!shell_used[slot]) return 0;
+    for(int i=0;i<SEATS;i++) for(int j=0;j<STEPS;j++)
+        if(shells[slot].seats[i].species!=EMPTY && shells[slot].seats[i].line[j].note) return 1;
+    return 0;
+}
+static int next_song(int from)
+{
+    for(int i=from;i<3;i++) if(playable_shell(order[i])) return i;
+    return -1;
+}
 static void advance_step(void)
 {
     step_index=(step_index+1)%STEPS;
     if(echo_game && step_index==16) answer_turn();
     if(step_index==0) {
         if(shell_playing>=0) {
-            if(chain_at<0 || chain_at>=2) { shelf_stop(); return; }
-            shell_playing=order[++chain_at]; use_song(&shells[shell_playing]);
+            chain_at=chain_at<0?-1:next_song(chain_at+1);
+            if(chain_at<0) { shelf_stop(); shelf_message=4; return; }
+            shell_playing=order[chain_at]; use_song(&shells[shell_playing]);
             for(int i=0;i<SEATS;i++) ++attack_count[i];
         }
         int waiting=armed;
@@ -201,6 +229,7 @@ static void start_game(void)
 static void choir_input(uint32_t now,uint32_t keys,uint32_t buttons)
 {
     int move=plat_enc(EN_SELECT), browse=plat_enc(EN_PRESET)+plat_enc(EN_ALGO);
+    if(favourite_status==3 && !shelf && (keys || buttons || move || browse)) favourite_status=0;
     if(shelf) {
         shelf_controls(now,keys,buttons,move);
         keys=buttons=0; move=browse=0;
@@ -273,7 +302,7 @@ static void choir_input(uint32_t now,uint32_t keys,uint32_t buttons)
     }
     int key=voice_key(recent_key);
     int strike=keys && !(old_keys & voice_keys(key));
-    struct syllable live={.note=keys?48+key_pitch[key]+12*register_shift:0,
+    struct syllable live={.note=keys?LIVE_ROOT+key_pitch[key]+12*register_shift:0,
         .bend=!!(keys & raised & voice_keys(key)), .pressure=finger_force[key],
         .strike=strike};
     int turn=echo_game?turn_seat(step_index):selected;
@@ -286,14 +315,14 @@ static void choir_input(uint32_t now,uint32_t keys,uint32_t buttons)
     }
     if(audition>=0 && (int32_t)(now-preview_end)>=0) audition=-1;
     unsigned back=sound_front^1;
-    static const int intervals[4]={0,7,4,-12};
+    static const int degrees[4]={0,4,2,-7};
     int root=live.note;
     if(strum) {
         int low=-1;
         for(int k=0;k<8;k++) if(keys&voice_keys(white_ids[k])) low=white_ids[k];
         if(low!=strum_root) { rung=0; strum_root=low; }
         if(low>=0) {
-            root=48+key_pitch[low]+12*register_shift;
+            root=LIVE_ROOT+key_pitch[low]+12*register_shift;
             for(int i=0;i<SEATS;i++) if(fresh&(1u<<white_ids[12+i])) {
                 rung|=1u<<i; ++attack_count[i];
             }
@@ -313,13 +342,12 @@ static void choir_input(uint32_t now,uint32_t keys,uint32_t buttons)
             val=s->line[step_index];
             if(i==recording || (i==selected && keys)) val=live;
         } else if(keys && id!=EMPTY && (!strum || (rung&(1u<<i)))) {
-            val=live; val.note=root+intervals[i];
-            if(i==2 && (root%12==2 || root%12==4 || root%12==9)) --val.note;
+            val=live; val.note=root+scale_interval[root%12][7+degrees[i]];
             memcpy(val.knobs,s->knobs,4);
         }
         if(!strum && strike && (echo_game ? i==turn && step_index<16 : !running || i==selected)) ++attack_count[i];
         if(!echo_game && i==selected && audition>=0 && !keys) {
-            id=audition; val.note=60;
+            id=audition; val.note=LIVE_ROOT+12;
             const struct species *p=&creatures[id];
             val.knobs[0]=p->mouth; val.knobs[1]=p->teeth; val.knobs[2]=p->wobble; val.knobs[3]=p->cave;
         }

@@ -25,7 +25,7 @@ static void shelf_controls(uint32_t now,uint32_t keys,uint32_t buttons,int move)
     uint32_t fresh=keys&~shelf_keys;
     shelf_keys=keys;
     if(move || buttons || fresh) redraw=1;
-    if(move) cursor=wrap_index(cursor+move,3);
+    if(move) { cursor=wrap_index(cursor+move,3); shelf_message=0; }
     if(buttons&((1u<<B_GLO)|(1u<<B_HOME))) {
         shelf_stop(); shelf=0; return;
     }
@@ -38,15 +38,16 @@ static void shelf_controls(uint32_t now,uint32_t keys,uint32_t buttons,int move)
     }
     if(buttons&(1u<<B_SEL)) {
         shelf_stop();
-        if(shell_used[cursor]) { use_song(&shells[cursor]); undo_mask=0; shelf=0; }
+        if(shell_used[cursor]) { use_song(&shells[cursor]); undo_mask=0; shelf=0; favourite_status=3; }
         else shelf_message=-2;
         return;
     }
     if(buttons&(1u<<B_PLAY)) {
-        if(shell_playing>=0) { shelf_stop(); return; }
+        if(shell_playing>=0) { shelf_stop(); shelf_message=4; return; }
         building_order=-1;
-        for(int i=0;i<3;i++) if(!shell_used[order[i]]) { shelf_message=-2; return; }
-        chain_at=0; shell_playing=order[0]; use_song(&shells[shell_playing]); start_clock(now);
+        chain_at=next_song(0);
+        if(chain_at<0) { shelf_message=-3; return; }
+        shelf_message=0; shell_playing=order[chain_at]; use_song(&shells[shell_playing]); start_clock(now);
         return;
     }
     for(int i=0;i<3;i++) if(fresh&(1u<<white_ids[i])) {
@@ -57,10 +58,11 @@ static void shelf_controls(uint32_t now,uint32_t keys,uint32_t buttons,int move)
             new_order[building_order++]=i;
             if(building_order==3) {
                 if(plat_store_save(OBJ_ORDER,new_order,3)==0) {
-                    memcpy(order,new_order,3); shelf_message=1;
+                    memcpy(order,new_order,3); shelf_message=2;
                 } else shelf_message=-1;
                 building_order=-1;
             }
-        } else { shell_playing=i; use_song(&shells[i]); start_clock(now); }
+        } else if(!playable_shell(i)) shelf_message=-3;
+        else { shell_playing=i; use_song(&shells[i]); start_clock(now); }
     }
 }

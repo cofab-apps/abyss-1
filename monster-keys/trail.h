@@ -1,7 +1,6 @@
 /* SPDX-License-Identifier: MPL-2.0 */
 enum { GLO_UP, GLO_TAP, GLO_CHORD };
-static int trail_on, trail_step, glo_pending, pocket_full;
-static struct gesture_state pocket;
+static int trail_on, trail_step, glo_pending;
 static const char *pocket_notice;
 static uint32_t notice_until;
 
@@ -25,8 +24,8 @@ static void solo_shortcuts(uint32_t *press,uint32_t held,uint32_t now)
     if(*press&(1u<<B_GLO)) glo_pending=GLO_TAP;
     if(glo_pending && (held&(1u<<B_GLO))) {
         if(*press&(1u<<B_SAVE)) {
-            if(pocket_full) {
-                set_state(&pocket); focus=-1; trail_step=0;
+            if(pockets.used&(1u<<solo_id)) {
+                working_voices[solo_id]=pockets.voices[solo_id]; open_voice(solo_id); focus=-1; trail_step=0;
                 show_pocket("VOICE RECALLED",now);
             } else show_pocket("SAVE A VOICE FIRST",now);
             *press&=~(1u<<B_SAVE); glo_pending=GLO_CHORD;
@@ -41,7 +40,7 @@ static void solo_shortcuts(uint32_t *press,uint32_t held,uint32_t now)
     }
     if(!(held&(1u<<B_GLO))) glo_pending=GLO_UP;
     if(*press&(1u<<B_SAVE)) {
-        pocket=get_state(0); pocket_full=1; show_pocket("VOICE IN POCKET",now);
+        show_pocket(store_voice()?"VOICE IN POCKET":"SAVE FAILED",now);
     }
     if(pocket_notice && (int32_t)(now-notice_until)>=0) { pocket_notice=0; redraw=1; }
 }

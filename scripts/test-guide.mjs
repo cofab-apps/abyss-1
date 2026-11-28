@@ -52,8 +52,10 @@ export function checkGuide({boot,chip,run,enc,btn,shots,screen,out,panelFrame,ha
     btn(7);assert.equal(strip(),card);
     combo(9,true);const empty=strip();assert.notEqual(empty,card);shots('pocket-empty');
     run(430);assert.equal(strip(),card);
-    btn(5);enc(3,8);const edited=strip();btn(5);btn(9);const saved=strip();shots('pocket-saved');
+    btn(5);enc(3,8);const edited=strip();btn(5);const preStore=chip.fm1_starved();btn(9);result.flashWriteMissed=chip.fm1_starved()-preStore;const saved=strip();shots('pocket-saved');
     enc(0,4);assert.notEqual(title(),hydra);btn(5);enc(3,-20);btn(5);
+    combo(9);assert.equal(strip(),empty);assert.notEqual(title(),hydra);
+    enc(0,-4);btn(5);enc(3,-20);btn(5);
     combo(9);const recalled=strip();assert.equal(title(),hydra);shots('pocket-recalled');
     assert.equal(new Set([empty,saved,recalled]).size,3);
     run(430);assert.equal(strip(),card);btn(5);assert.equal(strip(),edited);btn(5);
@@ -76,7 +78,7 @@ export function checkGuide({boot,chip,run,enc,btn,shots,screen,out,panelFrame,ha
     result.keyboardInputs=noteLevels.length;
     result.panelPixels=[chip.panel_width(),chip.panel_height()];
     result.missed=chip.fm1_starved()-missed;assert.equal(result.missed,0);
-    boot();combo(9);assert.equal(strip(),empty,'solo pocket is session-only');
+    boot();combo(9);assert.equal(strip(),empty,'a fresh flash has no saved voices');
     btn(8);matrix(7,true);run(230);matrix(7,false);run(50);
     assert.equal(area(0,0,240,240),shelfAfterTake,'shelf opens at the same shell after a solo take');
     assert.notEqual(title(),hydra);shots('choir-shells');btn(7);btn(8);assert.equal(title(),hydra);

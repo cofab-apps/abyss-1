@@ -77,7 +77,7 @@ export function checkEnsemble({boot,chip,run,enc,btn,shots,screen,out,movieStart
         assert.ok(first>=0 && last>first);
         return last-first;
     }
-    const low=clipDuration(0), high=clipDuration(9);
+    const low=clipDuration(0), high=clipDuration(12);
     assert.ok(high/low>.46 && high/low<.55,'one octave doubles guest playback speed');
     summary.guest.pitchDurationSamples=[low,high];
 
@@ -113,7 +113,7 @@ export function checkEnsemble({boot,chip,run,enc,btn,shots,screen,out,movieStart
         const off=b.indexOf('MCK1');assert.ok(off>=0);return b[off+9];
     }
     const pitches=[0,1,2].map(storedFirst);
-    assert.deepEqual(pitches,[48,57,67],'independent recorded songs persisted');
+    assert.deepEqual(pitches,[50,57,64],'independent recorded songs persisted');
     boot(packSectors(sectors));btn(8);hold(7);
     const colorAt=(x,y)=>screen()[y*240+x];
     function playing(){
@@ -141,7 +141,7 @@ export function checkEnsemble({boot,chip,run,enc,btn,shots,screen,out,movieStart
     tap(2);btn(7);hold(7);enc(0,1);btn(9);
     const copies=saved().filter(s=>s.at===0xdc000 || s.at===0xdd000);
     assert.ok(copies.some(s=>{const b=Buffer.from(s.data), n=b.indexOf('MCK1');
-        return n>=0 && b[n+9]===48;}),'preview and playback restore the working song');
+        return n>=0 && b[n+9]===50;}),'preview and playback restore the working song');
     summary.shells={pitches,indices,levels,previewReturn,writtenSectors:sectors.map(s=>s.at)};
     console.log(summary);
     writeFileSync(join(out,'ensemble-results.json'),JSON.stringify(summary,null,2)+'\n');

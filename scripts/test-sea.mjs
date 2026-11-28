@@ -39,7 +39,7 @@ export function checkSea({boot,chip,run,enc,btn,shots,out,movieStart,movieEnd}) 
     }
     boot();enc(0,3); // Loch Ness whistle
     enc(4,-22);enc(5,-22);run(350); // no Wobble or Cave
-    btn(2);key(7,true);run(200);
+    btn(2);key(2,true);run(200);
     const clean=run(80,true), surface=pitch(clean);
     movieStart('dive');
     enc(2,8);run(180);enc(2,12);shots('depth');run(220);
@@ -65,21 +65,21 @@ export function checkSea({boot,chip,run,enc,btn,shots,out,movieStart,movieEnd}) 
     }
     const motion=Math.max(...correlations)-Math.min(...correlations);
     assert.ok(Math.min(...widths)>.01 && motion>.5,'stereo comb phase sweeps across the held note');
-    enc(4,-24);enc(5,24);shots('cavern');run(150);key(7,false);
+    enc(4,-24);enc(5,24);shots('cavern');run(150);key(2,false);
     run(130);const tail=run(75);run(2400);const quiet=run(100);
     movieEnd();
     assert.ok(tail>.0004 && quiet<.0005,'Cavern has a decaying tail');
     // Check the most expensive path with all four voices and every sea effect.
     btn(8);enc(0,1);enc(1,3);enc(0,1);enc(1,6);enc(0,1);enc(1,9);
     enc(2,24);enc(3,24);enc(4,24);
-    const start=chip.fm1_starved();key(7,true);const chord=run(450,true);
+    const start=chip.fm1_starved();key(2,true);const chord=run(450,true);
     const peak=chord.reduce((v,x)=>Math.max(v,Math.abs(x)),0);
-    key(7,false);run(170);const missed=chip.fm1_starved()-start;
+    key(2,false);run(170);const missed=chip.fm1_starved()-start;
     assert.ok(rms(chord)>.01 && peak<.97 && missed===0,'full wet chord meets DAC deadlines');
     btn(9);run(160);
     const saved=packSectors(changedSectors(flash(chip.fm1_flash_base()),flash(chip.fm1_flash())));
-    boot(saved);btn(8);key(7,true);run(450);const recalled=run(100);
-    key(7,false);
+    boot(saved);btn(8);key(2,true);run(450);const recalled=run(100);
+    key(2,false);
     const raw=Buffer.from(flash(chip.fm1_flash()));
     const at=raw.indexOf('MCK1',0xd8000);
     assert.ok(at>=0 && at<0xda000);

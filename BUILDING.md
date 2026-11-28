@@ -4,13 +4,13 @@ From the repository root, use Linux x86-64, Git, curl, Python 3.12 with Pillow 1
 
 ```sh
 sh scripts/build-monsters.sh
-cmp out/monster-keys.fwsc builds/seamonster-choir-2.6.0.fwsc
+cmp out/monster-keys.fwsc builds/seamonster-choir-2.6.1.fwsc
 sha256sum -c evidence/checksums.txt
 node scripts/test-performance.mjs simulator out/monster-keys.fwsc out/test-60 --monsters
 ABYSS_MHZ=100 node scripts/test-performance.mjs simulator out/monster-keys.fwsc out/test-100 --monsters
 node scripts/test-performance.mjs simulator out/monster-keys.fwsc out/choir60 --choir
 ABYSS_MHZ=100 node scripts/test-performance.mjs simulator out/monster-keys.fwsc out/choir100 --choir
-for mode in rows sea sample ensemble sound guide; do
+for mode in rows sea sample ensemble sound guide voices dorian first-song; do
     node scripts/test-performance.mjs simulator out/monster-keys.fwsc "out/$mode-60" "--$mode"
     ABYSS_FLASH=uc25hq80 ABYSS_MHZ=100 node scripts/test-performance.mjs simulator out/monster-keys.fwsc "out/$mode-100" "--$mode"
 done
@@ -25,24 +25,26 @@ python3 scripts/render-guide-evidence.py out/test-60 out/guide-60 out/guide-pict
 
 ## Capture the user manual illustrations
 
-The 2.6.0 manual was illustrated from the released package on the simulated Puya model at 60 MHz. From the repository root:
+The 2.6.1 manual was illustrated from the released package on the simulated Puya model at 60 MHz. From the repository root:
 
 ```sh
-package=builds/seamonster-choir-2.6.0.fwsc
-for mode in guide monsters rows sea sound sample; do
+package=builds/seamonster-choir-2.6.1.fwsc
+for mode in guide monsters rows sea sound sample voices dorian first-song; do
     node scripts/test-performance.mjs simulator "$package" "out/manual/$mode" "--$mode"
 done
 ABYSS_PANEL_FILM=1 node scripts/test-performance.mjs simulator "$package" out/manual/ensemble --ensemble
 python3 scripts/render-manual-pictures.py out/manual out/manual-pictures
 ```
 
-The panel image is taken at the same instant as the native LCD capture of all four strummed seats. The LCD strips are assembled from the individual frames without redrawing their controls. [2.6.0 User Manual](docs/MANUAL.md)
+For direct comparisons with the previous package, use `--before-voices` and `--before-song` on the 2.6.0 package. On 2.6.1 use `--voices`, `--first-song` and `--dorian`. The last suite records the first eight long keys on a dry Loch Ness whistle and a held B at eight Depth positions. Read the Hz and cents measured from the DAC in `dorian.json`.
 
-The guide suite compares all twenty portrait and caption regions against the reviewed pixels, reads the scanned LEDs after actual key presses, tests the sound pocket across a reboot, and plays every note input. [2.6.0 results](evidence/choir/2.6.0/results.json)
+The panel image is taken at the same instant as the native LCD capture of all four strummed seats. The LCD strips are assembled from the individual frames without redrawing their controls. [2.6.1 User Manual](docs/MANUAL.md)
+
+The guide suite compares all twenty portrait and caption regions against the reviewed pixels, reads the scanned LEDs after actual key presses, tests the sound pocket across a reboot, and plays every note input. [2.6.1 results](evidence/choir/2.6.1/results.json)
 
 The ensemble suite writes native 240 × 240 RGB565 LCD frames at 10 fps and interleaved stereo signed 16-bit DAC samples at 44.1 kHz. The three capture names are `strum`, `guest-reply` and `shell-order`. Each suite also writes its measurements as JSON. [Combined results and review video](evidence/choir/2.4.0/)
 
-To reproduce the 2.4.0 and 2.5.0 comparison, use the default 60 MHz Puya target for both recordings. The script pairs the same key and gate duration for five creatures. Rendering requires Pillow and FFmpeg with libx264 and AAC.
+From the preserved 2.6.0 guide revision (a5e09fa), to reproduce the 2.4.0 and 2.5.0 comparison, use the default 60 MHz Puya target for both recordings. The script pairs the same key and gate duration for five creatures. Rendering requires Pillow and FFmpeg with libx264 and AAC.
 
 ```sh
 node scripts/test-performance.mjs simulator builds/seamonster-choir-2.4.0.fwsc out/cast-before --cast
@@ -56,7 +58,7 @@ For the touch-panel check, install Python Playwright and a compatible Chromium. 
 
 ```sh
 python3 scripts/test-sample-io.py --browser
-python3 scripts/test-simulator-launch.py simulator builds/seamonster-choir-2.6.0.fwsc
+python3 scripts/test-simulator-launch.py simulator builds/seamonster-choir-2.6.1.fwsc
 ```
 
 [Target and measured results](docs/MONSTER-KEYS.md) · [Source pins](docs/sources.lock)

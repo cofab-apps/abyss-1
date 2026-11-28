@@ -163,6 +163,7 @@ static void guidance(int guide,uint32_t keys)
         cv_rect(x,23,1+(sea_page?sea[focus]:knob[focus])*(full-1)/127,7,ink[focus]);
     } else {
         if(sea_page || tide_arp) cv_text(9,9,&FONT_T,sea_page?"SEA FX":"OCTAVE ARP",TIDE);
+        if(keys && !trail_visible()) cv_text(165,9,&FONT_T,"D DORIAN",FOAM);
         for(int w=0;w<16;w++) {
             int key=white_ids[w], x=8+w*14;
             int active=(keys>>key)&1u;
@@ -241,7 +242,7 @@ static void paint_choir(void)
         strum?"STRUM THE CHOIR":recording>=0?"RECORD":armed>=0?"READY":running?"CHOIR LOOP":sea_page?"SEA FX":"SEAMONSTER CHOIR";
     cv_text(6,0,&FONT_S,label,FOAM);
     if(save_pending || favourite_status) cv_text(167,0,&FONT_S,
-        save_pending?"SAVE ...":favourite_status==2?"RECALLED":favourite_status>0?"SAVED":"NO SAVE",ink[3]);
+        save_pending?"SAVE ...":favourite_status==3?"LOADED":favourite_status==2?"RECALLED":favourite_status>0?"SAVED":"NO SAVE",ink[3]);
     if(echo_game) {
         int turn=turn_seat(step_index);
         for(int i=0;i<SEATS;i++) cv_rect(136+i*6,5,4,4,i==turn?ink[3]:STONE);
@@ -256,9 +257,13 @@ static void paint_choir(void)
             song.seats[turn_seat(j)].line[j].note) : line[j].note;
         cv_rect(x,y,11,7,j==step_index && running?ink[3]:note?TIDE:STONE);
     }
-    if(echo_game) cv_text(5,25,&FONT_S,step_index<16?"PLAY YOUR CALL":"LISTEN TO THE REPLY",FOAM);
+    if(echo_game) {
+        cv_text(5,21,&FONT_T,!running?"PLAY A KEY TO START":step_index<16?"YOUR TURN - PLAY NOTES":"LIFT HANDS - HEAR THE REPLY",FOAM);
+        cv_text(5,32,&FONT_T,"ARP OR PLAY/STOP ENDS GAME",TIDE);
+    }
     else if(strum) {
-        cv_text(5,25,&FONT_S,"HOLD LOW",FOAM);
+        cv_text(5,21,&FONT_T,strum_root<0?"HOLD A LEFT WHITE 1-8":"KEEP HOLDING IT",FOAM);
+        cv_text(5,32,&FONT_T,"TAP LIT RIGHT KEY 13-16",TIDE);
         for(int i=0;i<4;i++) cv_rect(129+i*22,24,16,15,
             song.seats[i].species==EMPTY?STONE:(rung&(1u<<i))?FOAM:ink[i]);
     } else if(song.guest_seat && guest_signature!=song.guest_hash) {
@@ -268,8 +273,13 @@ static void paint_choir(void)
         cv_text(5,25,&FONT_S,sea_names[k],ink[k]);
         cv_rect(85,31,143,4,STONE); cv_rect(85,31,1+sea[k]*142/127,4,ink[k]);
     } else if(!running && armed<0) {
-        const char *guide=plat_ms()/2500%2?"HOLD EDIT STRUM / GLO SHELLS":"SEL + SINGER    SELECT: SEAT";
-        cv_text(5,25,&FONT_S,guide,FOAM);
+        if(favourite_status==3) {
+            cv_text(5,21,&FONT_T,"SHELL LOADED INTO CHOIR",FOAM);
+            cv_text(5,32,&FONT_T,"PLAY/STOP PLAYS THE LOOP",TIDE);
+        } else {
+            cv_text(5,21,&FONT_T,"SEL ADDS SINGER   REC RECORDS",FOAM);
+            cv_text(5,32,&FONT_T,"HOLD EDIT: STRUM   HOLD GLO: SONGS",TIDE);
+        }
     }
     else cv_text(5,25,&FONT_S,"REC    PLAY    ARP",FOAM);
     cv_blit(0,198);
@@ -282,7 +292,7 @@ static void paint_shelf(void)
     static const char *const letters[]={"A","B","C"};
     cv_begin(240,46,OCEAN);
     cv_text(7,4,&FONT_B,"SONGS IN SHELLS",FOAM);
-    cv_text(7,28,&FONT_S,building_order>=0?"PICK THREE SHELLS":"SELECT A SHELL",TIDE);
+    cv_text(7,28,&FONT_S,building_order>=0?"TAP WHITE KEYS 1=A 2=B 3=C":"TURN SELECT TO CHOOSE A B C",TIDE);
     cv_blit(0,0);
     cv_begin(240,62,OCEAN);
     for(int i=0;i<3;i++) {
@@ -315,13 +325,18 @@ static void paint_shelf(void)
         int slot=building_order>=0?new_order[i]:order[i];
         cv_text(89+45*i,1,&FONT_B,building_order>=0 && i>=building_order?"-":letters[slot],ink[slot]);
     }
-    cv_text(8,29,&FONT_S,shelf_message==-2?"EMPTY SHELL":shelf_message<0?"SAVE FAILED":
-            shelf_message>0?"SAVED":shell_playing>=0?"SINGING":"LOW KEYS PREVIEW",TIDE);
+    cv_text(8,29,&FONT_S,shelf_message==-3?"NO NOTES: RECORD IN CHOIR":shelf_message==-2?"EMPTY: SAVE A SONG HERE":
+            shelf_message<0?"SAVE FAILED":shell_playing>=0?"PLAYING - PLAY TO STOP":
+            shelf_message==4?"FINISHED - PLAY AGAIN":shelf_message==2?"ORDER SAVED - PRESS PLAY":
+            shelf_message==1?"SAVED TO THIS SHELL":building_order>=0?"PICK 3 IN PLAY ORDER":
+            shell_used[cursor]?"WHITE KEYS 1-3 PREVIEW":"EMPTY: SAVE A SONG HERE",TIDE);
     cv_blit(0,108);
     cv_begin(240,66,OCEAN);
-    cv_text(7,2,&FONT_S,"SAVE STORE      SEL LOAD",FOAM);
-    cv_text(7,23,&FONT_S,"REC ORDER       PLAY SONGS",FOAM);
-    cv_text(7,44,&FONT_S,"GLO BACK",FOAM); cv_blit(0,172);
+    cv_text(7,0,&FONT_T,"SAVE: KEEP CURRENT CHOIR HERE",FOAM);
+    cv_text(7,14,&FONT_T,"SEL: LOAD AND RETURN TO CHOIR",FOAM);
+    cv_text(7,28,&FONT_T,"PLAY: HEAR SAVED SONGS IN ORDER",FOAM);
+    cv_text(7,42,&FONT_T,"REC: SET ORDER   KEYS 1-3: PREVIEW",FOAM);
+    cv_text(7,56,&FONT_T,"GLO: BACK TO CHOIR",TIDE); cv_blit(0,172);
     uint32_t pads=0;
     for(int i=0;i<3;i++) if(shell_used[i]) pads|=1u<<white_ids[i];
     plat_lights((1u<<B_GLO)|(running?LED_PLAY_GREEN:0),0,0,pads,2);

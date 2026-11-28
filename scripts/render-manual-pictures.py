@@ -24,6 +24,8 @@ def plate(name, frames, columns):
 
 
 plate("voice-pocket", [lcd("guide/pocket-" + state) for state in ("empty", "saved", "recalled")], 3)
+plate("voice-isolation", [lcd("voices/hydra-filter"), lcd("voices/second-filter"), lcd("dorian/scale")], 3)
+plate("first-song", [lcd("first-song/start-call"), lcd("first-song/strum-root"), lcd("first-song/loaded-a")], 3)
 plate("guest", [lcd("ensemble/guest-seat"), lcd("ensemble/guest-missing")], 2)
 plate("shell-order", [lcd("ensemble/shell-order", i) for i in (23, 72, 120)], 3)
 plate("four-turns", [lcd(f"rows/turn-{i}") for i in range(4)], 2)

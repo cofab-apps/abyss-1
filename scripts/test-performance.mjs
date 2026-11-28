@@ -89,7 +89,16 @@ function movieEnd() {
     fs.closeSync(video);
     if(panelVideo!==undefined) fs.closeSync(panelVideo);
 }
-if (process.argv.includes('--guide')) {
+if (process.argv.includes('--first-song') || process.argv.includes('--before-song')) {
+    const {checkFirstSong}=await import('./test-first-song.mjs');
+    checkFirstSong({boot,chip,run,btn,shots,screen,out,hash:hash(file),flashPart,clock},process.argv.includes('--before-song'));
+} else if (process.argv.includes('--dorian')) {
+    const {checkDorian}=await import('./test-dorian.mjs');
+    checkDorian({boot,chip,run,enc,btn,shots,out,movieStart,movieEnd,hash:hash(file),flashPart,clock});
+} else if (process.argv.includes('--voices') || process.argv.includes('--before-voices')) {
+    const {checkVoices}=await import('./test-voices.mjs');
+    checkVoices({boot,chip,run,enc,btn,shots,screen,out,hash:hash(file),flashPart,clock},process.argv.includes('--before-voices'));
+} else if (process.argv.includes('--guide')) {
     const {checkGuide}=await import('./test-guide.mjs');
     checkGuide({boot,chip,run,enc,btn,shots,screen,out,panelFrame,hash:hash(file),flashPart,clock});
 } else if (process.argv.includes('--sound') || process.argv.includes('--cast')) {
