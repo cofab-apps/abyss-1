@@ -1,0 +1,374 @@
+{
+  "package": "seamonster-choir-2.7.0.fwsc",
+  "firmwareId": "FM-1_85020700",
+  "sha256": "4b3a791949314d6d4b3466ec0cb3a0ca04fe9e7299ff83c90a476f6c95311790",
+  "bytes": 858216,
+  "cleanRebuildIdentical": true,
+  "models": {
+    "puya": {
+      "passedSuites": [
+        "choir",
+        "dorian",
+        "ensemble",
+        "finale",
+        "first-song",
+        "guide",
+        "monsters",
+        "rows",
+        "sample",
+        "sea",
+        "sound",
+        "voices"
+      ],
+      "finale": {
+        "firmwareSha256": "4b3a791949314d6d4b3466ec0cb3a0ca04fe9e7299ff83c90a476f6c95311790",
+        "flashPart": "p25q80",
+        "clock": 60,
+        "voices": [
+          {
+            "label": "original",
+            "rms": 0.10698180236428739,
+            "peak": 0.13055419921875,
+            "harmonics": [
+              0.07437340774014552,
+              0.00037350649301583157,
+              0.011726284954362707,
+              0.00023400115046458086,
+              0.002082324732504293,
+              0.00040477238473611695,
+              0.00256336475637148,
+              0.0005047897616279144
+            ]
+          },
+          {
+            "label": "whistle",
+            "rms": 0.0916040059343001,
+            "peak": 0.12921142578125,
+            "harmonics": [
+              0.06422373598242966,
+              0.00738934996214722,
+              0.0027455040435051792,
+              6.235029260007359e-05,
+              0.00042620798608631314,
+              6.882538625613338e-05,
+              0.0006134146473431133,
+              0.0001423419383285955
+            ]
+          },
+          {
+            "label": "bell",
+            "rms": 0.08870132854578199,
+            "peak": 0.123992919921875,
+            "harmonics": [
+              0.058438453966329164,
+              0.015476432176787068,
+              0.002953185499014288,
+              0.015592048507386007,
+              0.002354449329366122,
+              2.1781549520220134e-05,
+              0.003467122678112208,
+              0.00038660459018415884
+            ]
+          },
+          {
+            "label": "growl",
+            "rms": 0.07881230869180363,
+            "peak": 0.12921142578125,
+            "harmonics": [
+              0.04638084917292007,
+              0.00016433981077459636,
+              0.011406600013303026,
+              4.459269584232148e-05,
+              0.008762599014661726,
+              7.952427438079648e-05,
+              0.0019629200567771767,
+              8.124069233340865e-05
+            ]
+          }
+        ],
+        "styleSpreadDb": 2.6543172126656778,
+        "voiceUnderruns": 0,
+        "effects": [
+          {
+            "swapped": false,
+            "rms": 0.21037487035210514,
+            "tail": 0.04200151330954982,
+            "peak": 0.446319580078125
+          },
+          {
+            "swapped": true,
+            "rms": 0.15641416334128644,
+            "tail": 0.11858071555703907,
+            "peak": 0.1624755859375
+          }
+        ],
+        "effectOrderDifferenceDb": 2.574355707269722,
+        "drums": [
+          {
+            "note": 36,
+            "levels": [
+              0.02442865851280059,
+              0.08965517219936368
+            ]
+          },
+          {
+            "note": 38,
+            "levels": [
+              0.014779594505888321,
+              0.05348933351913711
+            ]
+          },
+          {
+            "note": 42,
+            "levels": [
+              0.006146975933539394,
+              0.022789363114987877
+            ]
+          },
+          {
+            "note": 46,
+            "levels": [
+              0.010355128440069732,
+              0.03842001241005209
+            ]
+          }
+        ],
+        "duetRms": 0.06169049334416415,
+        "pulsesPerStep": 6,
+        "stressPeak": 0.70947265625,
+        "stressUnderruns": 0,
+        "previousVersionPocketAndSongRestored": true
+      },
+      "guide": {
+        "flashPart": "p25q80",
+        "clock": 60,
+        "hydraTrail": [
+          4,
+          4,
+          6,
+          8,
+          9,
+          4
+        ],
+        "flashWriteMissed": 0,
+        "auditionRms": 0.05124670478567579,
+        "takeRestRms": 0.00019586083806293723,
+        "keyboardInputs": 27,
+        "panelPixels": [
+          1280,
+          820
+        ],
+        "missed": 0
+      },
+      "nativeUsb": {
+        "flashPart": "p25q80",
+        "mhz": 60,
+        "enumerated": "Seamonster Choir",
+        "drumRms": [
+          0.025354374449687616,
+          0.09288596116796362,
+          0.05634006466988991,
+          0.023324054383499895,
+          0.04014076690541942
+        ],
+        "transferAcknowledgements": 232,
+        "samplesAccepted": 22050,
+        "guestPlaybackRms": 0.044332550855269444,
+        "usbCallRms": 0.052307376603314276,
+        "usbGapRms": 0.0,
+        "usbAnswerRms": 0.07658616938335329,
+        "afterStopRms": 0.0
+      }
+    },
+    "uc": {
+      "passedSuites": [
+        "choir",
+        "dorian",
+        "ensemble",
+        "finale",
+        "first-song",
+        "guide",
+        "monsters",
+        "rows",
+        "sample",
+        "sea",
+        "sound",
+        "voices"
+      ],
+      "finale": {
+        "firmwareSha256": "4b3a791949314d6d4b3466ec0cb3a0ca04fe9e7299ff83c90a476f6c95311790",
+        "flashPart": "uc25hq80",
+        "clock": 100,
+        "voices": [
+          {
+            "label": "original",
+            "rms": 0.10698180236428739,
+            "peak": 0.13055419921875,
+            "harmonics": [
+              0.07437340774014552,
+              0.00037350649301583157,
+              0.011726284954362707,
+              0.00023400115046458086,
+              0.002082324732504293,
+              0.00040477238473611695,
+              0.00256336475637148,
+              0.0005047897616279144
+            ]
+          },
+          {
+            "label": "whistle",
+            "rms": 0.0916040059343001,
+            "peak": 0.12921142578125,
+            "harmonics": [
+              0.06422373598242966,
+              0.00738934996214722,
+              0.0027455040435051792,
+              6.235029260007359e-05,
+              0.00042620798608631314,
+              6.882538625613338e-05,
+              0.0006134146473431133,
+              0.0001423419383285955
+            ]
+          },
+          {
+            "label": "bell",
+            "rms": 0.08870132854578199,
+            "peak": 0.123992919921875,
+            "harmonics": [
+              0.058438453966329164,
+              0.015476432176787068,
+              0.002953185499014288,
+              0.015592048507386007,
+              0.002354449329366122,
+              2.1781549520220134e-05,
+              0.003467122678112208,
+              0.00038660459018415884
+            ]
+          },
+          {
+            "label": "growl",
+            "rms": 0.07881230869180363,
+            "peak": 0.12921142578125,
+            "harmonics": [
+              0.04638084917292007,
+              0.00016433981077459636,
+              0.011406600013303026,
+              4.459269584232148e-05,
+              0.008762599014661726,
+              7.952427438079648e-05,
+              0.0019629200567771767,
+              8.124069233340865e-05
+            ]
+          }
+        ],
+        "styleSpreadDb": 2.6543172126656778,
+        "voiceUnderruns": 0,
+        "effects": [
+          {
+            "swapped": false,
+            "rms": 0.20883230502972644,
+            "tail": 0.042101547116082515,
+            "peak": 0.451263427734375
+          },
+          {
+            "swapped": true,
+            "rms": 0.15610229850991722,
+            "tail": 0.12251928765420268,
+            "peak": 0.162567138671875
+          }
+        ],
+        "effectOrderDifferenceDb": 2.527767685890763,
+        "drums": [
+          {
+            "note": 36,
+            "levels": [
+              0.02442865851280059,
+              0.08965517219936368
+            ]
+          },
+          {
+            "note": 38,
+            "levels": [
+              0.014779594505888321,
+              0.05348933351913711
+            ]
+          },
+          {
+            "note": 42,
+            "levels": [
+              0.006146975933539394,
+              0.022789363114987877
+            ]
+          },
+          {
+            "note": 46,
+            "levels": [
+              0.010505283993274477,
+              0.03842001241005209
+            ]
+          }
+        ],
+        "duetRms": 0.06169049334416415,
+        "pulsesPerStep": 6,
+        "stressPeak": 0.71142578125,
+        "stressUnderruns": 0,
+        "previousVersionPocketAndSongRestored": true
+      },
+      "guide": {
+        "flashPart": "uc25hq80",
+        "clock": 100,
+        "hydraTrail": [
+          4,
+          4,
+          6,
+          8,
+          9,
+          4
+        ],
+        "flashWriteMissed": 0,
+        "auditionRms": 0.05124676127531597,
+        "takeRestRms": 0.00019349617104794957,
+        "keyboardInputs": 27,
+        "panelPixels": [
+          1280,
+          820
+        ],
+        "missed": 0
+      },
+      "nativeUsb": {
+        "flashPart": "uc25hq80",
+        "mhz": 100,
+        "enumerated": "Seamonster Choir",
+        "drumRms": [
+          0.02512134312529159,
+          0.09288596116796362,
+          0.05634006466988991,
+          0.023324054383499895,
+          0.04014076690541942
+        ],
+        "transferAcknowledgements": 232,
+        "samplesAccepted": 22050,
+        "guestPlaybackRms": 0.0443240971386119,
+        "usbCallRms": 0.052307376603314276,
+        "usbGapRms": 0.0,
+        "usbAnswerRms": 0.07658616938335329,
+        "afterStopRms": 0.0
+      }
+    }
+  },
+  "browser": {
+    "generatedAlgorithmsRendered": 32,
+    "distinctWavs": 32,
+    "wavFrames": 22050,
+    "rateHz": 11025,
+    "previewPlayed": true,
+    "mockMidiTransferSamplesCompared": 22050,
+    "corruptBankRejected": true
+  },
+  "touchPlayer": [
+    "PASS simulator launch, exact package, boot, touch note and release. Idle 0.00000, note peak 0.09161",
+    "PASS Hydra LCD matches the firmware capture, SELECT audibly changes creature and returns to Hydra."
+  ],
+  "hostSampler": "PASS full-length WAV, offset, interrupted transfer, CRC, all decoded samples, silence and routed stereo PCM",
+  "physical": "2.7.0 UAT pending"
+}

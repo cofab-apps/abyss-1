@@ -1,10 +1,21 @@
 # Seamonster Choir release notes
 
-**2.6.1 beta** is the current release for the M-VAVE FM-1. [ABYSS-1 project page](../README.md) · [2.6.1 User Manual](MANUAL.md) · [Button map and combinations](MANUAL.md#button-map-and-combinations) · [2.6.1 feature definition](FEATURES.md)
+**2.7.0 beta** is the current release for the M-VAVE FM-1. [ABYSS-1 project page](../README.md) · [2.7.0 User Manual](MANUAL.md) · [Button map and combinations](MANUAL.md#button-map-and-combinations) · [2.7.0 feature definition](FEATURES.md)
+
+## Prototype finale beta 2.7.0
+
+[FM-1 firmware](../builds/seamonster-choir-2.7.0.fwsc) · [2.7.0 illustrated manual](MANUAL.md) · [Native LCD and DAC review](../evidence/choir/2.7.0/review.mp4) · [Per-model results](../evidence/choir/2.7.0/results.json)
+
+- Hold FX and tap EDIT for Whistle, Hollow Bell and Double Growl. Solo pockets keep each monster’s choice. Shells keep one style per seat.
+- Hold FX and tap LFO to reverse the distortion and cavern reflections, including during loop playback.
+- Channel 10 adds kick, snare and two hats. The choir follows MIDI clock and transport and falls back to its local tempo when the clock disappears.
+- The offline sample helper previews a voice from a local 32-patch DX7 bank, exports a WAV and transfers the clip to Shell Sampler.
+
+The 858,216-byte clean rebuild matched firmware ID `FM-1_85020700`, SHA-256 `4b3a791949314d6d4b3466ec0cb3a0ca04fe9e7299ff83c90a476f6c95311790`. The package was exercised on Puya P25Q80 at 60 MHz and UC25HQ80 at 100 MHz. A virtual USB host enumerated the instrument, played velocity-sensitive percussion and received all 232 acknowledgements for the 22,050-sample DX7 guest on both models. A 120 BPM USB clock drove a locally played call and a hands-free reply on both models. The web simulator also exercised Start, Continue, Stop and clock loss through its MIDI IN jack. [Hear the USB drum hits, timed call and reply, then the imported guest](../evidence/choir/2.7.0/usb-duet.mp3) The Windows, Mac and tablet USB drivers, real speaker and hands-on playability await physical acceptance.
 
 ## Dorian keys and independent voices beta 2.6.1
 
-[FM-1 firmware](../builds/seamonster-choir-2.6.1.fwsc) · [Illustrated 2.6.1 User Manual](MANUAL.md) · [Native LCD and DAC measurements](../evidence/choir/2.6.1/results.json)
+[FM-1 firmware](../builds/seamonster-choir-2.6.1.fwsc) · [Illustrated 2.6.1 User Manual](https://github.com/cofab-apps/abyss-1/blob/9d520e70702077ec17e01e55d2b15fc8ab1d627c/docs/MANUAL.md) · [Native LCD and DAC measurements](../evidence/choir/2.6.1/results.json)
 
 - Live keys play D Dorian. The arpeggiator, harmonies and seven descending Depth steps follow the scale. Saved song lanes retain their recorded pitches.
 - Each of the twenty solo voices has independent working edits and a persistent SAVE. Hold GLO and tap SAVE to restore only the selected monster. The choir retains its arrangement-wide synth and FX.

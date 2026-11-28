@@ -1,20 +1,20 @@
-# ABYSS-1 · Seamonster Choir 2.6.1 beta
+# ABYSS-1 · Seamonster Choir 2.7.0 beta
 
 Seamonster Choir turns the M-VAVE FM-1 into a playable cast of 20 sea monsters. Follow a creature’s melody, shape its voice with four knobs, or give four singers a call to sing back together.
 
-**[Play 2.6.1 in the browser](https://joakimeriksson.github.io/fm1-emu/?package=https%3A%2F%2Fraw.githubusercontent.com%2Fcofab-apps%2Fabyss-1%2Fmain%2Fbuilds%2Fseamonster-choir-2.6.1.fwsc&name=Seamonster%20Choir&embed=1&mhz=60)** · **[Download the 2.6.1 FM-1 firmware](https://raw.githubusercontent.com/cofab-apps/abyss-1/main/builds/seamonster-choir-2.6.1.fwsc)**
+**[Play 2.7.0 in the browser](https://joakimeriksson.github.io/fm1-emu/?package=https%3A%2F%2Fraw.githubusercontent.com%2Fcofab-apps%2Fabyss-1%2Fmain%2Fbuilds%2Fseamonster-choir-2.7.0.fwsc&name=Seamonster%20Choir&embed=1&mhz=60)** · **[Download the 2.7.0 FM-1 firmware](https://raw.githubusercontent.com/cofab-apps/abyss-1/main/builds/seamonster-choir-2.7.0.fwsc)**
 
-**[2.6.1 User Manual](docs/MANUAL.md)** (illustrated) · [Button map and combinations](docs/MANUAL.md#button-map-and-combinations) · [2.6.1 feature definition](docs/FEATURES.md) · [2.6.1 release notes and test results](docs/MONSTER-KEYS.md#dorian-keys-and-independent-voices-beta-261)
+**[2.7.0 User Manual](docs/MANUAL.md)** (illustrated) · [Button map and combinations](docs/MANUAL.md#button-map-and-combinations) · [2.7.0 feature definition](docs/FEATURES.md) · [2.7.0 release notes and test results](docs/MONSTER-KEYS.md#prototype-finale-beta-270)
 
-## New in 2.6.1
+## New in 2.7.0
 
-The long keys now play **D Dorian**. Try the sixteenth-note melody **D–F–G–A–G–F–E–D** on keys **1–3–4–5–4–3–2–1**. Try it again as Bloop. The monster changes register and character while the tune stays in key.
+Hold one key and let the same monster whistle, ring like a hollow bell or growl an octave beneath your finger. Hold **FX** and tap **EDIT** to try each style. [Singing styles in the manual](docs/MANUAL.md#sing-one-note-three-ways)
 
-![Hydra and Bake-Kujira after restart with independent filter settings, followed by the D Dorian keyboard.](evidence/choir/2.6.1/manual/voice-isolation.png)
+![Three pictured singing styles on the native Loch Ness portrait.](evidence/choir/2.7.0/styles.png)
 
-- **A save for every monster.** Turn up Hydra’s filter and tap **SAVE**. Switch to Bake-Kujira and edit its own filter. Return to Hydra for the sound you left. Each creature has its own saved voice across restarts. [Voice pockets and combos](docs/MANUAL.md#meet-a-monster)
-- **Pitch changes follow the scale.** Hydra stacks scale tones, the arpeggiator follows your fingers and Depth walks down seven scale steps. [Play D Dorian](docs/MANUAL.md#play-d-dorian) · [Hear the keys and Depth steps](evidence/choir/2.6.1/dorian.mp4)
-- **A first song needs only one shell.** Record a phrase, save it to A and press **PLAY** on the shelf. Empty slots are skipped. The call game and strum screens name the next gesture. [How to record, load and hear your first song](docs/MANUAL.md#put-three-songs-in-shells)
+- Hold **FX** and tap **LFO** to swap Anger and Cavern. Listen to a short call twice and compare how its echo fades. [Effects order](docs/MANUAL.md#swap-the-two-sea-effects)
+- Play four drum sounds from a DAW or pad track on **MIDI channel 10** while a child plays the choir. The DAW can set the loop tempo. [Notes and clock](docs/MANUAL.md#drum-with-a-second-player)
+- Pick a patch from your own **DX7 bank**, preview its two-second note and give it to a monster in Shell Sampler. [Local sample helper](docs/MANUAL.md#turn-a-dx7-voice-into-a-guest-singer)
 
 ## Quick start
 
@@ -35,13 +35,15 @@ The long keys now play **D Dorian**. Try the sixteenth-note melody **D–F–G�
 
 ## Verification and playtesting
 
-**Simulator.** The published 2.6.1 package was tested on the Puya P25Q80 model at 60 MHz and the UC25HQ80 model at 100 MHz. All eleven suites passed on both. All 27 note inputs were played, and zero missed audio refills were recorded during the guide test. [Versioned measurements](evidence/choir/2.6.1/results.json)
+**Simulator.** The published 2.7.0 package was tested on the Puya P25Q80 model at 60 MHz and the UC25HQ80 model at 100 MHz. All twelve firmware suites passed on both. The virtual USB host also transferred a complete DX7-derived sample and played the four drum notes on each model. All 27 note inputs were played, and zero missed audio refills were recorded during the guide test. [Watch the LCD and hear the DAC](evidence/choir/2.7.0/review.mp4) · [Per-model measurements](evidence/choir/2.7.0/results.json)
 
-**Physical FM-1.** A full 2.6.1 hardware playtest is planned. The earlier 2.1.0 installation, portrait display and pitched notes were verified on a Puya FM-1. [Physical test plan and earlier results](docs/MONSTER-KEYS.md#dorian-keys-and-independent-voices-beta-261)
+**Physical FM-1.** A full 2.7.0 hardware playtest is planned. The earlier 2.1.0 installation, portrait display and pitched notes were verified on a Puya FM-1. [Physical test plan and earlier results](docs/MONSTER-KEYS.md#prototype-finale-beta-270)
 
 Played it with a child? Tell us which light they followed first, which sound they liked, and where they needed help. [Report a playtest or bug](https://github.com/cofab-apps/abyss-1/issues/new?template=playtest.yml) · [Suggest a feature](https://github.com/cofab-apps/abyss-1/issues/new?template=feature-idea.yml)
 
 ## Earlier releases
+
+- **2.6.1** put the live keyboard in D Dorian and separated the twenty saved voices. [Firmware](builds/seamonster-choir-2.6.1.fwsc) · [Illustrated manual](https://github.com/cofab-apps/abyss-1/blob/9d520e70702077ec17e01e55d2b15fc8ab1d627c/docs/MANUAL.md)
 
 - **2.6.0** introduced portrait clues and Glow Trail. [2.6.0 illustrated manual](https://github.com/cofab-apps/abyss-1/blob/a5e09fa5ddcc4d696d3cbf5d9fe4c75f2e140269/docs/MANUAL.md) · [2.6.0 firmware](builds/seamonster-choir-2.6.0.fwsc)
 

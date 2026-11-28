@@ -89,7 +89,10 @@ function movieEnd() {
     fs.closeSync(video);
     if(panelVideo!==undefined) fs.closeSync(panelVideo);
 }
-if (process.argv.includes('--first-song') || process.argv.includes('--before-song')) {
+if (process.argv.includes('--finale')) {
+    const {checkFinale}=await import('./test-finale.mjs');
+    checkFinale({boot,chip,run,enc,btn,shots,screen,out,movieStart,movieEnd,hash:hash(file),flashPart,clock});
+} else if (process.argv.includes('--first-song') || process.argv.includes('--before-song')) {
     const {checkFirstSong}=await import('./test-first-song.mjs');
     checkFirstSong({boot,chip,run,btn,shots,screen,out,hash:hash(file),flashPart,clock},process.argv.includes('--before-song'));
 } else if (process.argv.includes('--dorian')) {

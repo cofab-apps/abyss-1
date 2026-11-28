@@ -16,10 +16,10 @@ jobs:
       - run: python3 -m pip install Pillow==13.0.0
       - run: python3 scripts/check-player-docs.py
       - run: sh scripts/build-monsters.sh
-      - run: cmp out/monster-keys.fwsc builds/seamonster-choir-2.6.1.fwsc
+      - run: cmp out/monster-keys.fwsc builds/seamonster-choir-2.7.0.fwsc
       - run: sha256sum -c evidence/checksums.txt
       - run: |
-          for mode in monsters choir rows sea sample ensemble sound guide voices dorian first-song; do
+          for mode in monsters choir rows sea sample ensemble sound guide voices dorian first-song finale; do
             node scripts/test-performance.mjs simulator out/monster-keys.fwsc "out/$mode-60" "--$mode"
             ABYSS_FLASH=uc25hq80 ABYSS_MHZ=100 node scripts/test-performance.mjs simulator out/monster-keys.fwsc "out/$mode-100" "--$mode"
           done

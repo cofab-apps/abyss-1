@@ -12,3 +12,7 @@ ABYSS-1 project creator and maintainer: **Gabor Varga**, Zurich, Switzerland. Th
 The SCP-derived portraits adapt concepts from the SCP Wiki. [SCP-682](https://scp-wiki.wikidot.com/scp-682) is by Dr Gears and Epic Phail Spy. [SCP-3000](https://scp-wiki.wikidot.com/scp-3000) is by A Random Day, djkaktus and Joreth. [SCP-169](https://scp-wiki.wikidot.com/scp-169) is credited to Unknown Author. These articles and the corresponding portrait adaptations use [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
 
 [Source revisions](docs/sources.lock)
+
+## Browser DX7 preview
+
+The local sample loader adapts the operator, envelope, LFO, algorithm and bank-decoding code from Matt Montag’s DX7 Synth. The MIT copyright and permission notice is included in the downloadable HTML. The renderer uses original test parameters for automated checks. No commercial sound bank is distributed here. [Upstream source at the incorporated revision](https://github.com/mmontag/dx7-synth-js/tree/f269f0e02fc67b2f824b01a8416339cd5c4829e0)

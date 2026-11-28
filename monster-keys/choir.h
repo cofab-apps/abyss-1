@@ -2,7 +2,7 @@
 enum { SEATS=4, STEPS=32, STEP_MS=150, EMPTY=255 };
 struct syllable { uint8_t note, bend, pressure, strike, knobs[4]; };
 struct singer { uint8_t species, knobs[4]; struct syllable line[STEPS]; };
-struct arrangement { uint32_t format; struct singer seats[SEATS]; uint8_t sea[4]; uint32_t guest_seat, guest_hash; struct sculpture patch; };
+struct arrangement { uint32_t format; struct singer seats[SEATS]; uint8_t sea[4]; uint32_t guest_seat, guest_hash; struct sculpture patch; uint8_t styles[SEATS], cave_first; };
 static const uint32_t choir_format=0x314b434d; /* MCK1 */
 static struct arrangement song, shells[3], working_song;
 static uint8_t shell_used[3], order[3]={0,1,2}, new_order[3];
@@ -20,10 +20,11 @@ static struct syllable draft[STEPS], undo_lines[SEATS][STEPS];
 static unsigned undo_mask;
 static int selected, step_index, running, armed=-1, recording=-1;
 static int echo_game, reply_ready, nonempty, initialized, favourite_status;
+static int sync_port=-1, clock_divider, resume_step;
 static uint32_t next_step, old_keys, preview_end;
 static int recent_key, audition=-1, save_pending;
 static volatile uint8_t choir_mode, finger_force[NKEYS];
-struct choir_sound { uint8_t note, species, knobs[4], bend, pressure, attack; };
+struct choir_sound { uint8_t note, species, knobs[4], bend, pressure, attack, style; };
 static struct choir_sound sound_frames[2][SEATS];
 static volatile uint8_t sound_front;
 static uint8_t attack_count[SEATS], last_attack[SEATS];
@@ -33,7 +34,7 @@ static void assign_singer(int seat,int id)
 {
     const struct species *p=&creatures[id];
     struct singer *s=&song.seats[seat];
-    s->species=id;
+    s->species=id; song.styles[seat]=(working_voices[id].options>>1)&3;
     s->knobs[0]=p->mouth; s->knobs[1]=p->teeth;
     s->knobs[2]=p->wobble; s->knobs[3]=p->cave;
 }
@@ -57,9 +58,11 @@ static int load_shell(int slot)
     static struct arrangement saved;
     memset(&saved,0,sizeof(saved));
     int bytes=plat_store_load(OBJ_FAVOURITE+slot,&saved,sizeof(saved));
-    if(bytes!=(int)sizeof(saved) && bytes!=(int)__builtin_offsetof(struct arrangement,patch) && bytes!=(int)__builtin_offsetof(struct arrangement,guest_seat)
+    if(bytes!=(int)sizeof(saved) && bytes!=(int)__builtin_offsetof(struct arrangement,styles) && bytes!=(int)__builtin_offsetof(struct arrangement,patch) && bytes!=(int)__builtin_offsetof(struct arrangement,guest_seat)
        && bytes!=(int)__builtin_offsetof(struct arrangement,sea)) return 0;
-    if(bytes<(int)sizeof(saved)) saved.patch.contour[2]=64;
+    if(bytes<=(int)__builtin_offsetof(struct arrangement,patch)) saved.patch.contour[2]=64;
+    if(saved.cave_first>1) return 0;
+    for(int i=0;i<SEATS;i++) if(saved.styles[i]>DOUBLE_GROWL) return 0;
     for(unsigned i=0;i<sizeof(saved.patch);i++) if(((uint8_t *)&saved.patch)[i]>127) return 0;
     if(saved.guest_seat>SEATS || (saved.guest_seat && !saved.guest_hash)) return 0;
     for(int k=0;k<4;k++) if(saved.sea[k]>127) return 0;
@@ -79,7 +82,7 @@ static int load_shell(int slot)
 }
 static void use_song(const struct arrangement *a)
 {
-    song=*a; sculpt=a->patch;
+    song=*a; sculpt=a->patch; cave_first=a->cave_first;
     for(int k=0;k<4;k++) sea[k]=a->sea[k];
 }
 static int recall_favourite(void)
@@ -90,7 +93,7 @@ static int recall_favourite(void)
 static int store_shell(int slot)
 {
     for(int k=0;k<4;k++) song.sea[k]=sea[k];
-    song.patch=sculpt;
+    song.patch=sculpt; song.cave_first=cave_first;
     if(plat_store_save(OBJ_FAVOURITE+slot,&song,sizeof(song))!=0) return 0;
     shells[slot]=song; shell_used[slot]=1; return 1;
 }
@@ -122,17 +125,18 @@ static void stop_choir(void)
 static void toggle_choir(void)
 {
     stop_choir();
+    sync_port=-1; resume_step=0;
     static int choir_octave;
     if(choir_mode) {
         choir_octave=register_shift;
-        song.patch=sculpt;
+        song.patch=sculpt; song.cave_first=cave_first;
         for(int k=0;k<4;k++) song.sea[k]=sea[k];
         open_voice(solo_id);
     } else {
         park_voice();
         if(!initialized) { assign_singer(0,animal); initialized=1; choir_octave=register_shift; }
         else {
-            sculpt=song.patch;
+            sculpt=song.patch; cave_first=song.cave_first;
             for(int k=0;k<4;k++) sea[k]=song.sea[k];
         }
         register_shift=choir_octave;
@@ -212,7 +216,7 @@ static void advance_step(void)
 }
 static void start_clock(uint32_t now)
 {
-    running=1; step_index=0; next_step=now+STEP_MS;
+    running=1; clock_divider=0; step_index=0; next_step=now+STEP_MS;
     if(armed>=0) begin_lane(armed);
     for(int i=0;i<SEATS;i++) ++attack_count[i];
 }
@@ -292,7 +296,7 @@ static void choir_input(uint32_t now,uint32_t keys,uint32_t buttons)
     }
     if(armed>=0 && !running && keys) start_clock(now);
     int boundary=0;
-    while(running && (int32_t)(now-next_step)>=0) {
+    while(running && sync_port<0 && (int32_t)(now-next_step)>=0) {
         next_step+=STEP_MS; advance_step(); boundary=1;
     }
     uint32_t fresh=keys & ~old_keys;
@@ -357,7 +361,7 @@ static void choir_input(uint32_t now,uint32_t keys,uint32_t buttons)
             out->species=SPECIES;
             if(guest_signature!=song.guest_hash) out->note=0;
         }
-        out->pressure=val.pressure; out->bend=val.bend; out->attack=attack_count[i];
+        out->style=song.styles[i]; out->pressure=val.pressure; out->bend=val.bend; out->attack=attack_count[i];
         memcpy(out->knobs,val.knobs,4);
     }
     __asm__ volatile("" ::: "memory");

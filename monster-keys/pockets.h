@@ -3,7 +3,7 @@ struct solo_voice {
     struct sculpture synth;
     uint8_t macros[4], ocean[4];
     int8_t octave;
-    uint8_t arp;
+    uint8_t options;
 };
 static struct solo_voice working_voices[SPECIES];
 static struct {
@@ -16,13 +16,13 @@ static int solo_id;
 static void park_voice(void)
 {
     struct solo_voice *p=&working_voices[solo_id];
-    p->synth=sculpt; p->octave=register_shift; p->arp=tide_arp;
+    p->synth=sculpt; p->octave=register_shift; p->options=voice_options();
     for(int k=0;k<4;k++) { p->macros[k]=knob[k]; p->ocean[k]=sea[k]; }
 }
 static void open_voice(int id)
 {
     const struct solo_voice *p=&working_voices[id];
-    solo_id=id; animal=id; sculpt=p->synth; register_shift=p->octave; tide_arp=p->arp;
+    solo_id=id; animal=id; sculpt=p->synth; register_shift=p->octave; use_options(p->options);
     arp_samples=arp_index=arp_previous=0; arp_octave=0;
     for(int k=0;k<4;k++) { knob[k]=p->macros[k]; sea[k]=p->ocean[k]; }
     redraw=1;
@@ -32,7 +32,7 @@ static int valid_voice(const struct solo_voice *p)
     const uint8_t *s=(const uint8_t *)&p->synth;
     for(unsigned k=0;k<sizeof(p->synth);k++) if(s[k]>127) return 0;
     for(int k=0;k<4;k++) if(p->macros[k]>127 || p->ocean[k]>127) return 0;
-    return p->octave>=-1 && p->octave<=1 && p->arp<=1;
+    return p->octave>=-1 && p->octave<=1 && p->options<16;
 }
 static void init_pockets(void)
 {

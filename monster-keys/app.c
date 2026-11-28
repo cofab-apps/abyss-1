@@ -64,6 +64,16 @@ static uint32_t voice_keys(int key)
 }
 
 #include "sculpt.h"
+enum { ORIGINAL, WHISTLED, BELL, DOUBLE_GROWL };
+static uint8_t voice_style, cave_first;
+static int route_hint;
+static uint32_t route_until;
+/* Bits above the original arp flag were zero in all 2.6.1 pockets. */
+static uint8_t voice_options(void) { return tide_arp | voice_style<<1 | cave_first<<3; }
+static void use_options(uint8_t bits)
+{
+    tide_arp=bits&1; voice_style=(bits>>1)&3; cave_first=(bits>>3)&1;
+}
 
 static void sampler_source(int index)
 {
@@ -96,7 +106,7 @@ static void render_guest(struct call *,int32_t *,unsigned);
 
 /* Advance the slower articulators once per DAC block. The mouth oscillator,
  * modulation oscillator, glottal rasp and envelope run at the sample rate. */
-static void render_call(struct call *v, int32_t *mix, uint32_t n, const volatile uint8_t *controls)
+static void render_call(struct call *v, int32_t *mix, uint32_t n, const volatile uint8_t *controls,int style)
 {
     const struct species *p = &creatures[v->species];
     int mouth = clamp(controls[0] + v->pressure/2, 0, 127);
@@ -217,6 +227,16 @@ static void render_call(struct call *v, int32_t *mix, uint32_t n, const volatile
             body+=(sine_wave[(phase*9+(mod>>2))&255]*strike)>>7;
             break;
         }
+        /* Keep some of the creature's own grain beneath each routing. */
+        if(style) {
+            int tone;
+            if(style==WHISTLED) tone=sine_wave[phase]*3/4+sine_wave[(phase*2)&255]/8;
+            else if(style==BELL) {
+                int ring=sine_wave[(phase*3)&255]*clamp(96-(int)(age/165),30,96)>>7;
+                tone=sine_wave[(phase+ring)&255]*3/4;
+            } else tone=(sine_wave[(phase+(mod>>1))&255]+sine_wave[v->sub_phase>>24])*7/16;
+            body=(body+tone*3)/4;
+        }
         if(sig->heads) {
             int harmony=0;
             for(int h=0;h<sig->heads;h++) {
@@ -283,7 +303,7 @@ static void render_monsters(int32_t *lr, uint32_t n, uint32_t master_q12)
             if (v->level || (v->gated && v->species!=SPECIES)) {
                 int32_t part[APP_BLOCK]={0};
                 if(v->species==SPECIES) render_guest(v,part,n);
-                else render_call(v,part,n,s->knobs);
+                else render_call(v,part,n,s->knobs,s->style);
                 for (unsigned j=0;j<n;j++) {
                     mix[j]+=part[j];
                     send[j]+=part[j]*s->knobs[3] >> 7;
@@ -329,7 +349,7 @@ static void render_monsters(int32_t *lr, uint32_t n, uint32_t master_q12)
         for (int i=0; i<POLY; ++i) if (calls[i].key == NKEYS) calls[i].gated = 0;
     for (int i=0; i<POLY; ++i) if (calls[i].level || calls[i].gated) {
         calls[i].pressure=calls[i].key<NKEYS ? finger_force[calls[i].key] : 0;
-        render_call(&calls[i],mix,n,knob);
+        render_call(&calls[i],mix,n,knob,voice_style);
     }
     for (uint32_t i=0; i<n; ++i) {
         int dry = mix[i];
@@ -343,6 +363,7 @@ static void render_monsters(int32_t *lr, uint32_t n, uint32_t master_q12)
 }
 
 #include "sampler.h"
+#include "duet.h"
 static int16_t guest_pcm[CLIP_MAX] __attribute__((section(".pool")));
 static int guest_length;
 static void render_guest(struct call *v,int32_t *part,unsigned n)
@@ -379,11 +400,12 @@ void app_render(int32_t *lr,uint32_t n,uint32_t master)
         sample_bank^=1; sample_len=import_ready; sample_pos=-1; import_ready=0;
     }
     if(sample_mode) render_sampler(lr,n,master);
-    else render_monsters(lr,n,master);
+    else { render_monsters(lr,n,master); render_drums(lr,n,master); }
 }
 
 void app_panic(void)
 {
+    clear_drums();
     musical_keys = played_keys = audition_blocks = 0;
     for (int i=0;i<POLY;i++) calls[i] = (struct call){0};
     for (int i=0;i<RING;i++) echo_ring[i] = 0;
@@ -409,6 +431,7 @@ static void input_monster(void)
     uint32_t now=plat_ms(), keys=plat_keys(), buttons=plat_buttons();
     uint32_t press=buttons & ~previous_buttons;
     previous_buttons=buttons;
+    duet_input(now);
     if(choir_mode || sample_mode || (press&((1u<<B_HOME)|(1u<<B_SEQ)|(1u<<B_ARP)))) {
         glo_pending=GLO_UP; pocket_notice=0;
     }
@@ -451,6 +474,22 @@ static void input_monster(void)
         app_panic(); redraw=1; return;
     }
     if(sample_mode) { sampler_input(keys,press,now); return; }
+    if(route_hint && (int32_t)(now-route_until)>=0) { route_hint=0; redraw=1; }
+    /* Defer a plain FX tap until release so a chord keeps the player's editor. */
+    static int fx_pending;
+    if(press&(1u<<B_FX)) { fx_pending=1; press&=~(1u<<B_FX); }
+    if(fx_pending && !(buttons&(1u<<B_FX))) { press|=1u<<B_FX; fx_pending=0; }
+    if((buttons&(1u<<B_FX)) && (press&((1u<<B_EDIT)|(1u<<B_LFO)))) {
+        fx_pending=0;
+        if(tape_mode==REPLAY) end_replay();
+        if(press&(1u<<B_EDIT)) {
+            uint8_t *style=choir_mode?&song.styles[selected]:&voice_style;
+            if(!choir_mode || song.seats[selected].species!=EMPTY) *style=(*style+1)%4;
+            route_hint=1;
+        } else { cave_first^=1; route_hint=2; }
+        press&=~((1u<<B_EDIT)|(1u<<B_LFO)|(1u<<B_FX));
+        route_until=now+1600; focus=-1; redraw=1;
+    }
     static uint32_t held_arp, held_env;
     if(!choir_mode) {
         if(press&(1u<<B_ARP)) held_arp=now+1;

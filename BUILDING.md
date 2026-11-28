@@ -4,9 +4,9 @@ From the repository root, use Linux x86-64, Git, curl, Python 3.12 with Pillow 1
 
 ```sh
 sh scripts/build-monsters.sh
-cmp out/monster-keys.fwsc builds/seamonster-choir-2.6.1.fwsc
+cmp out/monster-keys.fwsc builds/seamonster-choir-2.7.0.fwsc
 sha256sum -c evidence/checksums.txt
-for mode in monsters choir rows sea sample ensemble sound guide voices dorian first-song; do
+for mode in monsters choir rows sea sample ensemble sound guide voices dorian first-song finale; do
     node scripts/test-performance.mjs simulator out/monster-keys.fwsc "out/$mode-60" "--$mode"
     ABYSS_FLASH=uc25hq80 ABYSS_MHZ=100 node scripts/test-performance.mjs simulator out/monster-keys.fwsc "out/$mode-100" "--$mode"
 done
@@ -16,15 +16,15 @@ python3 scripts/test-sample-io.py
 To render the three field-guide screens and the four light positions from those runs:
 
 ```sh
-python3 scripts/render-guide-evidence.py out/test-60 out/guide-60 out/guide-pictures
+python3 scripts/render-guide-evidence.py out/monsters-60 out/guide-60 out/guide-pictures
 ```
 
 ## Capture the user manual illustrations
 
-The 2.6.1 manual was illustrated from the released package on the simulated Puya model at 60 MHz. From the repository root:
+The 2.7.0 manual was illustrated from the released package on the simulated Puya model at 60 MHz. From the repository root:
 
 ```sh
-package=builds/seamonster-choir-2.6.1.fwsc
+package=builds/seamonster-choir-2.7.0.fwsc
 for mode in guide monsters rows sea sound sample voices dorian first-song; do
     node scripts/test-performance.mjs simulator "$package" "out/manual/$mode" "--$mode"
 done
@@ -32,11 +32,11 @@ ABYSS_PANEL_FILM=1 node scripts/test-performance.mjs simulator "$package" out/ma
 python3 scripts/render-manual-pictures.py out/manual out/manual-pictures
 ```
 
-For direct comparisons with the previous package, use `--before-voices` and `--before-song` on the 2.6.0 package. On 2.6.1 use `--voices`, `--first-song` and `--dorian`. The last suite records the first eight long keys on a dry Loch Ness whistle and a held B at eight Depth positions. Read the Hz and cents measured from the DAC in `dorian.json`.
+For direct comparisons with the previous package, use `--before-voices` and `--before-song` on the 2.6.0 package. On 2.7.0 use `--voices`, `--first-song` and `--dorian`. The last suite records the first eight long keys on a dry Loch Ness whistle and a held B at eight Depth positions. Read the Hz and cents measured from the DAC in `dorian.json`.
 
-The panel image is taken at the same instant as the native LCD capture of all four strummed seats. The LCD strips are assembled from the individual frames without redrawing their controls. [2.6.1 User Manual](docs/MANUAL.md)
+The panel image is taken at the same instant as the native LCD capture of all four strummed seats. The LCD strips are assembled from the individual frames without redrawing their controls. [2.7.0 User Manual](docs/MANUAL.md)
 
-The guide suite compares all twenty portrait and caption regions against the reviewed pixels, reads the scanned LEDs after actual key presses, tests the sound pocket across a reboot, and plays every note input. [2.6.1 results](evidence/choir/2.6.1/results.json)
+The guide suite compares all twenty portrait and caption regions against the reviewed pixels, reads the scanned LEDs after actual key presses, tests the sound pocket across a reboot, and plays every note input. [2.7.0 results](evidence/choir/2.7.0/results.json)
 
 The ensemble suite writes native 240 × 240 RGB565 LCD frames at 10 fps and interleaved stereo signed 16-bit DAC samples at 44.1 kHz. The three capture names are `strum`, `guest-reply` and `shell-order`. Each suite also writes its measurements as JSON. [Combined results and review video](evidence/choir/2.4.0/)
 
@@ -54,7 +54,19 @@ For the touch-panel check, install Python Playwright and a compatible Chromium. 
 
 ```sh
 python3 scripts/test-sample-io.py --browser
-python3 scripts/test-simulator-launch.py simulator builds/seamonster-choir-2.6.1.fwsc
+python3 scripts/test-simulator-launch.py simulator builds/seamonster-choir-2.7.0.fwsc
 ```
 
 [Target and measured results](docs/MONSTER-KEYS.md) · [Source pins](docs/sources.lock)
+
+## Reproduce the final USB and browser checks
+
+Run `python3 scripts/test-dx7-loader.py out/dx7` with Playwright and Chromium installed. Set `CHROMIUM` to use a system browser. The test generates a local bank covering all 32 algorithms, auditions it and exports a two-second WAV. To exercise the packaged firmware’s USB endpoints and read its DAC, pass the path to the **fm1-live v0.5.1** executable. The command uses a virtual USB cable.
+
+```sh
+for chip in p25q80 uc25hq80; do
+    python3 scripts/test-usb-duet.py "$FM1_LIVE" builds/seamonster-choir-2.7.0.fwsc out/dx7/test-voice.wav "out/usb-$chip" "$chip"
+done
+```
+
+The `--finale` firmware suite also reads the native LCD and DAC, checks the external clock through the simulated MIDI IN jack, and opens a pocket and recorded shell created by 2.6.1. Run `python3 scripts/render-finale.py out/finale-60 out/dx7 out/usb-p25q80 out/finale-review` to assemble the native LCD stills, two listening comparisons and USB recording. Hardware acceptance remains open.

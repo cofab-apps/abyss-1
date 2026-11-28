@@ -1,6 +1,17 @@
-# Seamonster Choir 2.6.1 beta — feature definition
+# Seamonster Choir 2.7.0 beta — feature definition
 
-Seamonster Choir turns the M-VAVE FM-1 into an instrument for playing by ear. A child can give each creature a voice, decide who enters a chord, record a musical exchange, and arrange three short songs into a performance. This page defines the behavior of the downloadable beta. The player manual gives the button sequences. [Illustrated 2.6.1 User Manual](MANUAL.md) · [Play or download](../README.md) · [Release measurements](MONSTER-KEYS.md#dorian-keys-and-independent-voices-beta-261)
+Seamonster Choir turns the M-VAVE FM-1 into an instrument for playing by ear. A child can give each creature a voice, decide who enters a chord, record a musical exchange, and arrange three short songs into a performance. This page defines the behavior of the downloadable beta. The player manual gives the button sequences. [Illustrated 2.7.0 User Manual](MANUAL.md) · [Play or download](../README.md) · [Release measurements](MONSTER-KEYS.md#prototype-finale-beta-270)
+
+## Singing styles, effects order, MIDI duet and DX7 guests
+
+| Feature | Released behavior | What is saved |
+|---|---|---|
+| Three pictured singing styles | Hold FX and tap EDIT to cycle Original, Whistle, Hollow Bell and Double Growl. The held pitch stays playable. The modes change the oscillator mix, bell attack and lower-octave content. The creature’s portrait and voice character remain recognizable. | Solo SAVE stores the selected monster. Each occupied choir seat has a style, stored in its song shell. |
+| Two effects orders | Hold FX and tap LFO to swap Anger and Cavern during play. The LCD shows both names in signal order. With Cavern last the distortion feeds the reflections. With Anger last the reflections are distorted too. The routing transition ramps across 128 samples. | One order per solo pocket or per choir arrangement. |
+| MIDI drum duet | Channel 10 notes 36, 38, 42 and 46 trigger velocity-sensitive kick, snare and hats via USB device MIDI or TRS input. Start, Continue, Stop and six pulses per step control the choir. Clock loss for 500 ms returns a running loop to its internal 100 BPM. | Drums are live accompaniment. Saved choir lanes retain the pitched performance. |
+| DX7 guest | The local browser loader validates a 32-voice Yamaha bank, displays its names and renders one D at 11,025 Hz. Preview, export a WAV or send its 22,050 samples through the existing sampler protocol. | The exported WAV stays on the computer. The FM-1 guest recording lasts until replacement or power-off. |
+
+[Illustrated controls and example sounds](MANUAL.md#sing-one-note-three-ways) · [Release measurements](../evidence/choir/2.7.0/results.json)
 
 ## Portrait field guide and Glow Trail
 
@@ -41,7 +52,7 @@ The solo keyboard can play four notes, including four independent Hydra chords. 
 | Four choir seats | Each occupied seat owns one singer, four voice settings and one 32-step line. Browsing commits the new singer immediately and loads its voice settings. Recorded pitches and rhythm stay with the seat. | Moving the selection away leaves the chosen portrait in place. A plus marks an empty seat. [Build a choir](MANUAL.md#pick-four-singers) |
 | One-key harmony | At rest, one note sounds the occupied seats as root, fifth, third and lower octave. The third changes with the root. During ordinary loop playback, a live key plays the selected seat over the other recorded parts. | The first D can sound D, A, F and low D in seat order. [Hear the four parts](MANUAL.md#strum-the-choir) |
 | A singer’s voice or the shared sea | Mouth, Teeth, Wobble and Cave belong to a synth voice. Depth, Anger, Current and Cavern act on the whole mix. Depth darkens the mix and lowers synth pitch. Current and Cavern produce stereo movement and a tail. | Switching knob pages preserves the settings. Release a note to hear its echo. [Sea effects](MANUAL.md#dive-underwater) |
-| Two calls and two replies | At 100 BPM, a full top row divides bar one into two calls. The bottom row answers in the same order in bar two, repeating the corresponding pitches, durations and rests with its own voices. A lone singer in a row takes the whole bar. | The gold marker visits the four portraits in reading order. PLAY can loop the completed exchange. [Four-turn example](MANUAL.md#trade-calls) |
+| Two calls and two replies | At the internal 100 BPM or the incoming MIDI tempo, a full top row divides bar one into two calls. The bottom row answers in the same order in bar two, repeating the corresponding pitches, durations and rests with its own voices. A lone singer in a row takes the whole bar. | The gold marker visits the four portraits in reading order. PLAY can loop the completed exchange. [Four-turn example](MANUAL.md#trade-calls) |
 | A solo take or a choir loop | Solo captures one performance of keys and control gestures. Choir recording puts one part per seat on a common 32-step clock. A nonempty pass replaces the armed part. Undo restores the most recent recorded change. | Solo playback ends. In the choir the moving step returns to the beginning and the other seats keep their parts. [Recorder controls](MANUAL.md#loop-a-phrase) |
 | A sample | Shell Sampler holds a mono clip of up to two seconds at 11,025 Hz. Capture a solo monster or incoming USB audio, or receive a clip from the computer loader. Audition the whole clip pitched forwards, backwards, or play one of four slices. | A waveform shows the available sound. A silent take preserves the previous clip. [Catch a sound](MANUAL.md#catch-a-sound) |
 
@@ -73,4 +84,4 @@ The solo keyboard can play four notes, including four independent Hydra chords. 
 
 ## Verification and hardware scope
 
-The 2.6.1 package is `FM-1_85020601`. All eleven simulator suites passed on both flash models. A full 2.6.1 hardware playtest is planned, including whether the lights can be followed in daylight and the lowest voices can be distinguished on the built-in speaker. Physical boot, portraits and pitched notes were verified on a Puya FM-1 with 2.1.0. [Current and earlier hardware evidence](MONSTER-KEYS.md) · [Run the checks](../BUILDING.md)
+The 2.7.0 package is `FM-1_85020700`. All twelve simulator suites passed on both flash models. A full 2.7.0 hardware playtest is planned, including whether the lights can be followed in daylight and the lowest voices can be distinguished on the built-in speaker. Physical boot, portraits and pitched notes were verified on a Puya FM-1 with 2.1.0. [Current and earlier hardware evidence](MONSTER-KEYS.md) · [Run the checks](../BUILDING.md)

@@ -122,9 +122,33 @@ static void signet(int k)
     cv_blit(left,top);
 }
 
+/* Draw the selected route on the canvas below the portrait or choir. */
+static void route_guide(int y)
+{
+    static const char *const names[]={"ORIGINAL","WHISTLE","HOLLOW BELL","DOUBLE GROWL"};
+    int mode=choir_mode?song.styles[selected]:voice_style;
+    if(route_hint==2) {
+        cv_text(8,y,&FONT_S,cave_first?"CAVERN  >  ANGER":"ANGER  >  CAVERN",FOAM);
+        for(int k=0;k<2;k++) {
+            int x=177+30*k;
+            if(k==cave_first) { for(int i=0;i<3;i++) cv_line(x+i*5,y+2,x+i*5+2,y+10,ink[0]); }
+            else { for(int i=0;i<3;i++) cv_rect(x+i*5,y+1+i*2,2,10-i*2,ink[3]); }
+        }
+    } else {
+        cv_text(8,y,&FONT_S,names[mode],FOAM);
+        for(int i=0;i<4;i++) {
+            int x=139+i*25; uint16_t color=i==mode?ink[3]:STONE;
+            if(i==WHISTLED) {cv_line(x,y+9,x+14,y+3,color);cv_rect(x+9,y+2,6,3,color);}
+            else if(i==BELL) {cv_line(x+1,y+10,x+5,y+2,color);cv_line(x+5,y+2,x+10,y+2,color);cv_line(x+10,y+2,x+14,y+10,color);cv_rect(x,y+10,16,2,color);}
+            else if(i==DOUBLE_GROWL) {for(int j=0;j<2;j++){cv_line(x+j*7,y+2,x+j*7+3,y+10,color);cv_line(x+j*7+3,y+10,x+j*7+6,y+2,color);}}
+            else {cv_rect(x+2,y+4,12,6,color);cv_rect(x+5,y+6,6,2,OCEAN);}
+        }
+    }
+}
 static void guidance(int guide,uint32_t keys)
 {
     cv_begin(240,47,OCEAN);
+    if(route_hint) { route_guide(14); cv_blit(0,193); return; }
     if(pocket_notice) {
         cv_text(8,10,&FONT_B,pocket_notice,ink[3]); cv_blit(0,193); return;
     }
@@ -241,7 +265,8 @@ static void paint_choir(void)
     const char *label=echo_game?(step_index<16?"TOP ROW CALLS":"BOTTOM REPLIES"):
         strum?"STRUM THE CHOIR":recording>=0?"RECORD":armed>=0?"READY":running?"CHOIR LOOP":sea_page?"SEA FX":"SEAMONSTER CHOIR";
     cv_text(6,0,&FONT_S,label,FOAM);
-    if(save_pending || favourite_status) cv_text(167,0,&FONT_S,
+    if(sync_port>=0) cv_text(167,0,&FONT_T,"MIDI CLOCK",ink[3]);
+    else if(save_pending || favourite_status) cv_text(167,0,&FONT_S,
         save_pending?"SAVE ...":favourite_status==3?"LOADED":favourite_status==2?"RECALLED":favourite_status>0?"SAVED":"NO SAVE",ink[3]);
     if(echo_game) {
         int turn=turn_seat(step_index);
@@ -257,7 +282,8 @@ static void paint_choir(void)
             song.seats[turn_seat(j)].line[j].note) : line[j].note;
         cv_rect(x,y,11,7,j==step_index && running?ink[3]:note?TIDE:STONE);
     }
-    if(echo_game) {
+    if(route_hint) route_guide(23);
+    else if(echo_game) {
         cv_text(5,21,&FONT_T,!running?"PLAY A KEY TO START":step_index<16?"YOUR TURN - PLAY NOTES":"LIFT HANDS - HEAR THE REPLY",FOAM);
         cv_text(5,32,&FONT_T,"ARP OR PLAY/STOP ENDS GAME",TIDE);
     }

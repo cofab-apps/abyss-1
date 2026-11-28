@@ -24,6 +24,12 @@ static void smooth_depth(void)
     int diff=sea[DEPTH]*256-depth_q8;
     depth_q8+=diff/16+(diff>0)-(diff<0);
 }
+static inline int bite(int sample,int amount)
+{
+    int gain=128+amount*5, limit=6600-amount*25;
+    return sample+((clamp(sample*gain/128,-limit,limit)-sample)*amount/128);
+}
+static int routing_mix;
 static void sea_render(int32_t *lr,unsigned n,int master)
 {
     int depth=depth_q8>>8, anger=sea[ANGER], current=sea[CURRENT], cavern=sea[CAVERN];
@@ -42,9 +48,12 @@ static void sea_render(int32_t *lr,unsigned n,int master)
             left=lowpass[0]; right=lowpass[1];
         } else { lowpass[0]=left; lowpass[1]=right; }
         if(anger) {
-            int gain=128+anger*5, limit=6600-anger*25;
-            left+=(clamp(left*gain/128,-limit,limit)-left)*anger/128;
-            right+=(clamp(right*gain/128,-limit,limit)-right)*anger/128;
+            int target=cave_first?128:0;
+            routing_mix+=(routing_mix<target)-(routing_mix>target);
+            if(routing_mix<128) {
+                int early=anger*(128-routing_mix)>>7;
+                left=bite(left,early); right=bite(right,early);
+            }
         }
         int mono=(left+right)/2;
         tide_line[sea_pos&511]=clamp(mono,-30000,30000);
@@ -59,6 +68,10 @@ static void sea_render(int32_t *lr,unsigned n,int master)
         cavern_line[sea_pos&8191]=clamp((mono+cavern_damp)*cavern/148,-24000,24000);
         left+=(near+cavern_line[(sea_pos-1451)&8191])*cavern/256;
         right+=(far+cavern_line[(sea_pos-2243)&8191])*cavern/256;
+        if(anger && routing_mix) {
+            int late=anger*routing_mix>>7;
+            left=bite(left,late); right=bite(right,late);
+        }
         sea_pos++;
         lr[2*i]=speaker_sample(left,master);
         lr[2*i+1]=speaker_sample(right,master);
