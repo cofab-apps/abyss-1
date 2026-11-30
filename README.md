@@ -35,7 +35,7 @@ To read the credits later, start at a solo portrait, hold **GLO** and tap **SEL*
 
 **Simulator.** The packaged 2.7.2 firmware was exercised on a Puya P25Q80 at 60 MHz and a UC25HQ80 at 100 MHz. On both models the first screen had 26 pixels of space before the S and 27 after the R. The same complete title was checked on the three portraits and every credits page. The opening timing, four pitches, key-to-play shortcut and return to the selected portrait were also checked. [Versioned results](evidence/choir/2.7.2/results.json)
 
-**Physical FM-1.** The opening, speaker level and credits shortcut await a hands-on 2.7.2 playtest. The earlier 2.1.0 installation and portraits were verified on a physical Puya FM-1. [Test scope and release notes](docs/MONSTER-KEYS.md#power-on-title-fix-beta-272)
+**Physical FM-1.** Gabor tested 2.7.2 on a Puya FM-1. The instrument displayed the full Seamonster Choir title and the 2.7.2 creator credits. He installed 2.7.2 from stock V15, then switched from Seamonster Choir to [DABKE 0.22 beta](https://github.com/wissamsader/dabke/releases/tag/v0.22-beta) with the Firmware Hub installer and to [SARDAB](https://github.com/jrdntnnr/sardab) with SARDAB’s installer. He returned from DABKE to 2.7.2 using M-Flasher 0.10.0 in USB download mode. M-Flasher verified the installed package. [Test scope and release notes](docs/MONSTER-KEYS.md#power-on-title-fix-beta-272)
 
 Played it with a child? Tell us which light they followed first, which sound they liked, and where they needed help. [Report a playtest or bug](https://github.com/cofab-apps/abyss-1/issues/new?template=playtest.yml) · [Suggest a feature](https://github.com/cofab-apps/abyss-1/issues/new?template=feature-idea.yml)
 
