@@ -9,5 +9,6 @@
   "video": "https://raw.githubusercontent.com/cofab-apps/abyss-1/8e36ec20cd9edabcfd7f79a38a55175510fa0c85/evidence/choir/2.7.2/opening.mp4",
   "image": "evidence/choir/four-singers.png",
   "color": "#5EDCCF",
-  "sounds": "own: original synthesized voices, percussion and test patches recorded from this firmware"
+  "sounds": "own: original synthesized voices, percussion and test patches recorded from this firmware",
+  "verify": "hub-33d679ee"
 }
