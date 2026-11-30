@@ -1,4 +1,4 @@
-# ABYSS-1 · Seamonster Choir 2.7.2 beta
+# Seamonster Choir 2.7.2 beta
 
 Seamonster Choir turns the M-VAVE FM-1 into a playable cast of 20 sea monsters. Follow a creature’s melody, shape its voice with four knobs, or give four singers a call to sing back together.
 
