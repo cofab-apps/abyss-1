@@ -6,6 +6,12 @@ Seamonster Choir turns the M-VAVE FM-1 into a playable cast of 20 sea monsters. 
 
 **[2.8.0 User Manual](docs/MANUAL.md)** (illustrated) · [Button map and combinations](docs/MANUAL.md#button-map-and-combinations) · [2.8.0 feature definition](docs/FEATURES.md) · [2.8.0 release notes and test results](docs/MONSTER-KEYS.md#remember-the-singer-beta-280)
 
+## Why I made Seamonster Choir
+
+My kids were five and six when I made Seamonster Choir. My son loves those YouTube videos that line up sea monsters by size, each with its own weird sound. I wondered what those monsters would sound like if he were the one turning the knobs. So I put them on the FM-1. He can look up from the video, pick his favourite creature and make it sing himself. The best part for me is that he actually likes playing it.
+
+— Gabor
+
 ## New in 2.8.0
 
 A saved song remembers the sound you gave its guest. Sample a voice, assign it to Bloop, save the choir, then switch off. Bloop will sing with the same voice when you load that shell again. Each of the three shells can keep its own recording. [Give Bloop your sound](docs/MANUAL.md#give-bloop-your-sound)
