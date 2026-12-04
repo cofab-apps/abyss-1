@@ -50,6 +50,9 @@ static void shelf_controls(uint32_t now,uint32_t keys,uint32_t buttons,int move)
         shelf_message=0; shell_playing=order[chain_at]; use_song(&shells[shell_playing]); start_clock(now);
         return;
     }
+    if(building_order<0 && (fresh&(1u<<white_ids[3]))) {
+        shelf_stop(); shell_playing=FACTORY_SONG; factory_bar(0); start_clock(now); return;
+    }
     for(int i=0;i<3;i++) if(fresh&(1u<<white_ids[i])) {
         cursor=i;
         if(!shell_used[i]) { shelf_message=-2; return; }

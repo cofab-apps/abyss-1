@@ -365,15 +365,16 @@ static void render_monsters(int32_t *lr, uint32_t n, uint32_t master_q12)
 #include "sampler.h"
 #include "opening.h"
 #include "duet.h"
-static int16_t guest_pcm[CLIP_MAX] __attribute__((section(".pool")));
-static int guest_length;
 static void render_guest(struct call *v,int32_t *part,unsigned n)
 {
+    const struct guest_view *guest=singing_guest;
+    if(!guest) { v->level=0; return; }
+    int guest_length=(int)guest->samples;
     unsigned step=v->step/(note_step[LIVE_ROOT]/1024u);
     for(unsigned i=0;i<n;i++) {
         unsigned j=v->phase>>12;
         if(j+1>=(unsigned)guest_length) { v->level=0; break; }
-        int a=guest_pcm[j], b=guest_pcm[j+1];
+        int a=guest->pcm[j], b=guest->pcm[j+1];
         int value=a+((b-a)*(int)(v->phase&4095)>>12);
         v->level=clamp(v->level+(v->gated?1:-1),0,64);
         int fade=clamp((guest_length-1-(int)j)*4,0,v->level);
@@ -382,16 +383,15 @@ static void render_guest(struct call *v,int32_t *part,unsigned n)
 }
 static void adopt_guest(void)
 {
-    unsigned hash=2166136261u;
-    guest_length=sample_len;
-    memcpy(guest_pcm,clips[sample_bank],guest_length*sizeof(*guest_pcm));
-    for(int i=0;i<guest_length;i++) hash=(hash^(uint16_t)guest_pcm[i])*16777619u;
-    guest_signature=hash?hash:1;
+    unsigned length=sample_len;
+    memcpy(guest_pcm,clips[sample_bank],length*sizeof(*guest_pcm));
+    captured_guest=(struct guest_view){guest_pcm,length,pcm_signature(guest_pcm,length)};
     sample_mode=0; transfer_id=-1; sample_pos=-1; plat_usb_audio_route(0);
     int source=animal;
     open_voice(solo_id); toggle_choir(); selected=sample_target;
     if(song.seats[selected].species==EMPTY) assign_singer(selected,source);
-    song.guest_seat=selected+1; song.guest_hash=guest_signature;
+    song.guest_seat=selected+1; song.guest_hash=captured_guest.signature;
+    select_guest(song.guest_hash);
     app_panic(); redraw=1;
 }
 

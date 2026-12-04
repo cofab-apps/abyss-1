@@ -348,12 +348,19 @@ static void paint_shelf(void)
     }
     cv_blit(0,46);
     cv_begin(240,56,OCEAN);
-    cv_text(8,3,&FONT_S,"ORDER",FOAM);
-    for(int i=0;i<3;i++) {
-        int slot=building_order>=0?new_order[i]:order[i];
-        cv_text(89+45*i,1,&FONT_B,building_order>=0 && i>=building_order?"-":letters[slot],ink[slot]);
+    if(shell_playing==FACTORY_SONG) {
+        cv_text(8,3,&FONT_S,factory_phrase?"REPLY":"CALL",FOAM);
+        const struct choir_sound *voices=sound_frames[sound_front];
+        for(int i=0;i<SEATS;i++) cv_rect(83+i*36,7,27,8,voices[i].note?ink[i]:STONE);
+        cv_rect(8,23,224,2,STONE); cv_rect(8,23,1+223*(32*factory_phrase+step_index)/63,2,TIDE);
+    } else {
+        cv_text(8,3,&FONT_S,"ORDER",FOAM);
+        for(int i=0;i<3;i++) {
+            int slot=building_order>=0?new_order[i]:order[i];
+            cv_text(89+45*i,1,&FONT_B,building_order>=0 && i>=building_order?"-":letters[slot],ink[slot]);
+        }
     }
-    cv_text(8,29,&FONT_S,shelf_message==-3?"NO NOTES: RECORD IN CHOIR":shelf_message==-2?"EMPTY: SAVE A SONG HERE":
+    cv_text(8,29,&FONT_S,shell_playing==FACTORY_SONG?"MIDNIGHT ROLL CALL":shelf_message==-3?"NO NOTES: RECORD IN CHOIR":shelf_message==-2?"EMPTY: SAVE A SONG HERE":
             shelf_message<0?"SAVE FAILED":shell_playing>=0?"PLAYING - PLAY TO STOP":
             shelf_message==4?"FINISHED - PLAY AGAIN":shelf_message==2?"ORDER SAVED - PRESS PLAY":
             shelf_message==1?"SAVED TO THIS SHELL":building_order>=0?"PICK 3 IN PLAY ORDER":
@@ -364,8 +371,8 @@ static void paint_shelf(void)
     cv_text(7,14,&FONT_T,"SEL: LOAD AND RETURN TO CHOIR",FOAM);
     cv_text(7,28,&FONT_T,"PLAY: HEAR SAVED SONGS IN ORDER",FOAM);
     cv_text(7,42,&FONT_T,"REC: SET ORDER   KEYS 1-3: PREVIEW",FOAM);
-    cv_text(7,56,&FONT_T,"GLO: BACK TO CHOIR",TIDE); cv_blit(0,172);
-    uint32_t pads=0;
+    cv_text(7,56,&FONT_T,"KEY 4: DEMO    GLO: BACK",TIDE); cv_blit(0,172);
+    uint32_t pads=1u<<white_ids[3];
     for(int i=0;i<3;i++) if(shell_used[i]) pads|=1u<<white_ids[i];
     plat_lights((1u<<B_GLO)|(running?LED_PLAY_GREEN:0),0,0,pads,2);
     redraw=0;

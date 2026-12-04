@@ -9,6 +9,7 @@ static uint8_t shell_used[3], order[3]={0,1,2}, new_order[3];
 static int shelf, cursor, building_order=-1, chain_at=-1, shell_playing=-1, shelf_message;
 static int strum, strum_root=-1, rung;
 static uint32_t guest_signature;
+#include "guest-store.h"
 static int sample_target;
 static uint32_t pad_keys(void)
 {
@@ -82,7 +83,7 @@ static int load_shell(int slot)
 }
 static void use_song(const struct arrangement *a)
 {
-    song=*a; sculpt=a->patch; cave_first=a->cave_first;
+    song=*a; select_guest(a->guest_seat?a->guest_hash:0); sculpt=a->patch; cave_first=a->cave_first;
     for(int k=0;k<4;k++) sea[k]=a->sea[k];
 }
 static int recall_favourite(void)
@@ -94,11 +95,13 @@ static int store_shell(int slot)
 {
     for(int k=0;k<4;k++) song.sea[k]=sea[k];
     song.patch=sculpt; song.cave_first=cave_first;
+    if(!keep_guest()) return 0;
     if(plat_store_save(OBJ_FAVOURITE+slot,&song,sizeof(song))!=0) return 0;
     shells[slot]=song; shell_used[slot]=1; return 1;
 }
 static void init_choir(void)
 {
+    for(unsigned i=0;i<GUEST_BANKS;i++) banks[i]=read_bank(i);
     for(int i=0;i<3;i++) shell_used[i]=load_shell(i);
     uint8_t saved_order[3];
     if(plat_store_load(OBJ_ORDER,saved_order,3)==3 && saved_order[0]<3 &&
@@ -196,12 +199,16 @@ static int next_song(int from)
     for(int i=from;i<3;i++) if(playable_shell(order[i])) return i;
     return -1;
 }
+#include "factory-song.h"
 static void advance_step(void)
 {
     step_index=(step_index+1)%STEPS;
     if(echo_game && step_index==16) answer_turn();
     if(step_index==0) {
-        if(shell_playing>=0) {
+        if(shell_playing==FACTORY_SONG) {
+            if(factory_phrase) { shelf_stop(); shelf_message=4; return; }
+            factory_bar(1);
+        } else if(shell_playing>=0) {
             chain_at=chain_at<0?-1:next_song(chain_at+1);
             if(chain_at<0) { shelf_stop(); shelf_message=4; return; }
             shell_playing=order[chain_at]; use_song(&shells[shell_playing]);
@@ -234,7 +241,8 @@ static void choir_input(uint32_t now,uint32_t keys,uint32_t buttons)
 {
     int move=plat_enc(EN_SELECT), browse=plat_enc(EN_PRESET)+plat_enc(EN_ALGO);
     if(favourite_status==3 && !shelf && (keys || buttons || move || browse)) favourite_status=0;
-    if(shelf) {
+    int on_shelf=shelf;
+    if(on_shelf) {
         shelf_controls(now,keys,buttons,move);
         keys=buttons=0; move=browse=0;
     } else {
@@ -264,7 +272,7 @@ static void choir_input(uint32_t now,uint32_t keys,uint32_t buttons)
     }
     for(int k=0;k<4;k++) {
         int d=plat_enc(EN_K1+k);
-        if(!d) continue;
+        if(!d || on_shelf) continue;
         if(sea_page) adjust_sea(k,d,now);
         else if(seat->species!=EMPTY) seat->knobs[k]=clamp(seat->knobs[k]+7*d,0,127);
         redraw=1;

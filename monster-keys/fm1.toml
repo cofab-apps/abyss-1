@@ -13,5 +13,5 @@ tags = ["synth"]
 licence = "MPL-2.0"
 ble = false
 ram_layout = "packed"
-app_end = 0xCE000
+app_end = 0xA2000
 gen = ["pack.py {gen}"]
