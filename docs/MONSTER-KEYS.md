@@ -4,11 +4,11 @@
 
 ## Sampler SAVE fix beta 2.8.2
 
-A hardware playtest reported a persistent watery pluck in the choir. Two ways to get that sound were reproduced on 2.8.1. SAVE on a fresh sampler could assign its factory chirp without recording, and SAVE immediately after EDIT REMOVE GUEST could assign it again.
+The original persistent choir pluck was reported gone on a physical FM-1 running 2.8.1. A separate issue was reproduced in the 2.8.1 simulator. SAVE on a fresh sampler could assign its factory chirp without recording, and SAVE immediately after EDIT REMOVE GUEST could assign it again.
 
 The fresh sampler now shows **SAVE: RETURN**. Recording, importing or pressing PLAY to audition enables **SAVE >** with the singer’s name. In an older song, select the seat with the waveform, press **SEQ → EDIT → SAVE**, then save the stopped choir to its original shell. Stored songs and intentional guest recordings can still be recalled. The factory quartet and startup score are unchanged.
 
-A four-voice song made by 2.8.1 was opened on both simulator models. The 2.8.2 chord matched the guest-free reference through its first 125 ms and first 500 ms, both immediately after removal and after saving and rebooting. Confirmation of the reported sound on the physical unit is pending. [DAC comparison](../evidence/choir/2.8.2/choir-comparison.wav) · [Measurements](../evidence/choir/2.8.2/results.json) · [Player instructions](MANUAL.md#catch-a-sound) · [Reproduce](../BUILDING.md#reproduce-the-sampler-save-regression)
+A four-voice song made by 2.8.1 was opened on both simulator models. The 2.8.2 chord matched the guest-free reference through its first 125 ms and first 500 ms, both immediately after removal and after saving and rebooting. Physical confirmation of the 2.8.2 SAVE behavior is pending. [DAC comparison](../evidence/choir/2.8.2/choir-comparison.wav) · [Measurements](../evidence/choir/2.8.2/results.json) · [Player instructions](MANUAL.md#catch-a-sound) · [Reproduce](../BUILDING.md#reproduce-the-sampler-save-regression)
 
 ## Quartet opening beta 2.8.1
 
@@ -18,7 +18,7 @@ Tap **PLAY/STOP** from a fresh solo portrait to hear the full four-bar piece. Th
 
 A sampled seat could keep playing the same watery pluck after its portrait was replaced. Choosing a different monster in that seat now detaches the guest while preserving the note lane. A different seat’s guest and already-saved shells are unaffected. To keep the original portrait and remove just the sample, select the seat and press **SEQ → EDIT → SEQ**. [Hear the defect on 2.8.0 and the same gesture on 2.8.1](../evidence/choir/2.8.1/guest-swap.mp4)
 
-The packaged beta was exercised on both simulated FM-1 flash models. The opening, direct PLAY and song-shelf performance were compared at the DAC. Physical acceptance of 2.8.1 is open. [FM-1 firmware](../builds/seamonster-choir-2.8.1.fwsc) · [Measurements and checksum](../evidence/choir/2.8.1/results.json)
+The packaged beta was exercised on both simulated FM-1 flash models. The opening, direct PLAY and song-shelf performance were compared at the DAC. On 4 December 2026, the persistent choir pluck was reported gone in a physical FM-1 playtest of 2.8.1. [FM-1 firmware](../builds/seamonster-choir-2.8.1.fwsc) · [Measurements and checksum](../evidence/choir/2.8.1/results.json)
 
 ## Remember the singer beta 2.8.0
 
