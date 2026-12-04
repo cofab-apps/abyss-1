@@ -264,11 +264,11 @@ static void paint_choir(void)
         if(redraw || id!=grid_id[i] || light!=grid_light[i]) paint_seat(i,id,light);
     }
     cv_begin(240,15,OCEAN);
-    const char *label=echo_game?(step_index<16?"TOP ROW CALLS":"BOTTOM REPLIES"):
+    const char *label=solo_quartet?"MIDNIGHT ROLL CALL":echo_game?(step_index<16?"TOP ROW CALLS":"BOTTOM REPLIES"):
         strum?"STRUM THE CHOIR":recording>=0?"RECORD":armed>=0?"READY":running?"CHOIR LOOP":sea_page?"SEA FX":"SEAMONSTER CHOIR";
     cv_text(6,0,&FONT_S,label,FOAM);
     if(sync_port>=0) cv_text(167,0,&FONT_T,"MIDI CLOCK",ink[3]);
-    else if(save_pending || favourite_status) cv_text(167,0,&FONT_S,
+    else if(!solo_quartet && (save_pending || favourite_status)) cv_text(167,0,&FONT_S,
         save_pending?"SAVE ...":favourite_status==3?"LOADED":favourite_status==2?"RECALLED":favourite_status>0?"SAVED":"NO SAVE",ink[3]);
     if(echo_game) {
         int turn=turn_seat(step_index);
@@ -284,7 +284,8 @@ static void paint_choir(void)
             song.seats[turn_seat(j)].line[j].note) : line[j].note;
         cv_rect(x,y,11,7,j==step_index && running?ink[3]:note?TIDE:STONE);
     }
-    if(route_hint) route_guide(23);
+    if(solo_quartet) cv_text(5,25,&FONT_S,"PLAY: STOP     KEY: PLAY SOLO",TIDE);
+    else if(route_hint) route_guide(23);
     else if(echo_game) {
         cv_text(5,21,&FONT_T,!running?"PLAY A KEY TO START":step_index<16?"YOUR TURN - PLAY NOTES":"LIFT HANDS - HEAR THE REPLY",FOAM);
         cv_text(5,32,&FONT_T,"ARP OR PLAY/STOP ENDS GAME",TIDE);
@@ -428,14 +429,14 @@ void app_frame(void)
         grid_visible=-1; portrait_id=-1; redraw=1;
     }
     if(sample_mode) { paint_sampler(); return; }
-    int stage=shelf?2:choir_mode;
+    int stage=shelf?2:(choir_mode || solo_quartet);
     if(stage!=grid_visible) {
         grid_visible=stage; lcd_fill(0,0,240,240,OCEAN);
         portrait_id=-1; redraw=1;
         for(int i=0;i<SEATS;i++) grid_id[i]=-2;
     }
     if(shelf) { paint_shelf(); return; }
-    if(choir_mode) { paint_choir(); return; }
+    if(stage==1) { paint_choir(); return; }
     int guide=trail_visible()?trail_key():4+(int)((now/800u)%3u)*2;
     int singing=musical_keys || (int32_t)(preview_until-now)>0;
     unsigned force=0;

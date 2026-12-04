@@ -94,3 +94,13 @@ e8176e3beda756d48ec380845a915c57283b4245586e1e21608038a8f8aa8353  evidence/choir
 5fbbcaa3363e6580941bf38a7b34ab7bf2c21c5d49ef8209b613ee266bd8f9e4  evidence/choir/2.8.0/power-on.png
 fb7cf9cd0245adb5e2ba792e6b0790f33800808bb5406fa99110103307de5c7f  evidence/choir/2.8.0/results.json
 aa4ef0095b17031e6e5ada4a821ca2eda561cab6a232dfab318b6086876f9060  evidence/choir/2.8.0/song-shelf.png
+4830ca8ab79ca760c45309e7986453d34d87b6916880ea762af0e693828d9931  builds/seamonster-choir-2.8.1.fwsc
+aa1888fa5820c55d44d77c0b9d1dd34abb01c3b69e2ca011920b6f54b080a29e  evidence/choir/2.8.1/credits.png
+2c389bb588b648abaff5a7494c7ff54b0efa019e53a4dabf84c4532823581f54  evidence/choir/2.8.1/guest-swap.mp4
+38decc0b7a4431e23d3836d7934dc145dbad1615222330cefd7ec99b6cb5ce2c  evidence/choir/2.8.1/guest-swap.png
+ca3b19c356d06687e07b9a9304576acab3b970a5f72ee4c44193453fc1497450  evidence/choir/2.8.1/opening.mp4
+0b0d8f8e865f265662095cc5b0d0c165b4eeacf743e10e9c2fdbbc8d447c6697  evidence/choir/2.8.1/opening.png
+5fbbcaa3363e6580941bf38a7b34ab7bf2c21c5d49ef8209b613ee266bd8f9e4  evidence/choir/2.8.1/power-on.png
+814e7ae3907a7a42714c922baa13423d6a71cdec60b31b533d9211c092cbe52e  evidence/choir/2.8.1/quartet.mp4
+feb9b2bc8b956a237cb51bfb89362ecca405275ca7d5a17375f9c69a918c676f  evidence/choir/2.8.1/quartet.png
+1c4e5a125ca754263d2d929e8fea1ea0d569d4887b0e03c653b652292df673ee  evidence/choir/2.8.1/results.json

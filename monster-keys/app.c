@@ -276,7 +276,7 @@ static void render_monsters(int32_t *lr, uint32_t n, uint32_t master_q12)
     uint32_t keys = choir_mode?musical_keys:ripple_keys(musical_keys,n), fresh = keys & ~played_keys;
     int species = animal;
     static int was_choir;
-    int ensemble = choir_mode;
+    int ensemble = choir_mode || solo_quartet;
     if (ensemble != was_choir) {
         for (int i=0; i<POLY; ++i) calls[i]=(struct call){0};
         played_keys=audition_blocks=0;
@@ -402,7 +402,6 @@ void app_render(int32_t *lr,uint32_t n,uint32_t master)
     }
     if(sample_mode) render_sampler(lr,n,master);
     else { render_monsters(lr,n,master); render_drums(lr,n,master); }
-    opening_audio(lr,n,master);
 }
 
 void app_panic(void)
@@ -433,6 +432,10 @@ static void input_monster(void)
     uint32_t now=plat_ms(), keys=plat_keys(), buttons=plat_buttons();
     uint32_t press=buttons & ~previous_buttons;
     previous_buttons=buttons;
+    if(solo_quartet==FULL_QUARTET && (keys || press)) {
+        end_solo_quartet();
+        press&=~(1u<<B_PLAY);
+    }
     duet_input(now);
     if(keys || press || (opening_live && now-opening_at>=INTRO_MS)) dismiss_opening();
     /* The GLO tap normally acts on release. Consume it before SEL can browse. */
@@ -473,7 +476,7 @@ static void input_monster(void)
     if(shelf && choir_mode) { choir_input(now,keys,press); return; }
     if(sample_mode && sample_origin && !sample_arm && !import_ready && transfer_id<0 &&
        (press&(1u<<B_EDIT)) && song.guest_seat==(unsigned)(sample_target+1)) {
-        song.guest_hash=song.guest_seat=0; redraw=1; return;
+        detach_guest(sample_target); redraw=1; return;
     }
     if(sample_mode && (press&(1u<<B_SAVE)) && !sample_arm && !sample_stop &&
        !import_ready && transfer_id<0 && sample_len>=CLIP_MIN) { adopt_guest(); return; }
@@ -548,7 +551,12 @@ static void input_monster(void)
     if (press & (1u<<B_SEL)) ++nav;
     int delta[4], gesture=nav || keys;
     for (int i=0;i<4;++i) {delta[i]=plat_enc(EN_K1+i); gesture|=delta[i]!=0;}
-    if(gesture) dismiss_opening();
+    if(gesture) { dismiss_opening(); end_solo_quartet(); }
+    if(solo_quartet) {
+        update_choir(now,0,0);
+        if(!running) end_solo_quartet();
+        return;
+    }
     if (tape_mode==REPLAY && (gesture || press)) {
         end_replay();
         press &= ~(1u<<B_PLAY);
@@ -572,7 +580,7 @@ static void input_monster(void)
     if (press & (1u<<B_PLAY)) {
         if (tape_mode==RECORD) finish_take(now);
         if (take_count) begin_replay(now);
-        else { ++preview_serial; preview_until=now+450; }
+        else { play_solo_quartet(now,FULL_QUARTET); return; }
     }
     for (int i=0;i<4;++i) {
         int d=delta[i];

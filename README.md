@@ -1,10 +1,10 @@
-# Seamonster Choir 2.8.0 beta
+# Seamonster Choir 2.8.1 beta
 
 Seamonster Choir turns the M-VAVE FM-1 into a playable cast of 20 sea monsters. Follow a creature’s melody, shape its voice with four knobs, or give four singers a call to sing back together.
 
-**[Play 2.8.0 in the browser](https://joakimeriksson.github.io/fm1-emu/?package=https%3A%2F%2Fraw.githubusercontent.com%2Fcofab-apps%2Fabyss-1%2Fmain%2Fbuilds%2Fseamonster-choir-2.8.0.fwsc&name=Seamonster%20Choir&embed=1&mhz=60)** · **[Download the 2.8.0 FM-1 firmware](https://raw.githubusercontent.com/cofab-apps/abyss-1/main/builds/seamonster-choir-2.8.0.fwsc)**
+**[Play 2.8.1 in the browser](https://joakimeriksson.github.io/fm1-emu/?package=https%3A%2F%2Fraw.githubusercontent.com%2Fcofab-apps%2Fabyss-1%2Fmain%2Fbuilds%2Fseamonster-choir-2.8.1.fwsc&name=Seamonster%20Choir&embed=1&mhz=60)** · **[Download the 2.8.1 FM-1 firmware](https://raw.githubusercontent.com/cofab-apps/abyss-1/main/builds/seamonster-choir-2.8.1.fwsc)**
 
-**[2.8.0 User Manual](docs/MANUAL.md)** (illustrated) · [Button map and combinations](docs/MANUAL.md#button-map-and-combinations) · [2.8.0 feature definition](docs/FEATURES.md) · [2.8.0 release notes and test results](docs/MONSTER-KEYS.md#remember-the-singer-beta-280)
+**[2.8.1 User Manual](docs/MANUAL.md)** (illustrated) · [Button map and combinations](docs/MANUAL.md#button-map-and-combinations) · [2.8.1 feature definition](docs/FEATURES.md) · [2.8.1 release notes and test results](docs/MONSTER-KEYS.md#quartet-opening-beta-281)
 
 ## Why I made Seamonster Choir
 
@@ -12,15 +12,15 @@ My kids were five and six when I made Seamonster Choir. My son loves those YouTu
 
 — Gabor
 
-## New in 2.8.0
+## New in 2.8.1
 
-A saved song remembers the sound you gave its guest. Sample a voice, assign it to Bloop, save the choir, then switch off. Bloop will sing with the same voice when you load that shell again. Each of the three shells can keep its own recording. [Give Bloop your sound](docs/MANUAL.md#give-bloop-your-sound)
+Switch on the FM-1 to hear the first two bars of *Midnight Roll Call*. Ningen sings the call, Ness answers, Bloop plays bass and Crab keeps time. The four voices play live from the firmware’s score. [Hear the five-second opening](evidence/choir/2.8.1/opening.mp4)
 
-On power-up, two low G♯ swells surround a descending bell phrase. The five-second cue is synthesized from Gabor’s recording. Press any piano key to interrupt it and play. [Hear the opening](evidence/choir/2.8.0/opening.mp4)
+Press **PLAY/STOP** on a fresh solo portrait to hear all four bars. The four singers appear as they perform. Press **PLAY/STOP** again to stop, or touch a piano key to jump straight back in with your own monster. If you have a solo recording, PLAY plays your take. The quartet is always available on **white key 4** on the song shelf. [Hear the full performance](evidence/choir/2.8.1/quartet.mp4)
 
-To hear the four monsters play a piece together, press **HOME**, hold **GLO** in the stopped choir and tap **white key 4**. Ningen calls, Ness answers, Bloop sings bass and Crab adds the clicks. A, B and C remain available for your own songs. [Listen to Midnight Roll Call](evidence/choir/2.8.0/midnight-roll-call.mp4)
+![Midnight Roll Call playing on the native FM-1 display, with four portraits, a step indicator and a stop cue.](evidence/choir/2.8.1/quartet.png)
 
-![The FM-1 song shelf and its four-part performance with active singers and progress.](evidence/choir/2.8.0/song-shelf.png)
+**Choir seat fix.** Changing the monster in a sampled seat now brings back the new monster’s own voice. Turn **SELECT** to the seat, then turn **PRESETS** or **ALGORITHM**. The waveform mark clears and the seat keeps its recorded notes. [Hear the same key before and after the fix](evidence/choir/2.8.1/guest-swap.mp4)
 
 ## Quick start
 
@@ -41,13 +41,15 @@ To hear the four monsters play a piece together, press **HOME**, hold **GLO** in
 
 ## Verification and playtesting
 
-**Simulator.** Tests save different guest recordings in A, B and C, replace A, restart, and check each guest through the DAC. They also exercise interrupted saves, a damaged recording and the factory quartet. The startup checks measure the two bass swells and the six bell pitches against the transcribed reference. [2.8.0 results](evidence/choir/2.8.0/results.json)
+**Simulator.** The packaged startup, solo PLAY and shelf demo were compared through the stereo DAC on the Puya model at 60 MHz and UC model at 100 MHz. Both completed the opening without a missed refill. Checks also cover early exit, solo-take priority, three saved guest singers and return to the selected portrait. [2.8.1 results](evidence/choir/2.8.1/results.json)
 
-**Physical FM-1.** Physical UAT of 2.8.0 is open. Gabor tested 2.7.2 on a Puya FM-1. The instrument displayed the full Seamonster Choir title and the 2.7.2 creator credits. He installed 2.7.2 from stock V15, then switched from Seamonster Choir to [DABKE 0.22 beta](https://github.com/wissamsader/dabke/releases/tag/v0.22-beta) with the Firmware Hub installer and to [SARDAB](https://github.com/jrdntnnr/sardab) with SARDAB’s installer. He returned from DABKE to 2.7.2 using M-Flasher 0.10.0 in USB download mode. M-Flasher verified the installed package. [Test scope and release notes](docs/MONSTER-KEYS.md#power-on-title-fix-beta-272)
+**Physical FM-1.** Physical UAT of 2.8.1 is open. Gabor tested 2.7.2 on a Puya FM-1. The instrument displayed the full Seamonster Choir title and the 2.7.2 creator credits. He installed 2.7.2 from stock V15, then switched from Seamonster Choir to [DABKE 0.22 beta](https://github.com/wissamsader/dabke/releases/tag/v0.22-beta) with the Firmware Hub installer and to [SARDAB](https://github.com/jrdntnnr/sardab) with SARDAB’s installer. He returned from DABKE to 2.7.2 using M-Flasher 0.10.0 in USB download mode. M-Flasher verified the installed package. [Test scope and release notes](docs/MONSTER-KEYS.md#power-on-title-fix-beta-272)
 
 Played it with a child? Tell us which light they followed first, which sound they liked, and where they needed help. [Report a playtest or bug](https://github.com/cofab-apps/abyss-1/issues/new?template=playtest.yml) · [Suggest a feature](https://github.com/cofab-apps/abyss-1/issues/new?template=feature-idea.yml)
 
 ## Earlier releases
+
+- **2.8.0 beta** introduced persistent guest singers and the four-bar factory score. [Firmware](builds/seamonster-choir-2.8.0.fwsc) · [2.8.0 User Manual](https://github.com/cofab-apps/abyss-1/blob/v2.8.0-beta/docs/MANUAL.md)
 
 - **2.7.2 beta** fixed the clipped power-on title. [Firmware](builds/seamonster-choir-2.7.2.fwsc) · [2.7.2 User Manual](https://github.com/cofab-apps/abyss-1/blob/dd8cb2691d3475f913f9f42d503ba498cb3fc16e/docs/MANUAL.md)
 

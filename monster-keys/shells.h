@@ -20,6 +20,10 @@ static void enter_shelf(void)
     for(int k=0;k<4;k++) song.sea[k]=sea[k];
     song.patch=sculpt; song.cave_first=cave_first; working_song=song; building_order=-1; shelf_keys=0; shelf_message=0; redraw=1;
 }
+static void start_factory_song(uint32_t now)
+{
+    shell_playing=FACTORY_SONG; factory_bar(0); start_clock(now);
+}
 static void shelf_controls(uint32_t now,uint32_t keys,uint32_t buttons,int move)
 {
     uint32_t fresh=keys&~shelf_keys;
@@ -51,7 +55,7 @@ static void shelf_controls(uint32_t now,uint32_t keys,uint32_t buttons,int move)
         return;
     }
     if(building_order<0 && (fresh&(1u<<white_ids[3]))) {
-        shelf_stop(); shell_playing=FACTORY_SONG; factory_bar(0); start_clock(now); return;
+        shelf_stop(); start_factory_song(now); return;
     }
     for(int i=0;i<3;i++) if(fresh&(1u<<white_ids[i])) {
         cursor=i;

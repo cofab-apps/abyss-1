@@ -1,6 +1,16 @@
 # Seamonster Choir release notes
 
-**2.8.0 beta** for the M-VAVE FM-1. [Project and player](../README.md) · [Illustrated 2.8.0 User Manual](MANUAL.md) · [Button combinations](MANUAL.md#button-map-and-combinations) · [Feature definition](FEATURES.md)
+**2.8.1 beta** for the M-VAVE FM-1. [Project and player](../README.md) · [Illustrated 2.8.1 User Manual](MANUAL.md) · [Button combinations](MANUAL.md#button-map-and-combinations) · [Feature definition](FEATURES.md)
+
+## Quartet opening beta 2.8.1
+
+The FM-1 now opens with the first two bars of *Midnight Roll Call*, performed by the instrument’s own Ningen, Ness, Bloop and Crab voices. Press a piano key during startup to play immediately. [Hear the five-second opening](../evidence/choir/2.8.1/opening.mp4)
+
+Tap **PLAY/STOP** from a fresh solo portrait to hear the full four-bar piece. The four singers appear on the LCD. Tap again to stop or play a key to take over. A recorded solo take has priority on PLAY. To hear the quartet with a take already recorded, use HOME, hold GLO in the stopped choir, then tap white key 4. The factory score occupies no song shell. [Hear the one-button quartet](../evidence/choir/2.8.1/quartet.mp4) · [Illustrated controls](MANUAL.md#hear-the-factory-choir)
+
+A sampled seat could keep playing the same watery pluck after its portrait was replaced. Choosing a different monster in that seat now detaches the guest while preserving the note lane. A different seat’s guest and already-saved shells are unaffected. To keep the original portrait and remove just the sample, select the seat and press **SEQ → EDIT → SEQ**. [Hear the defect on 2.8.0 and the same gesture on 2.8.1](../evidence/choir/2.8.1/guest-swap.mp4)
+
+The packaged beta was exercised on both simulated FM-1 flash models. The opening, direct PLAY and song-shelf performance were compared at the DAC. Physical acceptance of 2.8.1 is open. [FM-1 firmware](../builds/seamonster-choir-2.8.1.fwsc) · [Measurements and checksum](../evidence/choir/2.8.1/results.json)
 
 ## Remember the singer beta 2.8.0
 

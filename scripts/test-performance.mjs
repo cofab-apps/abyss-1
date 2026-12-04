@@ -115,6 +115,10 @@ if (process.argv.includes('--before-title')) {
 } else if (process.argv.includes('--sound') || process.argv.includes('--cast')) {
     const {checkSound}=await import('./test-sound.mjs');
     checkSound({firmwareHash:hash(file),boot,chip,run,enc,btn,shots,out,movieStart,movieEnd},process.argv.includes('--cast'));
+} else if (process.argv.includes('--guest-swap') || process.argv.includes('--before-guest-swap')) {
+    const {checkGuestSwap}=await import('./test-songbook.mjs');
+    checkGuestSwap({boot,chip,run,btn,enc,screen,shots,movieStart,movieEnd,out,hash:hash(file),flashPart,clock},
+        process.argv.includes('--before-guest-swap'));
 } else if (process.argv.includes('--songbook')) {
     const {checkSongbook}=await import('./test-songbook.mjs');
     checkSongbook({boot,chip,run,btn,enc,shots,out,movieStart,movieEnd,hash:hash(file),flashPart,clock});

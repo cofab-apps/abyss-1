@@ -31,10 +31,18 @@ static volatile uint8_t sound_front;
 static uint8_t attack_count[SEATS], last_attack[SEATS];
 static int wrap_index(int v,int limit) { return ((v%limit)+limit)%limit; }
 
+static void detach_guest(int seat)
+{
+    if(song.guest_seat!=(unsigned)(seat+1)) return;
+    song.guest_seat=0;
+    song.guest_hash=0;
+    select_guest(0);
+}
 static void assign_singer(int seat,int id)
 {
     const struct species *p=&creatures[id];
     struct singer *s=&song.seats[seat];
+    if(s->species!=id) detach_guest(seat);
     s->species=id; song.styles[seat]=(working_voices[id].options>>1)&3;
     s->knobs[0]=p->mouth; s->knobs[1]=p->teeth;
     s->knobs[2]=p->wobble; s->knobs[3]=p->cave;
@@ -200,13 +208,15 @@ static int next_song(int from)
     return -1;
 }
 #include "factory-song.h"
+enum { NO_QUARTET, OPENING_QUARTET, FULL_QUARTET };
+static volatile int solo_quartet;
 static void advance_step(void)
 {
     step_index=(step_index+1)%STEPS;
     if(echo_game && step_index==16) answer_turn();
     if(step_index==0) {
         if(shell_playing==FACTORY_SONG) {
-            if(factory_phrase) { shelf_stop(); shelf_message=4; return; }
+            if(factory_phrase || solo_quartet==OPENING_QUARTET) { shelf_stop(); shelf_message=4; return; }
             factory_bar(1);
         } else if(shell_playing>=0) {
             chain_at=chain_at<0?-1:next_song(chain_at+1);
@@ -237,6 +247,7 @@ static void start_game(void)
 }
 #include "shells.h"
 
+static void update_choir(uint32_t now,uint32_t keys,int changed);
 static void choir_input(uint32_t now,uint32_t keys,uint32_t buttons)
 {
     int move=plat_enc(EN_SELECT), browse=plat_enc(EN_PRESET)+plat_enc(EN_ALGO);
@@ -303,6 +314,11 @@ static void choir_input(uint32_t now,uint32_t keys,uint32_t buttons)
         save_pending=0;
     }
     if(armed>=0 && !running && keys) start_clock(now);
+    update_choir(now,keys,move || browse || buttons);
+}
+
+static void update_choir(uint32_t now,uint32_t keys,int changed)
+{
     int boundary=0;
     while(running && sync_port<0 && (int32_t)(now-next_step)>=0) {
         next_step+=STEP_MS; advance_step(); boundary=1;
@@ -374,6 +390,6 @@ static void choir_input(uint32_t now,uint32_t keys,uint32_t buttons)
     }
     __asm__ volatile("" ::: "memory");
     sound_front=back;
-    if(boundary || keys!=old_keys || move || browse || buttons) redraw=1;
+    if(boundary || keys!=old_keys || changed) redraw=1;
     old_keys=keys; musical_keys=keys;
 }

@@ -1,8 +1,8 @@
-# Seamonster Choir 2.8.0 User Manual
+# Seamonster Choir 2.8.1 User Manual
 
-**Illustrated guide to the 2.8.0 beta for the M-VAVE FM-1.** The five-second opening leads to Hydra’s large portrait. Tap **GLO**, then follow the lit white keys at your own pace. To bring a second monster into the music, tap **GLO** to leave the trail and try [Call & Answer](#trade-calls).
+**Illustrated guide to the 2.8.1 beta for the M-VAVE FM-1.** The five-second opening leads to Hydra’s large portrait. Tap **GLO**, then follow the lit white keys at your own pace. To bring a second monster into the music, tap **GLO** to leave the trail and try [Call & Answer](#trade-calls).
 
-[ABYSS-1 project page, player and firmware](../README.md) · [Button map and combinations](#button-map-and-combinations) · [2.8.0 feature definition](FEATURES.md) · [2.8.0 release notes](MONSTER-KEYS.md#remember-the-singer-beta-280)
+[ABYSS-1 project page, player and firmware](../README.md) · [Button map and combinations](#button-map-and-combinations) · [2.8.1 feature definition](FEATURES.md) · [2.8.1 release notes](MONSTER-KEYS.md#quartet-opening-beta-281)
 
 **SELECT** is the rotary knob beside MASTER. **SEL** is a separate button on the right, labeled **SCL** on the simulator. **PLAY** means the physical **PLAY/STOP** button. In this guide, count **white keys** along the long bottom row of 16, starting at the left. The shorter raised keys above them are separate expressive keys.
 
@@ -21,17 +21,17 @@
 | Make a loop and arrange three songs | [Loop a phrase](#loop-a-phrase) · [Put three songs in shells](#put-three-songs-in-shells) |
 | Work out why a control did something unexpected | [Controls by screen](#controls-by-screen) · [Troubleshooting](#when-something-sounds-wrong) |
 
-The 2.8.0 opening, shelf, and restored guest are pictured from the packaged firmware in the FM-1 simulator. Earlier images illustrate controls that still work the same way. Physical testing of these additions is open.
+The opening and one-button quartet pictures come from the packaged 2.8.1 firmware in the FM-1 simulator. The shelf and restored guest pictures come from 2.8.0. Earlier images illustrate controls that still work the same way. Physical testing of these additions is open.
 
 ## Opening and credits
 
 Switch on the FM-1. **SEAMONSTER CHOIR** appears on one line in the middle of the dark screen, with room on both sides. The first monster appears automatically.
 
-![The complete name centered on the first 240 × 240 FM-1 screen, before the first portrait.](../evidence/choir/2.8.0/power-on.png)
+![The complete name centered on the first 240 × 240 FM-1 screen, before the first portrait.](../evidence/choir/2.8.1/power-on.png)
 
-When Hydra appears, listen for a low G♯ swelling beneath a high bell. In the middle the bells alternate **A–G♯–A–G♯**, then fall to **E–D♯**. The deeper sound returns beneath the creator card. Hydra, Loch Ness and The Bloop appear in that order. The FM-1 synthesizes the cue from a transcription of Gabor’s recording. It has its own tuning. The live white keys still play D Dorian. After five seconds the normal Hydra portrait appears, ready for play. MASTER controls the opening volume. Press a piano key during the opening to skip ahead and sound that note immediately.
+When Hydra appears, Ningen and Bloop start the first phrase of *Midnight Roll Call*. Listen for Crab’s offbeat clicks and Ness’s higher answer. These are the four playable synth voices. Hydra, Loch Ness and The Bloop appear on the opening cards, followed by the creator credit. MASTER sets the listening volume. At five seconds the large solo portrait is ready. Press a piano key at any point to take over and sound that note, or press **PLAY/STOP** to start the full piece from bar one.
 
-![Opening portraits and creator card captured on the native LCD.](../evidence/choir/2.8.0/opening.png)
+![Opening portraits and creator card captured on the native LCD.](../evidence/choir/2.8.1/opening.png)
 
 **Read at your own pace.** From any solo portrait, with the piano keys up and the solo recorder idle, hold the **GLO panel button** and tap **SEL**. Release GLO. The simulator labels SEL **SCL**. The credits stay open and silent until you leave.
 
@@ -42,9 +42,9 @@ When Hydra appears, listen for a low G♯ swelling beneath a high bell. In the m
 | Tap HOME | Return to the portrait you opened the credits from. |
 | Press a piano key | Return to that monster and play the note immediately. |
 
-![All three retrievable pages from the FM-1 display, showing creator, artwork and technology credits.](../evidence/choir/2.8.0/credits.png)
+![All three retrievable pages from the FM-1 display, showing creator, artwork and technology credits.](../evidence/choir/2.8.1/credits.png)
 
-Opening the credits keeps the current monster, its edits, and the saved songs. The page position lasts only while the credits are open. The next visit starts on the creator page. [Watch with the captured instrument sound](../evidence/choir/2.8.0/opening.mp4) · [Full credits, individual SCP authors and license notices](../LICENSING.md)
+Opening the credits keeps the current monster, its edits, and the saved songs. The page position lasts only while the credits are open. The next visit starts on the creator page. [Watch with the captured instrument sound](../evidence/choir/2.8.1/opening.mp4) · [Full credits, individual SCP authors and license notices](../LICENSING.md)
 
 ## Meet a monster
 
@@ -74,7 +74,7 @@ All 14 control buttons have a job from the large portrait. The table also shows 
 | SAVE | Store this monster’s own patch across restarts. | Save the working choir to shell A when stopped with keys up. |
 | ARP | Tap for Call & Answer. Hold at least 0.55 s and release for the octave arpeggiator. | Start or leave Call & Answer. |
 | SEQ | Enter Shell Sampler with seat 1 as the guest destination. | Enter the sampler with the selected seat as destination. |
-| PLAY/STOP | Play the solo take once, or audition the voice when the take is empty. | Start or stop the 32-step loop. |
+| PLAY/STOP | Play your solo take once. With no take, start the four-bar quartet. Press again to stop. | Start or stop the 32-step loop. |
 | REC | Start or finish a solo take. | Arm the selected lane or finish recording it. |
 | OCT− | Lower newly played notes one octave, down to the low register. | Lower the live keyboard. |
 | OCT+ | Raise newly played notes one octave, up to the high register. | Raise the live keyboard. |
@@ -105,6 +105,12 @@ Use the solo trail with the transport idle. Opening an editor or starting a take
 Press **ARP**, play your call and release the keys. Bloop answers in your rhythm with the captured sound. Higher notes play the clip faster. Choose any other seat before opening the sampler to move the guest there. One choir seat can use the sample at a time. Recording into the sampler again leaves the assigned clip available until you assign another. To give the seat its original synth voice back, select it, open **SEQ**, press **EDIT**, and return with **SEQ**.
 
 Each saved shell remembers its own guest seat and the audio it sings. Reload the shell after a restart, play the seat or start its recorded line, and listen for the same clip at the same pitch. A song saved by 2.7.2 or earlier may have only the seat assignment. **GUEST MISSING** and a red marker mean the original audio is unavailable. Reattach the original clip in SEQ and save the song once to keep it. You can also use an uploaded sound. [Load a sound from a computer](#load-a-sound-from-a-computer)
+
+**A watery pluck follows the picture.** A small waveform just to the right of a seat marks a sampled singer. The sampler’s starter sound is a bubbling pluck. Turn **SELECT** to that seat, then turn **PRESETS** or **ALGORITHM** to choose a different creature. The waveform clears and the replacement sings the existing notes. To keep the same creature and remove its sample, press **SEQ**, tap **EDIT** at **EDIT REMOVE GUEST**, then press **SEQ** to return. These edits affect the working choir. Save to the same shell to keep the change after a restart. Loading an earlier saved copy restores its guest.
+
+![The same replacement portrait on 2.8.0 and 2.8.1. The waveform beside the upper-left seat disappears on 2.8.1.](../evidence/choir/2.8.1/guest-swap.png)
+
+[Hear the held key on both builds](../evidence/choir/2.8.1/guest-swap.mp4)
 
 ## Strum the choir
 
@@ -140,13 +146,19 @@ A quick SAVE or GLO on the choir screen still writes or recalls **A**, including
 
 ## Hear the factory choir
 
+**One-button play.** On a fresh solo portrait, press **PLAY/STOP** once. Four portraits and **MIDNIGHT ROLL CALL** appear. Ningen calls, Ness answers higher, Bloop plays bass and Crab clicks between the notes. The grid follows the performance for 9.6 seconds. Your selected monster returns at the end. A second press stops early. Touching a piano key stops the quartet and plays your note immediately. The preview leaves your voice edits, working choir and saved shells available.
+
+![Four monster portraits and the PLAY stop cue during one-button playback.](../evidence/choir/2.8.1/quartet.png)
+
+**Already recorded a solo take?** PLAY replays your take. You can still hear the factory piece from the shelf in the same session.
+
 From the solo portrait press **HOME**. With the choir stopped and the keys up, hold **GLO** for just over half a second. Tap the **fourth white key from the left** once. It lights up even on an empty shelf. **MIDNIGHT ROLL CALL** appears. Listen for Ningen’s opening call, Ness answering higher, Bloop on the bass notes and Crab clicking between phrases. The four colored marks show which singers are sounding. The progress line runs through **CALL** and **REPLY**.
 
 The four-bar performance lasts 9.6 seconds on the internal clock. **PLAY/STOP** ends it early. **GLO** returns to your working choir. This built-in score uses the same synth and note lanes as your own songs and occupies none of A, B or C. While REC is asking for a three-shell order, finish the order or leave and reopen the shelf to use the demo key. The four sound knobs are inactive on the shelf.
 
 ![Native FM-1 shelf before the demo and during the factory choir performance.](../evidence/choir/2.8.0/song-shelf.png)
 
-[Hear Midnight Roll Call played by the packaged firmware](../evidence/choir/2.8.0/midnight-roll-call.mp4)
+[Hear Midnight Roll Call played by the packaged firmware](../evidence/choir/2.8.1/quartet.mp4)
 
 ## Trade calls
 
@@ -167,7 +179,7 @@ A new nonempty call replaces the participating singers’ lines. PLAY stops the 
 
 ## Pick four singers
 
-Press **HOME** for the four portrait seats. From a fresh choir, tap **SEL** three times to invite three different partners. To choose them yourself, turn **SELECT** to a seat, then turn **PRESETS** or **ALGORITHM**. Each turn seats the portrait immediately. Changing a monster keeps its phrase. At rest, hold one white key for a harmony. During ordinary loop playback, the keyboard plays the selected seat over the others. OCT− and OCT+ shift the live keyboard an octave.
+Press **HOME** for the four portrait seats. From a fresh choir, tap **SEL** three times to invite three different partners. To choose them yourself, turn **SELECT** to a seat, then turn **PRESETS** or **ALGORITHM**. Each turn seats the portrait immediately. Changing a monster keeps its recorded phrase. If that seat has a sampled singer, a different monster replaces the sample too. Its waveform mark disappears. Turning SELECT alone changes which seat you control and keeps the sampled singer attached. At rest, hold one white key for a harmony. During ordinary loop playback, the keyboard plays the selected seat over the others. OCT− and OCT+ shift the live keyboard an octave.
 
 ## Play D Dorian
 
@@ -317,7 +329,7 @@ The large solo screen also retains its original REC/PLAY gesture recorder. It re
 
 | Screen | REC | PLAY | SAVE |
 |---|---|---|---|
-| One large monster | Start or finish a solo take. The first note or audible audition starts timing. | Replay the take once. With no take, audition the monster. | Save only this monster’s voice across restarts. |
+| One large monster | Start or finish a solo take. The first note or audible audition starts timing. | Replay the take once. With no take, start the factory quartet. Press again to stop. | Save only this monster’s voice across restarts. |
 | Four choir seats | Arm the selected seat. Start with a note, or wait for the next downbeat during playback. | Start all recorded lanes from step one or stop them together. | Write shell A when the transport is stopped and the keys are up. |
 | Shell Sampler (SEQ) | Capture the selected source, then tap again to finish early. | Audition the current clip. | Assign this clip to the destination shown and return to the choir. |
 | Songs in Shells (hold GLO) | Choose three occupied shells with the first three white keys to set the play order. | Play the order once or stop the preview or chain in progress. | Overwrite the highlighted song with the working arrangement. |
@@ -335,4 +347,4 @@ A solo take holds up to 30 seconds or 512 changes of gesture, whichever comes fi
 | Shelf PLAY gives no song. | **NO NOTES: RECORD IN CHOIR** means the order has no recorded notes to play. Exit with GLO, tap REC in the choir, play a phrase, stop it and save it in a shell. A saved cast by itself is silent. |
 | The recording plays once, or stops sooner than expected. | The large portrait replays a solo take once. Use HOME and the four-seat recorder for a continuous 32-step loop. Shelf PLAY ends after the last playable entry in the order. |
 
-[ABYSS-1 project page](../README.md) · [2.8.0 feature definition](FEATURES.md) · [2.8.0 test results and hardware playtest](MONSTER-KEYS.md#remember-the-singer-beta-280)
+[ABYSS-1 project page](../README.md) · [2.8.1 feature definition](FEATURES.md) · [2.8.1 test results and hardware playtest](MONSTER-KEYS.md#quartet-opening-beta-281)

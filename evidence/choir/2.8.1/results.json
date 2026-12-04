@@ -1,0 +1,418 @@
+{
+  "version": "2.8.1 beta",
+  "firmwareId": "FM-1_85020801",
+  "firmwareSha256": "4830ca8ab79ca760c45309e7986453d34d87b6916880ea762af0e693828d9931",
+  "firmwareBytes": 677991,
+  "cleanRebuildIdentical": true,
+  "physicalUAT": "open for 2.8.1",
+  "suites": [
+    {
+      "suite": "guest-swap",
+      "mhz": 60,
+      "passed": true
+    },
+    {
+      "suite": "guest-swap",
+      "mhz": 100,
+      "passed": true
+    },
+    {
+      "suite": "intro",
+      "mhz": 60,
+      "passed": true
+    },
+    {
+      "suite": "intro",
+      "mhz": 100,
+      "passed": true
+    },
+    {
+      "suite": "songbook",
+      "mhz": 60,
+      "passed": true
+    },
+    {
+      "suite": "songbook",
+      "mhz": 100,
+      "passed": true
+    },
+    {
+      "suite": "ensemble",
+      "mhz": 60,
+      "passed": true
+    },
+    {
+      "suite": "ensemble",
+      "mhz": 100,
+      "passed": true
+    },
+    {
+      "suite": "choir",
+      "mhz": 60,
+      "passed": true
+    },
+    {
+      "suite": "choir",
+      "mhz": 100,
+      "passed": true
+    },
+    {
+      "suite": "guide",
+      "mhz": 60,
+      "passed": true
+    },
+    {
+      "suite": "guide",
+      "mhz": 100,
+      "passed": true
+    },
+    {
+      "suite": "sea",
+      "mhz": 60,
+      "passed": true
+    },
+    {
+      "suite": "sea",
+      "mhz": 100,
+      "passed": true
+    },
+    {
+      "suite": "sample",
+      "mhz": 60,
+      "passed": true
+    },
+    {
+      "suite": "sample",
+      "mhz": 100,
+      "passed": true
+    },
+    {
+      "suite": "sound",
+      "mhz": 60,
+      "passed": true
+    },
+    {
+      "suite": "sound",
+      "mhz": 100,
+      "passed": true
+    },
+    {
+      "suite": "voices",
+      "mhz": 60,
+      "passed": true
+    },
+    {
+      "suite": "voices",
+      "mhz": 100,
+      "passed": true
+    },
+    {
+      "suite": "dorian",
+      "mhz": 60,
+      "passed": true
+    },
+    {
+      "suite": "dorian",
+      "mhz": 100,
+      "passed": true
+    },
+    {
+      "suite": "first-song",
+      "mhz": 60,
+      "passed": true
+    },
+    {
+      "suite": "first-song",
+      "mhz": 100,
+      "passed": true
+    },
+    {
+      "suite": "finale",
+      "mhz": 60,
+      "passed": true
+    },
+    {
+      "suite": "finale",
+      "mhz": 100,
+      "passed": true
+    },
+    {
+      "suite": "rows",
+      "mhz": 60,
+      "passed": true
+    },
+    {
+      "suite": "rows",
+      "mhz": 100,
+      "passed": true
+    },
+    {
+      "suite": "monsters",
+      "mhz": 60,
+      "passed": true
+    },
+    {
+      "suite": "monsters",
+      "mhz": 100,
+      "passed": true
+    }
+  ],
+  "opening": {
+    "p25q80": {
+      "firmwareSha256": "4830ca8ab79ca760c45309e7986453d34d87b6916880ea762af0e693828d9931",
+      "flashPart": "p25q80",
+      "clock": 60,
+      "powerOn": {
+        "leftMargin": 26,
+        "rightMargin": 27,
+        "top": 112,
+        "bottom": 127
+      },
+      "visibleMs": 4979,
+      "missedDacRefills": 0,
+      "openingMatch": 0.9946796530742236,
+      "fullMatch": 0.9701431321736397,
+      "fullMissed": 0,
+      "unsavedChoirRestored": true,
+      "soloFilterRestored": true,
+      "peak": 0.477325439453125,
+      "manualExitRms": 0.10838110002496068,
+      "earlyKeyRms": 0.04729004422667837,
+      "creditsPages": 3,
+      "unchangedFlash": true
+    },
+    "uc25hq80": {
+      "firmwareSha256": "4830ca8ab79ca760c45309e7986453d34d87b6916880ea762af0e693828d9931",
+      "flashPart": "uc25hq80",
+      "clock": 100,
+      "powerOn": {
+        "leftMargin": 26,
+        "rightMargin": 27,
+        "top": 112,
+        "bottom": 127
+      },
+      "visibleMs": 4987,
+      "missedDacRefills": 0,
+      "openingMatch": 0.973830060671288,
+      "fullMatch": 0.9929421415410379,
+      "fullMissed": 0,
+      "unsavedChoirRestored": true,
+      "soloFilterRestored": true,
+      "peak": 0.4769287109375,
+      "manualExitRms": 0.10838110002496068,
+      "earlyKeyRms": 0.04715987470017536,
+      "creditsPages": 3,
+      "unchangedFlash": true
+    }
+  },
+  "guestSwapBefore": {
+    "firmwareSha256": "f76770a40b74f766edcc9cad0e059157cc17c854a3c3ef47ae5ee8a7a21b8744",
+    "flashPart": "p25q80",
+    "clock": 60,
+    "nativeSustainRms": 0.06181503205854303,
+    "guestSustainRms": 0.00020500420707964532,
+    "afterSwapSustainRms": 0.00021825087758748054,
+    "markerAfterSwap": true,
+    "otherSeatKeptGuest": true,
+    "browsingLeftFlashIntact": true,
+    "checkedSaveAndReboot": false
+  },
+  "guestSwapAfter": {
+    "p25q80": {
+      "firmwareSha256": "4830ca8ab79ca760c45309e7986453d34d87b6916880ea762af0e693828d9931",
+      "flashPart": "p25q80",
+      "clock": 60,
+      "nativeSustainRms": 0.06181503205854303,
+      "guestSustainRms": 0.00020500420707964532,
+      "afterSwapSustainRms": 0.06181503205854303,
+      "markerAfterSwap": false,
+      "otherSeatKeptGuest": true,
+      "browsingLeftFlashIntact": true,
+      "checkedSaveAndReboot": true
+    },
+    "uc25hq80": {
+      "firmwareSha256": "4830ca8ab79ca760c45309e7986453d34d87b6916880ea762af0e693828d9931",
+      "flashPart": "uc25hq80",
+      "clock": 100,
+      "nativeSustainRms": 0.06181503205854303,
+      "guestSustainRms": 0.00020500420707964532,
+      "afterSwapSustainRms": 0.06181503205854303,
+      "markerAfterSwap": false,
+      "otherSeatKeptGuest": true,
+      "browsingLeftFlashIntact": true,
+      "checkedSaveAndReboot": true
+    }
+  },
+  "songbook": {
+    "p25q80": {
+      "firmwareSha256": "4830ca8ab79ca760c45309e7986453d34d87b6916880ea762af0e693828d9931",
+      "flashPart": "p25q80",
+      "clock": 60,
+      "factory": {
+        "windows": [
+          0.11127571533245956,
+          0.09981761791896121,
+          0.0847735071126962,
+          0.08424059604610946,
+          0.1155369677383125,
+          0.09557442847206814,
+          0.08074889021866727,
+          0.12929773477394949,
+          0.16062814687575777,
+          0.13510961047501346,
+          0.1207546800229245,
+          0.10254454018416119,
+          0.16890574187976132,
+          0.12294404111143659,
+          0.15992738468816312,
+          0.10717031719776071,
+          0.11577138224927287,
+          0.10519991205097125,
+          0.08485162493574797,
+          0.07452270911626464,
+          0.17174939729030425,
+          0.14581933657341525,
+          0.1306896274234624,
+          0.09261577580589118,
+          0.17078426320346024,
+          0.13683715355869558,
+          0.1606957857916751,
+          0.11238798242019264,
+          0.16944719755004414,
+          0.15686473983978014,
+          0.1651273715331332,
+          0.11826057668230466
+        ],
+        "missedDacRefills": 0,
+        "flashUnchanged": true
+      },
+      "guests": {
+        "banks": [
+          {
+            "at": 663552,
+            "count": 3806,
+            "id": 3675900910
+          },
+          {
+            "at": 753664,
+            "count": 3772,
+            "id": 801147694
+          },
+          {
+            "at": 708608,
+            "count": 22050,
+            "id": 2881467183
+          }
+        ],
+        "recallEnvelopeErrors": [
+          [
+            0,
+            0.05413492861625906,
+            0.050489415033992735
+          ],
+          [
+            0.05413492861625906,
+            0,
+            0.03502155968770899
+          ],
+          [
+            0.050489415033992735,
+            0.03502155968770899,
+            0
+          ]
+        ],
+        "interruptedSave": true,
+        "corruptGuestIsolated": true
+      }
+    },
+    "uc25hq80": {
+      "firmwareSha256": "4830ca8ab79ca760c45309e7986453d34d87b6916880ea762af0e693828d9931",
+      "flashPart": "uc25hq80",
+      "clock": 100,
+      "factory": {
+        "windows": [
+          0.11127571533245956,
+          0.09981761791896121,
+          0.08400843934338394,
+          0.08577914278902389,
+          0.11529013495083099,
+          0.09539236776093579,
+          0.0854279037770366,
+          0.1279659397293711,
+          0.16047442259416697,
+          0.13510010825081845,
+          0.12307815075070531,
+          0.10178919036234893,
+          0.1690135700656612,
+          0.12288404323520895,
+          0.1596859953192237,
+          0.10127216162527,
+          0.11554963018649649,
+          0.1052984869952246,
+          0.08483370113224477,
+          0.07480397504677871,
+          0.1717591053667947,
+          0.1443434891908934,
+          0.13248823037712687,
+          0.08981099344790835,
+          0.1707392220433116,
+          0.13089805199508966,
+          0.16190273024841417,
+          0.1083601118889092,
+          0.16938923373091824,
+          0.1568674503215945,
+          0.16512670578526847,
+          0.11826120235166582
+        ],
+        "missedDacRefills": 0,
+        "flashUnchanged": true
+      },
+      "guests": {
+        "banks": [
+          {
+            "at": 663552,
+            "count": 3774,
+            "id": 4027392411
+          },
+          {
+            "at": 753664,
+            "count": 3772,
+            "id": 801147694
+          },
+          {
+            "at": 708608,
+            "count": 22050,
+            "id": 2881467183
+          }
+        ],
+        "recallEnvelopeErrors": [
+          [
+            0,
+            0.05413492861625906,
+            0.050489415033992735
+          ],
+          [
+            0.05413492861625906,
+            0,
+            0.03502155968770899
+          ],
+          [
+            0.050489415033992735,
+            0.03502155968770899,
+            0
+          ]
+        ],
+        "interruptedSave": true,
+        "corruptGuestIsolated": true
+      }
+    }
+  },
+  "browserChecks": [
+    "PASS simulator launch, exact package, boot, touch note and release. Idle 0.00000, note peak 0.08026",
+    "PASS Hydra LCD matches the firmware capture, SELECT audibly changes creature and returns to Hydra."
+  ],
+  "sampleTransfer": [
+    "PASS full-length WAV, offset, interrupted transfer, CRC, all decoded samples, silence and routed stereo PCM",
+    "PASS browser WAV selection, resampling and acknowledgements through the compiled receiver"
+  ]
+}

@@ -31,9 +31,17 @@ for name, frames in plates.items():
         strip.paste(lcd, (240 * i, 0))
     strip.save(destination / (name + ".png"), optimize=True)
 
-subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y",
+if (source / "quartet-playing.rgb").is_file():
+    native_frame(source / "quartet-playing.rgb").save(destination / "quartet.png", optimize=True)
+
+def film(name, seconds):
+    subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y",
                 "-f", "rawvideo", "-pix_fmt", "rgb565le", "-s", "240x240", "-r", "10",
-                "-i", str(source / "opening.rgb"), "-f", "s16le", "-ar", "44100", "-ac", "2",
-                "-i", str(source / "opening.s16"), "-t", "5", "-vf", "scale=480:480:flags=neighbor",
+                "-i", str(source / (name + ".rgb")), "-f", "s16le", "-ar", "44100", "-ac", "2",
+                "-i", str(source / (name + ".s16")), "-t", seconds, "-vf", "scale=480:480:flags=neighbor",
                 "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac", "-movflags", "+faststart",
-                str(destination / "opening.mp4")], check=True)
+                str(destination / (name + ".mp4"))], check=True)
+
+film("opening", "5")
+if (source / "quartet.rgb").is_file():
+    film("quartet", "9.8")

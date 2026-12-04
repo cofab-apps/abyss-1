@@ -1,4 +1,4 @@
-// Observe the shipped app's first LCD, its natural exit, the transcribed synth cue and credits controls.
+// Observe the shipped app's first LCD, its natural exit, the native factory quartet and credits controls.
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {readFileSync,writeFileSync} from 'node:fs';
@@ -68,33 +68,6 @@ export function checkOpening({boot,chip,run,enc,btn,shots,screen,out,movieStart,
     run(65);movieEnd();shots('ready');
     assert.ok(duration>=4920 && duration<=5070,'native LCD opening duration '+duration);
     const missed=chip.fm1_starved()-starved;assert.equal(missed,0);
-    const reference=JSON.parse(readFileSync(new URL('../evidence/choir/2.8.0/intro-reference.json',import.meta.url)));
-    // A windowed tone detector separates a bell from the bass and ringing tails.
-    function amplitude(at,duration,hz) {
-        const first=Math.round(at*44100), length=Math.round(duration*44100);
-        let x=0,y=0;
-        for(let i=0;i<length;i++) {
-            const phase=2*Math.PI*hz*i/44100;
-            const v=dac[first+i]*(1-Math.cos(2*Math.PI*i/length));
-            x+=v*Math.cos(phase); y+=v*Math.sin(phase);
-        }
-        return 2*Math.hypot(x,y)/length;
-    }
-    const midi={A6:93,'G#6':92,E6:88,'D#6':87};
-    const motif=reference.bells.map(({note,referenceHz,arrangedOnsetMs})=>{
-        const t=arrangedOnsetMs/1000, expected=440*2**((midi[note]-69)/12);
-        let hz=expected,level=0;
-        for(let f=expected-8;f<=expected+8;f+=.5) {
-            const a=amplitude(t+.021,.07,f);
-            if(a>level) { level=a; hz=f; }
-        }
-        const prior=amplitude(t-.08,.055,hz);
-        assert.ok(Math.abs(hz-referenceHz)<9 && level>.004 && level>prior*1.3,
-            JSON.stringify({note,hz,referenceHz,level,prior}));
-        return {note,arrangedOnsetMs,hz,referenceHz,level};
-    });
-    const bass=[.75,2.5,3.9].map(t=>amplitude(t,.22,51.91));
-    assert.ok(bass[0]>.01 && bass[2]>bass[0]*1.2 && bass[1]<bass[0]*.08,JSON.stringify({bass}));
     const peak=dac.reduce((a,v)=>Math.max(a,Math.abs(v)),0);
     assert.ok(peak<.8 && peak>.025,'intro DAC peak '+peak);
     assert.ok(run(50)<.0001,'quiet after the opening');
@@ -115,7 +88,77 @@ export function checkOpening({boot,chip,run,enc,btn,shots,screen,out,movieStart,
     // Play early at boot. The same key both dismisses the title and sounds.
     freshOpening();run(45);key(16,true);const skipRms=run(110);assert.ok(skipRms>.005);
     assert.notDeepEqual(pixels(0,27),title);key(16,false);run(600);assert.ok(run(50)<.0001);
+    // Record the shelf's existing performance as the musical reference. Compare
+    // its rhythm to the new entry points, allowing for LCD and key scanning.
+    boot();const baseline=flash();
+    const perform=(keyId,film)=>{
+        if(film)movieStart('quartet');
+        key(keyId,true);const first=run(20,true);key(keyId,false);
+        if(film)shots('quartet-playing');
+        const rest=run(3370,true);
+        if(film)movieEnd();
+        return [...first,...rest];
+    };
+    btn(8);key(7,true);run(220);key(7,false);run(70);
+    const reference=perform(20,false); // shelf, white key 4
+    boot();
+    const home=pixels(0,193);
+    const beforeQuartet=chip.fm1_starved();
+    const quartet=perform(12,true);
+    const fullMissed=chip.fm1_starved()-beforeQuartet;
+    assert.equal(fullMissed,0,'direct PLAY must meet every DAC deadline');
+    assert.ok(home.equals(pixels(0,193)),'full quartet returns to original portrait');
+    assert.ok(run(75)<.0001,'PLAY quartet ends in silence');
+    assert.ok(flash().equals(baseline),'neither startup nor PLAY writes user flash');
+    function envelopeMatch(a,b,seconds) {
+        const hop=441, count=Math.floor(seconds*100);
+        const envelope=s=>Array.from({length:Math.floor(s.length/hop)},(_,i)=>{
+            let power=0;for(let j=0;j<hop;j++)power+=s[i*hop+j]**2;
+            return Math.sqrt(power/hop);
+        });
+        const aa=envelope(a),bb=envelope(b);
+        let best=-1;
+        for(let shift=-18;shift<=18;shift++) {
+            let x=0,y=0,xx=0,yy=0,xy=0;
+            for(let i=0;i<count;i++) {
+                const v=aa[20+i],w=bb[20+i+shift];
+                x+=v;y+=w;xx+=v*v;yy+=w*w;xy+=v*w;
+            }
+            const corr=(xy-x*y/count)/Math.sqrt((xx-x*x/count)*(yy-y*y/count));
+            best=Math.max(best,corr);
+        }
+        return best;
+    }
+    const openingMatch=envelopeMatch(dac,reference,4.3);
+    const fullMatch=envelopeMatch(quartet,reference,9.0);
+    assert.ok(openingMatch>.90 && fullMatch>.90,'shelf DAC envelope agreement '+[openingMatch,fullMatch]);
+    // A second press stops the piece, and the next key belongs to the player.
+    enc(0,3);run(700);const selectedPortrait=pixels(0,193);
+    btn(12);assert.ok(!pixels(0,193).equals(selectedPortrait));
+    btn(12);run(150);assert.ok(pixels(0,193).equals(selectedPortrait));
+    assert.ok(run(100)<.0001,'second PLAY stops the quartet');
+    btn(12);key(14,true);assert.ok(run(60)>.003);
+    key(14,false);run(250);assert.ok(pixels(0,193).equals(selectedPortrait));
+    // PLAY during the opening restarts the full piece at its first bar.
+    freshOpening();btn(12);run(1900);assert.ok(run(40)>.002,'quartet continues beyond boot excerpt');
+    btn(12);assert.ok(flash().equals(baseline));
+    // Save a reference copy, leave a different choir on the workbench, and
+    // verify that a solo preview preserves its uncommitted edit.
+    boot();btn(8);btn(3);enc(3,3);btn(9);
+    const savedA=flash().subarray(0xd8100,0xd8100+1060);
+    assert.equal(savedA.toString('ascii',0,4),'MCK1');
+    enc(3,-2);btn(8);btn(5);enc(3,5);
+    const soloSettings=pixels(193,47),beforePreview=flash();
+    btn(12);run(180);btn(12);
+    assert.ok(flash().equals(beforePreview));
+    run(520);assert.ok(pixels(193,47).equals(soloSettings),'solo filter restored');
+    btn(8);btn(9);
+    const afterPreview=flash().subarray(0xd9100,0xd9100+1060);
+    const expected=Buffer.from(savedA);
+    // format word + first 261-byte seat + species and K1 in the second seat
+    expected[267]-=14;
+    assert.deepEqual(afterPreview,expected,'working choir and unsaved knob edit restored');
     writeFileSync(join(out,'opening.json'),JSON.stringify({firmwareSha256:hash,flashPart,clock,
-        powerOn,visibleMs:duration,missedDacRefills:missed,motif,bassSwellLevels:bass,peak,manualExitRms,earlyKeyRms:skipRms,
+        powerOn,visibleMs:duration,missedDacRefills:missed,openingMatch,fullMatch,fullMissed,unsavedChoirRestored:true,soloFilterRestored:true,peak,manualExitRms,earlyKeyRms:skipRms,
         creditsPages:3,unchangedFlash:true},null,2)+'\n');
 }

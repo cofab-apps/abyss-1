@@ -51,7 +51,7 @@ static void credit_card(int page,int at_boot)
         cv_blit(0,59+49*i);
     }
     cv_begin(240,33,OCEAN);
-    if(at_boot) centre_line(5,&FONT_S,"CREDITS: HOLD GLO + TAP SEL",ink[3]);
+    if(at_boot) centre_line(5,&FONT_S,"PLAY: HEAR THE WHOLE CHOIR",ink[3]);
     else {
         for(int i=0;i<CREDIT_PAGES;i++) cv_rect(98+i*16,0,12,3,i==page?ink[3]:STONE);
         centre_line(10,&FONT_S,"SEL NEXT     HOME BACK",FOAM);
@@ -65,6 +65,7 @@ static int opening_frame(uint32_t now)
 {
     if(opening_pending) {
         opening_pending=0; opening_at=now; opening_live=1;
+        play_solo_quartet(now,OPENING_QUARTET);
     }
     if(!opening_live && credits_page<0) {
         if(drawn_card>=0) {
