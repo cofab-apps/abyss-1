@@ -1,0 +1,46 @@
+name: Publish a verified FM-1 beta
+on: create
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    # A maintainer creates publish/vX.Y.Z-beta at the verified main commit.
+    if: github.event.ref_type == 'branch' && startsWith(github.event.ref, 'publish/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the release request and publish the firmware
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PUBLISH_REF: ${{ github.event.ref }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          tag=${PUBLISH_REF#publish/}
+          [[ "$tag" =~ ^v([0-9]+\.[0-9]+\.[0-9]+)-beta$ ]]
+          version=${BASH_REMATCH[1]}
+          sha=$(git rev-parse HEAD)
+          test "$sha" = "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq '.sha')"
+          firmware="builds/seamonster-choir-$version.fwsc"
+          python3 scripts/check-player-docs.py
+          expected=$(jq -r '.firmwareSha256' "evidence/choir/$version/results.json")
+          echo "$expected  $firmware" | sha256sum -c -
+          jq -e '.suites | length > 0 and all(.[]; .passed == true)' "evidence/choir/$version/results.json" >/dev/null
+          notes=$(mktemp)
+          # Keep the GitHub Release and the player-facing notes in the same revision.
+          python3 - "$version" "$sha" "$notes" <<'PY'
+          from pathlib import Path
+          import os, re, sys
+          version, sha, dest = sys.argv[1:]
+          notes = Path("docs/MONSTER-KEYS.md").read_text().split("\n## ", 2)[1]
+          heading, body = notes.split("\n", 1)
+          assert version in heading
+          url = f"https://github.com/{os.environ['GITHUB_REPOSITORY']}/blob/{sha}/"
+          body = re.sub(r'\]\(\.\./', '](' + url, body)
+          Path(dest).write_text(body.strip() + "\n")
+          PY
+          gh release create "$tag" "$firmware" --target "$sha" --prerelease \
+            --title "Seamonster Choir $version beta" --notes-file "$notes"

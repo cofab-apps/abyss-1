@@ -1,18 +1,20 @@
-# Seamonster Choir 2.7.2 beta
+# Seamonster Choir 2.8.0 beta
 
 Seamonster Choir turns the M-VAVE FM-1 into a playable cast of 20 sea monsters. Follow a creature’s melody, shape its voice with four knobs, or give four singers a call to sing back together.
 
-**[Play 2.7.2 in the browser](https://joakimeriksson.github.io/fm1-emu/?package=https%3A%2F%2Fraw.githubusercontent.com%2Fcofab-apps%2Fabyss-1%2Fmain%2Fbuilds%2Fseamonster-choir-2.7.2.fwsc&name=Seamonster%20Choir&embed=1&mhz=60)** · **[Download the 2.7.2 FM-1 firmware](https://raw.githubusercontent.com/cofab-apps/abyss-1/main/builds/seamonster-choir-2.7.2.fwsc)**
+**[Play 2.8.0 in the browser](https://joakimeriksson.github.io/fm1-emu/?package=https%3A%2F%2Fraw.githubusercontent.com%2Fcofab-apps%2Fabyss-1%2Fmain%2Fbuilds%2Fseamonster-choir-2.8.0.fwsc&name=Seamonster%20Choir&embed=1&mhz=60)** · **[Download the 2.8.0 FM-1 firmware](https://raw.githubusercontent.com/cofab-apps/abyss-1/main/builds/seamonster-choir-2.8.0.fwsc)**
 
-**[2.7.2 User Manual](docs/MANUAL.md)** (illustrated) · [Button map and combinations](docs/MANUAL.md#button-map-and-combinations) · [2.7.2 feature definition](docs/FEATURES.md) · [2.7.2 release notes and test results](docs/MONSTER-KEYS.md#power-on-title-fix-beta-272)
+**[2.8.0 User Manual](docs/MANUAL.md)** (illustrated) · [Button map and combinations](docs/MANUAL.md#button-map-and-combinations) · [2.8.0 feature definition](docs/FEATURES.md) · [2.8.0 release notes and test results](docs/MONSTER-KEYS.md#remember-the-singer-beta-280)
 
-## New in 2.7.2
+## New in 2.8.0
 
-The first screen now shows the whole name, **SEAMONSTER CHOIR**, centered on the FM-1 display. The 2.7.1 splash clipped its first and last letters. When Hydra appears, the five-second musical opening begins. Press a piano key during the music to play immediately.
+A saved song remembers the sound you gave its guest. Sample a voice, assign it to Bloop, save the choir, then switch off. Bloop will sing with the same voice when you load that shell again. Each of the three shells can keep its own recording. [Give Bloop your sound](docs/MANUAL.md#give-bloop-your-sound)
 
-![Power-on LCDs side by side. The first and last letters are clipped in 2.7.1 on the left. The full title fits in 2.7.2 on the right.](evidence/choir/2.7.2/title-comparison.png)
+On power-up, two low G♯ swells surround a descending bell phrase. The five-second cue is synthesized from Gabor’s recording. Press any piano key to interrupt it and play. [Hear the opening](evidence/choir/2.8.0/opening.mp4)
 
-To read the credits later, start at a solo portrait, hold **GLO** and tap **SEL**. Release GLO. Tap SEL to turn the page and HOME to return. [Watch and hear the opening](evidence/choir/2.7.2/opening.mp4) · [Illustrated credits controls](docs/MANUAL.md#opening-and-credits)
+To hear the four monsters play a piece together, press **HOME**, hold **GLO** in the stopped choir and tap **white key 4**. Ningen calls, Ness answers, Bloop sings bass and Crab adds the clicks. A, B and C remain available for your own songs. [Listen to Midnight Roll Call](evidence/choir/2.8.0/midnight-roll-call.mp4)
+
+![The FM-1 song shelf and its four-part performance with active singers and progress.](evidence/choir/2.8.0/song-shelf.png)
 
 ## Quick start
 
@@ -28,18 +30,20 @@ To read the credits later, start at a solo portrait, hold **GLO** and tap **SEL*
 | Dive underwater | Tap **FX**. K1 lowers and darkens the sound, K2 adds distortion, K3 adds a stereo swirl and K4 adds a cavern tail. [Sea effects](docs/MANUAL.md#dive-underwater) |
 | Build or strum a chord | Press **HOME**, then tap **SEL** three times in a fresh choir. Hold one white key to hear the seated singers together. To bring singers in one at a time, hold **EDIT** in the stopped choir, hold a low white key and tap one of the four rightmost white keys. [Strum the choir](docs/MANUAL.md#strum-the-choir) |
 | Record a repeating phrase | In the choir, **REC** arms the selected singer. The first note starts a 32-step loop. Choose another seat and arm it to record a second part. **PLAY/STOP** controls the loop and **EDIT** undoes the most recent take. [Loop a phrase](docs/MANUAL.md#loop-a-phrase) |
-| Give a monster your own sound | Select a choir seat and press **SEQ**. Capture a sound or load an audio file from a computer. **SAVE** assigns the clip to that singer. Clip audio lasts until power-off. [Shell Sampler](docs/MANUAL.md#catch-a-sound) |
+| Give a monster your own sound | Select a choir seat and press **SEQ**. Capture a sound or load an audio file from a computer. **SAVE** assigns the clip to that singer. Save the stopped choir to keep that guest after power-off. [Shell Sampler](docs/MANUAL.md#catch-a-sound) |
 | Keep three songs | With the choir stopped and keys up, hold **GLO** to open the shells. Turn **SELECT** to choose A, B or C and press **SAVE** to store the arrangement. Saved songs and their play order survive power-off. [Songs in Shells](docs/MANUAL.md#put-three-songs-in-shells) |
 
 ## Verification and playtesting
 
-**Simulator.** The packaged 2.7.2 firmware was exercised on a Puya P25Q80 at 60 MHz and a UC25HQ80 at 100 MHz. On both models the first screen had 26 pixels of space before the S and 27 after the R. The same complete title was checked on the three portraits and every credits page. The opening timing, four pitches, key-to-play shortcut and return to the selected portrait were also checked. [Versioned results](evidence/choir/2.7.2/results.json)
+**Simulator.** Tests save different guest recordings in A, B and C, replace A, restart, and check each guest through the DAC. They also exercise interrupted saves, a damaged recording and the factory quartet. The startup checks measure the two bass swells and the six bell pitches against the transcribed reference. [2.8.0 results](evidence/choir/2.8.0/results.json)
 
-**Physical FM-1.** Gabor tested 2.7.2 on a Puya FM-1. The instrument displayed the full Seamonster Choir title and the 2.7.2 creator credits. He installed 2.7.2 from stock V15, then switched from Seamonster Choir to [DABKE 0.22 beta](https://github.com/wissamsader/dabke/releases/tag/v0.22-beta) with the Firmware Hub installer and to [SARDAB](https://github.com/jrdntnnr/sardab) with SARDAB’s installer. He returned from DABKE to 2.7.2 using M-Flasher 0.10.0 in USB download mode. M-Flasher verified the installed package. [Test scope and release notes](docs/MONSTER-KEYS.md#power-on-title-fix-beta-272)
+**Physical FM-1.** Physical UAT of 2.8.0 is open. Gabor tested 2.7.2 on a Puya FM-1. The instrument displayed the full Seamonster Choir title and the 2.7.2 creator credits. He installed 2.7.2 from stock V15, then switched from Seamonster Choir to [DABKE 0.22 beta](https://github.com/wissamsader/dabke/releases/tag/v0.22-beta) with the Firmware Hub installer and to [SARDAB](https://github.com/jrdntnnr/sardab) with SARDAB’s installer. He returned from DABKE to 2.7.2 using M-Flasher 0.10.0 in USB download mode. M-Flasher verified the installed package. [Test scope and release notes](docs/MONSTER-KEYS.md#power-on-title-fix-beta-272)
 
 Played it with a child? Tell us which light they followed first, which sound they liked, and where they needed help. [Report a playtest or bug](https://github.com/cofab-apps/abyss-1/issues/new?template=playtest.yml) · [Suggest a feature](https://github.com/cofab-apps/abyss-1/issues/new?template=feature-idea.yml)
 
 ## Earlier releases
+
+- **2.7.2 beta** fixed the clipped power-on title. [Firmware](builds/seamonster-choir-2.7.2.fwsc) · [2.7.2 User Manual](https://github.com/cofab-apps/abyss-1/blob/dd8cb2691d3475f913f9f42d503ba498cb3fc16e/docs/MANUAL.md)
 
 - **2.7.1** introduced the five-second opening and retrievable credits. [Firmware](builds/seamonster-choir-2.7.1.fwsc) · [2.7.1 illustrated manual](https://github.com/cofab-apps/abyss-1/blob/606699e55cc7c84ba78cebbcbf87208a57c4688b/docs/MANUAL.md)
 

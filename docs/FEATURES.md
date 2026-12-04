@@ -1,12 +1,12 @@
-# Seamonster Choir 2.7.2 beta — feature definition
+# Seamonster Choir 2.8.0 beta — feature definition
 
-Seamonster Choir turns the M-VAVE FM-1 into an instrument for playing by ear. A child can give each creature a voice, decide who enters a chord, record a musical exchange, and arrange three short songs into a performance. This page defines the behavior of the downloadable beta. The player manual gives the button sequences. [Illustrated 2.7.2 User Manual](MANUAL.md) · [Play or download](../README.md) · [Release measurements](MONSTER-KEYS.md#power-on-title-fix-beta-272)
+Seamonster Choir turns the M-VAVE FM-1 into an instrument for playing by ear. A child can give each creature a voice, decide who enters a chord, record a musical exchange, and arrange three short songs into a performance. This page defines the behavior of the downloadable beta. The player manual gives the button sequences. [Illustrated 2.8.0 User Manual](MANUAL.md) · [Play or download](../README.md) · [Release measurements](MONSTER-KEYS.md#remember-the-singer-beta-280)
 
 ## Five-second opening and retrievable credits
 
-The power-on screen centers the full name on a single line. The same lettering heads the portraits and credits. The first three native portrait cards show Hydra, Loch Ness and The Bloop. A four-note D minor arpeggio sounds at master volume and ends on the creator card. At five seconds the app enters ordinary solo play. An early piano press dismisses the opening and plays the selected note. The motif is independent of the voice pockets, recorder and shell sampler.
+The power-on screen centers the full name on a single line. The same lettering heads the portraits and credits. The first three native portrait cards show Hydra, Loch Ness and The Bloop. A synthesized G♯1 bass swells twice under stereo bell tones. The central six strikes are A6, G♯6, A6, G♯6, E6 and D♯6, transcribed from Gabor’s recording and arranged to fit the opening. MASTER controls the cue. At five seconds the app enters ordinary solo play. An early piano press dismisses the opening and plays the selected note. The motif is independent of the voice pockets, recorder and shell sampler.
 
-From a solo portrait with the keys up and recorder idle, hold GLO and tap SEL to reopen the credits. SEL or the SELECT encoder pages through the creator, artwork sources and music technology. HOME returns to the same monster. A piano key returns and sounds immediately. The view is temporary and does not write flash. [Illustrated controls](MANUAL.md#opening-and-credits) · [LCD timing and DAC results](../evidence/choir/2.7.2/results.json)
+From a solo portrait with the keys up and recorder idle, hold GLO and tap SEL to reopen the credits. SEL or the SELECT encoder pages through the creator, artwork sources and music technology. HOME returns to the same monster. A piano key returns and sounds immediately. The view is temporary and does not write flash. [Illustrated controls](MANUAL.md#opening-and-credits) · [LCD timing and DAC results](../evidence/choir/2.8.0/results.json)
 
 ## Singing styles, effects order, MIDI duet and DX7 guests
 
@@ -15,7 +15,7 @@ From a solo portrait with the keys up and recorder idle, hold GLO and tap SEL to
 | Three pictured singing styles | Hold FX and tap EDIT to cycle Original, Whistle, Hollow Bell and Double Growl. The held pitch stays playable. The modes change the oscillator mix, bell attack and lower-octave content. The creature’s portrait and voice character remain recognizable. | Solo SAVE stores the selected monster. Each occupied choir seat has a style, stored in its song shell. |
 | Two effects orders | Hold FX and tap LFO to swap Anger and Cavern during play. The LCD shows both names in signal order. With Cavern last the distortion feeds the reflections. With Anger last the reflections are distorted too. The routing transition ramps across 128 samples. | One order per solo pocket or per choir arrangement. |
 | MIDI drum duet | Channel 10 notes 36, 38, 42 and 46 trigger velocity-sensitive kick, snare and hats via USB device MIDI or TRS input. Start, Continue, Stop and six pulses per step control the choir. Clock loss for 500 ms returns a running loop to its internal 100 BPM. | Drums are live accompaniment. Saved choir lanes retain the pitched performance. |
-| DX7 guest | The local browser loader validates a 32-voice Yamaha bank, displays its names and renders one D at 11,025 Hz. Preview, export a WAV or send its 22,050 samples through the existing sampler protocol. | The exported WAV stays on the computer. The FM-1 guest recording lasts until replacement or power-off. |
+| DX7 guest | The local browser loader validates a 32-voice Yamaha bank, displays its names and renders one D at 11,025 Hz. Preview, export a WAV or send its 22,050 samples through the existing sampler protocol. | The exported WAV stays on the computer. Saving the arrangement to a shell preserves the assigned recording. |
 
 [Illustrated controls and example sounds](MANUAL.md#sing-one-note-three-ways) · [Release measurements](../evidence/choir/2.7.0/results.json)
 
@@ -68,7 +68,7 @@ The solo keyboard can play four notes, including four independent Hydra chords. 
 
 **Behavior.** SAVE in the sampler assigns a copy of the current clip and returns to the choir. One seat per arrangement can use the guest. The seat keeps its recorded notes, so a sampled reply can follow the same melody and rests as the original singer. Choir notes play the guest forwards at a speed set by pitch. A higher pitch shortens its duration. A sustained gate cannot extend a finite clip. The sampler’s reverse and slice modes apply to its own keyboard. The guest still feeds the seat’s echo and the shared sea effects.
 
-**Acceptance.** Assign Crab’s captured click to bottom-left Bloop. Compare the reply against the captured waveform and audition all four seats individually. The other three voices should retain their sound. After saving and rebooting, the song should play its other seats and identify the missing guest. The clip itself lives in RAM. Reattach a clip with sampler SAVE, or use sampler EDIT on that guest’s seat to restore its synth voice. [Illustrated walkthrough](MANUAL.md#give-bloop-your-sound) · [Regression test](../scripts/test-ensemble.mjs)
+**Acceptance.** Assign Crab’s captured click to bottom-left Bloop. Compare the reply against the captured waveform and audition all four seats individually. The other three voices should retain their sound. Save three songs with different clips, restart and recall each shell. Each guest should reproduce its own recording, including a two-second clip. A missing or damaged legacy recording leaves that seat silent. Reattach a clip with sampler SAVE, or use sampler EDIT on that guest’s seat to restore its synth voice. [Illustrated walkthrough](MANUAL.md#give-bloop-your-sound) · [Regression test](../scripts/test-ensemble.mjs)
 
 ## Strum the Choir
 
@@ -84,10 +84,14 @@ The solo keyboard can play four notes, including four independent Hydra chords. 
 
 **Behavior.** Shelf REC starts a three-position order. Three taps on occupied slots set and store the order, including repeats such as A–A–C. Shelf PLAY plays the recorded entries once in order, skipping empty slots and songs with no notes. A single recorded A lasts 4.8 seconds. Three recorded entries last 14.4 seconds. If none contains notes the screen directs the player back to the choir to record.
 
-**Persistence.** Each slot holds the seats, voice settings, recorded lines, four sea settings, twelve synth edits and guest association. The order is stored separately. Shell A reuses the earlier favourite. Quick choir SAVE and GLO continue to write and recall A, including after B or C was loaded. Saving on the shelf replaces the highlighted slot. An interrupted or abandoned three-tap order leaves the last completed order available.
+**Persistence.** Each slot holds the seats, voice settings, recorded lines, four sea settings, twelve synth edits and the guest seat with its original 16-bit mono audio at 11,025 Hz. The order is stored separately. Shell A reuses the earlier favourite. Quick choir SAVE and GLO continue to write and recall A, including after B or C was loaded. Saving on the shelf replaces the highlighted slot. An interrupted or abandoned three-tap order leaves the last completed order available.
 
 **Acceptance.** Save distinctive first notes in A, B and C, enter C–A–B, power-cycle and play. Check the active shell at each boundary and listen for its first note. Previewing and performing should leave both the stored songs and the original working arrangement available. [Shell controls and pictures](MANUAL.md#put-three-songs-in-shells) · [Flash and DAC results](../evidence/choir/2.4.0/results.json)
 
+## Factory performance
+
+White key 4 on the song shelf starts **Midnight Roll Call**, a 64-step score for Ningen, Ness, Bloop and Crab. It has two 32-step phrases with independent pitches, rests, attacks and overlaps in the four seats. With the internal clock it finishes in 9.6 seconds. The LCD shows each active singer and progress. Stopping it or reaching the end restores the working song and its guest. Previewing it writes no flash. The four sound knobs are inactive on the shelf. [Controls and native pictures](MANUAL.md#hear-the-factory-choir)
+
 ## Verification and hardware scope
 
-The 2.7.2 package is `FM-1_85020702`. All thirteen simulator suites passed on both flash models. A full 2.7.2 hardware playtest is planned, including whether the lights can be followed in daylight and the lowest voices can be distinguished on the built-in speaker. Physical boot, portraits and pitched notes were verified on a Puya FM-1 with 2.1.0. [Current and earlier hardware evidence](MONSTER-KEYS.md) · [Run the checks](../BUILDING.md)
+The 2.8.0 package is `FM-1_85020800`. The guest-save and factory-performance checks exercise the actual packaged binary through the simulated panel and DAC. Physical 2.8.0 acceptance is pending. The preceding 2.7.2 boot screen, credits and installation were tested on a physical Puya FM-1. [Versioned measurements](../evidence/choir/2.8.0/results.json) · [Run the checks](../BUILDING.md)

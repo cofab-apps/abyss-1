@@ -1,4 +1,5 @@
 /* SPDX-License-Identifier: MPL-2.0 */
+#include "sample-format.h"
 enum { CLIP_KEYS, CLIP_BACK, CLIP_CHOPS };
 static int16_t clips[2][CLIP_MAX] __attribute__((section(".pool")));
 static volatile int sample_mode, sample_usb, sample_style, sample_arm, sample_stop, sample_audition;

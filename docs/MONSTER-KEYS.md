@@ -1,14 +1,24 @@
 # Seamonster Choir release notes
 
-**2.7.2 beta** is the current release for the M-VAVE FM-1. [ABYSS-1 project page](../README.md) · [2.7.2 User Manual](MANUAL.md) · [Button map and combinations](MANUAL.md#button-map-and-combinations) · [2.7.2 feature definition](FEATURES.md)
+**2.8.0 beta** for the M-VAVE FM-1. [Project and player](../README.md) · [Illustrated 2.8.0 User Manual](MANUAL.md) · [Button combinations](MANUAL.md#button-map-and-combinations) · [Feature definition](FEATURES.md)
+
+## Remember the singer beta 2.8.0
+
+A shell can now keep the actual sound of its guest. SAVE in the sampler assigns it. SAVE in the stopped choir stores A. Hold GLO, choose B or C and press SAVE to keep a different guest there. Older songs retain their notes. Where an earlier version saved only an audio reference, reattach the recording once.
+
+Thanks to **DanZai Music** for spotting what happened when a song outlived its sampled singer. Gabor credits DanZai with the request to keep them together. [Read the November 30 article](https://danzaimusic.com/news/grimm-3-newer-fm-1-faded-signal-seamonster-choir/)
+
+**Midnight Roll Call** is an original four-bar performance for Ningen, Ness, Bloop and Crab. From HOME, hold GLO in the stopped choir and tap white key 4. Four indicators light as the parts enter. It plays even with three empty shells. An incidental turn of a sound knob while choosing a song on the shelf could previously edit the working choir. The shelf now ignores those turns. [Watch and hear the quartet](../evidence/choir/2.8.0/midnight-roll-call.mp4)
+
+The five-second opening was transcribed from Gabor’s 7.048-second reference. Two G♯1 bass swells frame stereo chimes. The central A6–G♯6–A6–G♯6–E6–D♯6 figure keeps the source pitches at a quicker pace. Both layers are synthesized at startup. [Hear the opening](../evidence/choir/2.8.0/opening.mp4) · [Reference measurements](../evidence/choir/2.8.0/intro-reference.json) The new behavior has been tested in the FM-1 simulator. Physical acceptance remains open. [Firmware](../builds/seamonster-choir-2.8.0.fwsc) · [Measurements and package checksum](../evidence/choir/2.8.0/results.json)
 
 ## Power-on title fix beta 2.7.2
 
 On 2.7.1 the first and last letters of SEAMONSTER CHOIR were clipped on the platform splash. The first portrait had already replaced that screen when the earlier opening test began. The 2.7.2 splash uses the same centered lettering as the portraits and credits. Both simulated flash models showed the complete name, with 26 pixels clear on the left and 27 on the right. [Compare the two power-on screens](../evidence/choir/2.7.2/title-comparison.png)
 
-The regression captures the LCD before the first portrait and compares the complete title with the reviewed native lettering. The old package fails the edge check. From the first portrait to solo play, the opening measured 4.979 seconds on Puya at 60 MHz and 4.997 seconds on UC at 100 MHz. The DAC played D–F–A–high D with zero missed refills on both. The early piano key and all three retrievable credits pages passed. Physical verification of the first screen is pending.
+The regression captures the LCD before the first portrait and compares the complete title with the reviewed native lettering. The old package fails the edge check. From the first portrait to solo play, the opening measured 4.979 seconds on Puya at 60 MHz and 4.997 seconds on UC at 100 MHz. The DAC played D–F–A–high D with zero missed refills on both. The early piano key and all three retrievable credits pages passed. The full title and versioned credits were subsequently verified on a physical Puya FM-1.
 
-Firmware ID `FM-1_85020702`. A clean rebuild matched SHA-256 `251a210078ed1586b6bb91664b5d106a533e4a85796d0a1b62b97d13a8abc955`. [FM-1 firmware](../builds/seamonster-choir-2.7.2.fwsc) · [2.7.2 illustrated manual](MANUAL.md#opening-and-credits) · [Recorded opening](../evidence/choir/2.7.2/opening.mp4) · [Simulator results](../evidence/choir/2.7.2/results.json)
+Firmware ID `FM-1_85020702`. A clean rebuild matched SHA-256 `251a210078ed1586b6bb91664b5d106a533e4a85796d0a1b62b97d13a8abc955`. [FM-1 firmware](../builds/seamonster-choir-2.7.2.fwsc) · [2.7.2 illustrated manual](https://github.com/cofab-apps/abyss-1/blob/dd8cb2691d3475f913f9f42d503ba498cb3fc16e/docs/MANUAL.md#opening-and-credits) · [Recorded opening](../evidence/choir/2.7.2/opening.mp4) · [Simulator results](../evidence/choir/2.7.2/results.json)
 
 ## Opening and credits beta 2.7.1
 

@@ -61,11 +61,11 @@ export function checkEnsemble({boot,chip,run,enc,btn,shots,screen,out,movieStart
     console.log('guest reply',match,meter(reference),meter(reply));
     assert.ok(match>.9 && meter(reply)>.002,'reply reproduces the recorded PCM');
     run(350);btn(12);btn(9);
-    const savedGuest=saved();boot(packSectors(savedGuest));btn(8);shots('guest-missing');
+    const savedGuest=saved();boot(packSectors(savedGuest));btn(8);shots('guest-restored');
     chip.fm1_key(12,1);run(15);chip.fm1_key(12,0);
-    const restoredCaller=run(85);run(760);const missingReply=run(110);
-    assert.ok(restoredCaller>.003 && missingReply<.001,'reboot retains call and mutes missing guest');
-    summary.guest={correlation:match,replyRms:meter(reply),restoredCaller,missingReply};
+    const restoredCaller=run(85);run(760);const restoredReply=run(110);
+    assert.ok(restoredCaller>.003 && restoredReply>.002,'reboot retains both caller and sampled reply');
+    summary.guest={correlation:match,replyRms:meter(reply),restoredCaller,restoredReply};
 
     // Compare the full pitched guest clip at two roots with per-seat echo
     // turned down. The four synth parts start independently in the next trial.

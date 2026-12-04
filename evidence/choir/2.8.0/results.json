@@ -1,0 +1,507 @@
+{
+  "version": "2.8.0 beta",
+  "firmwareId": "FM-1_85020800",
+  "firmwareSha256": "f76770a40b74f766edcc9cad0e059157cc17c854a3c3ef47ae5ee8a7a21b8744",
+  "firmwareBytes": 677991,
+  "cleanRebuildIdentical": true,
+  "physicalUAT": "open",
+  "suites": [
+    {
+      "suite": "intro",
+      "mhz": 60,
+      "passed": true
+    },
+    {
+      "suite": "intro",
+      "mhz": 100,
+      "passed": true
+    },
+    {
+      "suite": "songbook",
+      "mhz": 60,
+      "passed": true
+    },
+    {
+      "suite": "songbook",
+      "mhz": 100,
+      "passed": true
+    },
+    {
+      "suite": "ensemble",
+      "mhz": 60,
+      "passed": true
+    },
+    {
+      "suite": "ensemble",
+      "mhz": 100,
+      "passed": true
+    },
+    {
+      "suite": "choir",
+      "mhz": 60,
+      "passed": true
+    },
+    {
+      "suite": "choir",
+      "mhz": 100,
+      "passed": true
+    },
+    {
+      "suite": "guide",
+      "mhz": 60,
+      "passed": true
+    },
+    {
+      "suite": "guide",
+      "mhz": 100,
+      "passed": true
+    },
+    {
+      "suite": "sea",
+      "mhz": 60,
+      "passed": true
+    },
+    {
+      "suite": "sea",
+      "mhz": 100,
+      "passed": true
+    },
+    {
+      "suite": "sample",
+      "mhz": 60,
+      "passed": true
+    },
+    {
+      "suite": "sample",
+      "mhz": 100,
+      "passed": true
+    },
+    {
+      "suite": "sound",
+      "mhz": 60,
+      "passed": true
+    },
+    {
+      "suite": "sound",
+      "mhz": 100,
+      "passed": true
+    },
+    {
+      "suite": "voices",
+      "mhz": 60,
+      "passed": true
+    },
+    {
+      "suite": "voices",
+      "mhz": 100,
+      "passed": true
+    },
+    {
+      "suite": "dorian",
+      "mhz": 60,
+      "passed": true
+    },
+    {
+      "suite": "dorian",
+      "mhz": 100,
+      "passed": true
+    },
+    {
+      "suite": "first-song",
+      "mhz": 60,
+      "passed": true
+    },
+    {
+      "suite": "first-song",
+      "mhz": 100,
+      "passed": true
+    },
+    {
+      "suite": "finale",
+      "mhz": 60,
+      "passed": true
+    },
+    {
+      "suite": "finale",
+      "mhz": 100,
+      "passed": true
+    },
+    {
+      "suite": "rows",
+      "mhz": 60,
+      "passed": true
+    },
+    {
+      "suite": "rows",
+      "mhz": 100,
+      "passed": true
+    },
+    {
+      "suite": "monsters",
+      "mhz": 60,
+      "passed": true
+    },
+    {
+      "suite": "monsters",
+      "mhz": 100,
+      "passed": true
+    }
+  ],
+  "models": {
+    "p25q80": {
+      "intro": {
+        "firmwareSha256": "f76770a40b74f766edcc9cad0e059157cc17c854a3c3ef47ae5ee8a7a21b8744",
+        "flashPart": "p25q80",
+        "clock": 60,
+        "powerOn": {
+          "leftMargin": 26,
+          "rightMargin": 27,
+          "top": 112,
+          "bottom": 127
+        },
+        "visibleMs": 4979,
+        "missedDacRefills": 0,
+        "motif": [
+          {
+            "note": "A6",
+            "arrangedOnsetMs": 1325,
+            "hz": 1760,
+            "referenceHz": 1756.3,
+            "level": 0.023078343751323116
+          },
+          {
+            "note": "G#6",
+            "arrangedOnsetMs": 1510,
+            "hz": 1661.2187903197805,
+            "referenceHz": 1659.4,
+            "level": 0.026165624342010925
+          },
+          {
+            "note": "A6",
+            "arrangedOnsetMs": 1695,
+            "hz": 1760,
+            "referenceHz": 1752.94,
+            "level": 0.028858848912419317
+          },
+          {
+            "note": "G#6",
+            "arrangedOnsetMs": 1880,
+            "hz": 1661.2187903197805,
+            "referenceHz": 1655.36,
+            "level": 0.044011211799732976
+          },
+          {
+            "note": "E6",
+            "arrangedOnsetMs": 2065,
+            "hz": 1318.5102276514797,
+            "referenceHz": 1315.54,
+            "level": 0.03589209443066433
+          },
+          {
+            "note": "D#6",
+            "arrangedOnsetMs": 2250,
+            "hz": 1244.5079348883237,
+            "referenceHz": 1240.18,
+            "level": 0.049984411555761984
+          }
+        ],
+        "bassSwellLevels": [
+          0.09008478841500162,
+          8.119866509297712e-07,
+          0.13279225328652788
+        ],
+        "peak": 0.275848388671875,
+        "manualExitRms": 0.10838110002496068,
+        "earlyKeyRms": 0.0442476725242989,
+        "creditsPages": 3,
+        "unchangedFlash": true
+      },
+      "songs": {
+        "firmwareSha256": "f76770a40b74f766edcc9cad0e059157cc17c854a3c3ef47ae5ee8a7a21b8744",
+        "flashPart": "p25q80",
+        "clock": 60,
+        "factory": {
+          "windows": [
+            0.11127571533245956,
+            0.09981761791896121,
+            0.0847735071126962,
+            0.08424059604610946,
+            0.1155369677383125,
+            0.09557442847206814,
+            0.08074889021866727,
+            0.12929773477394949,
+            0.16062814687575777,
+            0.13510961047501346,
+            0.1207546800229245,
+            0.10254454018416119,
+            0.16890574187976132,
+            0.12294404111143659,
+            0.15992738468816312,
+            0.10717031719776071,
+            0.11577138224927287,
+            0.10519991205097125,
+            0.08485162493574797,
+            0.07452270911626464,
+            0.17174939729030425,
+            0.14581933657341525,
+            0.1306896274234624,
+            0.09261577580589118,
+            0.17078426320346024,
+            0.13683715355869558,
+            0.1606957857916751,
+            0.11238798242019264,
+            0.16944719755004414,
+            0.15686473983978014,
+            0.1651273715331332,
+            0.11826057668230466
+          ],
+          "missedDacRefills": 0,
+          "flashUnchanged": true
+        },
+        "guests": {
+          "banks": [
+            {
+              "at": 663552,
+              "count": 3806,
+              "id": 3675900910
+            },
+            {
+              "at": 753664,
+              "count": 3772,
+              "id": 801147694
+            },
+            {
+              "at": 708608,
+              "count": 22050,
+              "id": 2881467183
+            }
+          ],
+          "recallEnvelopeErrors": [
+            [
+              0,
+              0.05413492861625906,
+              0.050489415033992735
+            ],
+            [
+              0.05413492861625906,
+              0,
+              0.03502155968770899
+            ],
+            [
+              0.050489415033992735,
+              0.03502155968770899,
+              0
+            ]
+          ],
+          "interruptedSave": true,
+          "corruptGuestIsolated": true
+        }
+      },
+      "choir": {
+        "correlation": 0.9810726569180536,
+        "replyRms": 0.0114900629667381,
+        "restoredCaller": 0.045360327846470413,
+        "restoredReply": 0.008382196048771539,
+        "pitchDurationSamples": [
+          20343,
+          10170
+        ],
+        "isolatedSeatRms": {
+          "before": [
+            0.04731122864088218,
+            0.07718898081032677,
+            0.059025446460114775,
+            0.13851222629222554
+          ],
+          "after": [
+            0.04731122864088218,
+            0.07728759262556821,
+            0.031277763813703195,
+            0.13851222629222554
+          ]
+        }
+      }
+    },
+    "uc25hq80": {
+      "intro": {
+        "firmwareSha256": "f76770a40b74f766edcc9cad0e059157cc17c854a3c3ef47ae5ee8a7a21b8744",
+        "flashPart": "uc25hq80",
+        "clock": 100,
+        "powerOn": {
+          "leftMargin": 26,
+          "rightMargin": 27,
+          "top": 112,
+          "bottom": 127
+        },
+        "visibleMs": 4987,
+        "missedDacRefills": 0,
+        "motif": [
+          {
+            "note": "A6",
+            "arrangedOnsetMs": 1325,
+            "hz": 1760,
+            "referenceHz": 1756.3,
+            "level": 0.026357864826056277
+          },
+          {
+            "note": "G#6",
+            "arrangedOnsetMs": 1510,
+            "hz": 1661.2187903197805,
+            "referenceHz": 1659.4,
+            "level": 0.029854775324244832
+          },
+          {
+            "note": "A6",
+            "arrangedOnsetMs": 1695,
+            "hz": 1760,
+            "referenceHz": 1752.94,
+            "level": 0.03295585068724045
+          },
+          {
+            "note": "G#6",
+            "arrangedOnsetMs": 1880,
+            "hz": 1661.2187903197805,
+            "referenceHz": 1655.36,
+            "level": 0.049905027307036005
+          },
+          {
+            "note": "E6",
+            "arrangedOnsetMs": 2065,
+            "hz": 1318.5102276514797,
+            "referenceHz": 1315.54,
+            "level": 0.040506857145139706
+          },
+          {
+            "note": "D#6",
+            "arrangedOnsetMs": 2250,
+            "hz": 1244.5079348883237,
+            "referenceHz": 1240.18,
+            "level": 0.056446439380277956
+          }
+        ],
+        "bassSwellLevels": [
+          0.09010208462701305,
+          8.427887919021207e-09,
+          0.1327654195191571
+        ],
+        "peak": 0.275848388671875,
+        "manualExitRms": 0.10838110002496068,
+        "earlyKeyRms": 0.04453592593762926,
+        "creditsPages": 3,
+        "unchangedFlash": true
+      },
+      "songs": {
+        "firmwareSha256": "f76770a40b74f766edcc9cad0e059157cc17c854a3c3ef47ae5ee8a7a21b8744",
+        "flashPart": "uc25hq80",
+        "clock": 100,
+        "factory": {
+          "windows": [
+            0.11127571533245956,
+            0.09981761791896121,
+            0.08400843934338394,
+            0.08577914278902389,
+            0.11529013495083099,
+            0.09539236776093579,
+            0.0854279037770366,
+            0.1279659397293711,
+            0.16047442259416697,
+            0.13510010825081845,
+            0.12307815075070531,
+            0.10178919036234893,
+            0.1690135700656612,
+            0.12288404323520895,
+            0.1596859953192237,
+            0.10127216162527,
+            0.11554963018649649,
+            0.1052984869952246,
+            0.08483370113224477,
+            0.07480397504677871,
+            0.1717591053667947,
+            0.1443434891908934,
+            0.13248823037712687,
+            0.08981099344790835,
+            0.1707392220433116,
+            0.13089805199508966,
+            0.1615027373851918,
+            0.10898996931311383,
+            0.16939294940123414,
+            0.15686753792997074,
+            0.16512677412335314,
+            0.11826119130085531
+          ],
+          "missedDacRefills": 0,
+          "flashUnchanged": true
+        },
+        "guests": {
+          "banks": [
+            {
+              "at": 663552,
+              "count": 3774,
+              "id": 4027392411
+            },
+            {
+              "at": 753664,
+              "count": 3772,
+              "id": 801147694
+            },
+            {
+              "at": 708608,
+              "count": 22050,
+              "id": 2881467183
+            }
+          ],
+          "recallEnvelopeErrors": [
+            [
+              0,
+              0.05413492861625906,
+              0.050489415033992735
+            ],
+            [
+              0.05413492861625906,
+              0,
+              0.03502155968770899
+            ],
+            [
+              0.050489415033992735,
+              0.03502155968770899,
+              0
+            ]
+          ],
+          "interruptedSave": true,
+          "corruptGuestIsolated": true
+        }
+      },
+      "choir": {
+        "correlation": 0.9810726569180536,
+        "replyRms": 0.0114900629667381,
+        "restoredCaller": 0.045360327846470413,
+        "restoredReply": 0.008382196048771539,
+        "pitchDurationSamples": [
+          20343,
+          10170
+        ],
+        "isolatedSeatRms": {
+          "before": [
+            0.04731122864088218,
+            0.07728759262556821,
+            0.05902496429301398,
+            0.13851222629222554
+          ],
+          "after": [
+            0.04731122864088218,
+            0.07728761779290677,
+            0.031277763813703195,
+            0.13851222629222554
+          ]
+        }
+      }
+    }
+  },
+  "browser": {
+    "localPackagedSimulator": "PASS",
+    "engine": "Chromium",
+    "idlePeak": 0,
+    "touchNotePeak": 0.10797,
+    "selectedPortraitChanged": true
+  }
+}

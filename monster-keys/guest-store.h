@@ -2,8 +2,8 @@
  * Four raw PCM banks for three song references. Write and verify a spare bank,
  * then commit the existing A/B song object. A power cut cannot replace the
  * sound referenced by a previously committed song. */
-enum { CLIP_RATE=11025, CLIP_MAX=2*CLIP_RATE, CLIP_MIN=64,
-       GUEST_BASE=0xA2000, GUEST_SPAN=0xB000, GUEST_BANKS=4 };
+#include "sample-format.h"
+enum { GUEST_BASE=0xA2000, GUEST_SPAN=0xB000, GUEST_BANKS=4 };
 struct guest_header { uint32_t magic, samples, signature; };
 struct guest_view { const int16_t *pcm; unsigned samples; uint32_t signature; };
 static const uint32_t guest_magic=0x31545347u; /* GST1 */

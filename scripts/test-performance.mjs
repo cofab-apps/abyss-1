@@ -115,6 +115,9 @@ if (process.argv.includes('--before-title')) {
 } else if (process.argv.includes('--sound') || process.argv.includes('--cast')) {
     const {checkSound}=await import('./test-sound.mjs');
     checkSound({firmwareHash:hash(file),boot,chip,run,enc,btn,shots,out,movieStart,movieEnd},process.argv.includes('--cast'));
+} else if (process.argv.includes('--songbook')) {
+    const {checkSongbook}=await import('./test-songbook.mjs');
+    checkSongbook({boot,chip,run,btn,enc,shots,out,movieStart,movieEnd,hash:hash(file),flashPart,clock});
 } else if (process.argv.includes('--ensemble')) {
     const {checkEnsemble} = await import('./test-ensemble.mjs');
     checkEnsemble({boot,chip,run,enc,btn,shots,screen,out,movieStart,movieEnd});

@@ -1,0 +1,46 @@
+{
+  "sourceSha256": "b34f425feeaa4445fdaadcdb0de92aa059397fd81ddb829a4c17c5c950253563",
+  "sourceSeconds": 7.048,
+  "bass": {
+    "note": "G#1",
+    "referenceHz": 52.49
+  },
+  "bells": [
+    {
+      "note": "A6",
+      "referenceWindowStartSeconds": 2.205,
+      "referenceHz": 1756.3,
+      "arrangedOnsetMs": 1325
+    },
+    {
+      "note": "G#6",
+      "referenceWindowStartSeconds": 2.455,
+      "referenceHz": 1659.4,
+      "arrangedOnsetMs": 1510
+    },
+    {
+      "note": "A6",
+      "referenceWindowStartSeconds": 2.705,
+      "referenceHz": 1752.94,
+      "arrangedOnsetMs": 1695
+    },
+    {
+      "note": "G#6",
+      "referenceWindowStartSeconds": 2.955,
+      "referenceHz": 1655.36,
+      "arrangedOnsetMs": 1880
+    },
+    {
+      "note": "E6",
+      "referenceWindowStartSeconds": 3.205,
+      "referenceHz": 1315.54,
+      "arrangedOnsetMs": 2065
+    },
+    {
+      "note": "D#6",
+      "referenceWindowStartSeconds": 3.455,
+      "referenceHz": 1240.18,
+      "arrangedOnsetMs": 2250
+    }
+  ]
+}

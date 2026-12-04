@@ -84,3 +84,13 @@ cfd096707c652b7472a34f37f3b299ae875f58ecbfac7786f2380cccf35c08f2  evidence/choir
 5fbbcaa3363e6580941bf38a7b34ab7bf2c21c5d49ef8209b613ee266bd8f9e4  evidence/choir/2.7.2/power-on.png
 e9c30cc9e2805b72d36d8f379bcbdad1f0de5669742bb20f9eb3dcab355090f5  evidence/choir/2.7.2/results.json
 43e380277dc051e49d752f8be037ccb67388635d2061ad774ce79ae9c7a9910b  evidence/choir/2.7.2/title-comparison.png
+f76770a40b74f766edcc9cad0e059157cc17c854a3c3ef47ae5ee8a7a21b8744  builds/seamonster-choir-2.8.0.fwsc
+bb7ab5d600fef3343bf0a7f4f280be52d2c779013152aa9dddabbad54550fd77  evidence/choir/2.8.0/credits.png
+0e4d2d0981004c34294f9a8f0ebac94da6c141265a2eb89649b5fd29f5597b77  evidence/choir/2.8.0/guest-restored.png
+967bdede30b6dd5c7b93216acbd162d9ff2cd45cdf6050d705e6b0a8cd48f22f  evidence/choir/2.8.0/intro-reference.json
+19876e8f8110015e81da63f2f1d2170edce62c98c68ea0696d8c3991d18d924e  evidence/choir/2.8.0/midnight-roll-call.mp4
+e8176e3beda756d48ec380845a915c57283b4245586e1e21608038a8f8aa8353  evidence/choir/2.8.0/opening.mp4
+67176edb8a27b9b047fc72dcb39108132cdd32d834b15e950618f76558f670fc  evidence/choir/2.8.0/opening.png
+5fbbcaa3363e6580941bf38a7b34ab7bf2c21c5d49ef8209b613ee266bd8f9e4  evidence/choir/2.8.0/power-on.png
+fb7cf9cd0245adb5e2ba792e6b0790f33800808bb5406fa99110103307de5c7f  evidence/choir/2.8.0/results.json
+aa4ef0095b17031e6e5ada4a821ca2eda561cab6a232dfab318b6086876f9060  evidence/choir/2.8.0/song-shelf.png
