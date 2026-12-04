@@ -118,7 +118,7 @@ export function checkGuestSwap({boot,chip,run,btn,enc,screen,shots,movieStart,mo
         return level;
     }
     boot();btn(8);enc(1,1);run(400);const native=sustain();
-    boot();btn(8);btn(11);btn(9);btn(9);run(350);
+    boot();btn(8);btn(11);btn(12);btn(9);btn(9);run(350);
     assert.ok(marker(),'guest waveform visible in first seat');
     const pluck=sustain();shots('guest-before');
     // Editing another seat must leave the corner guest attached.
@@ -143,7 +143,7 @@ export function checkGuestSwap({boot,chip,run,btn,enc,screen,shots,movieStart,mo
         enc(1,1);btn(9);const replaced=saved();boot(packSectors(replaced));btn(8);
         cleared();assert.ok(Math.abs(sustain()-native)<.003);
         // EDIT removes the sound from the same monster even without replacing it.
-        btn(11);btn(9);assert.ok(marker());btn(11);btn(6);btn(11);cleared();
+        btn(11);btn(12);btn(9);assert.ok(marker());btn(11);btn(6);btn(11);cleared();
     }
     writeFileSync(join(out,'guest-swap.json'),JSON.stringify({firmwareSha256:hash,flashPart,clock,
         nativeSustainRms:native,guestSustainRms:pluck,afterSwapSustainRms:replacement,markerAfterSwap:stillMarked,

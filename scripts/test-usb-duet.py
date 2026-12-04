@@ -65,5 +65,33 @@ result["usbGapRms"]=rms(3950)
 result["usbAnswerRms"]=rms(4475)
 result["afterStopRms"]=rms(6300)
 assert result["usbCallRms"]>.006 and result["usbAnswerRms"]>.006 and result["usbGapRms"]<.001 and result["afterStopRms"]<.001, result
+# Give the completed import to a singer without pressing PLAY first.
+# Verify the sample written to flash, then boot that flash and play the seat.
+guest_dir=out / "guest"
+(guest_dir / "work").mkdir(parents=True, exist_ok=True)
+guest_flash=guest_dir / "saved.bin"
+if guest_flash.exists():
+    guest_flash.unlink()
+guest_cmd=[exe,"--fwsc",package,"--mhz",mhz,"--flash-chip",part,"--flash",guest_flash,
+           "--record","-","--lcd-only"]
+def run_guest(label, finish, keys, usb=False):
+    env=dict(os.environ,FM1_BENCH_KEYS=keys)
+    if usb: env["FM1_USB_SEND"]="@"+str(script)
+    with (guest_dir / (label+".log")).open("w") as log:
+        subprocess.run([*guest_cmd,*(["--usb"] if usb else []),"--shot",str(finish)],
+                       cwd=guest_dir,env=env,stdout=subprocess.DEVNULL,stderr=log,check=True)
+    return (guest_dir / "work/audio.raw").read_bytes()
+run_guest("store",play+2300,
+          f"1300:C4@90,1380:C4^,4200:SEQ,4300:SEQ^,{play}:SAVE,{play+100}:SAVE^,"
+          f"{play+600}:SAVE,{play+700}:SAVE^",True)
+words=array.array("h",[((lo|(hi<<7))-8192)*4 for lo,hi in zip(payload[::2],payload[1::2])])
+if sys.byteorder!="little": words.byteswap()
+assert words.tobytes() in guest_flash.read_bytes(),"imported PCM missing from saved song flash"
+replay=run_guest("reboot",9050,"5400:HOME,5500:HOME^,6400:C4@90,8800:C4^")
+audio=array.array("h",replay)
+result["importedGuestAfterRebootRms"]=rms(6750)
+result["importedGuestEndRms"]=rms(8650)
+assert result["importedGuestAfterRebootRms"]>.004 and result["importedGuestEndRms"]<.002, result
+
 (out / "usb.json").write_text(json.dumps(result,indent=2)+"\n")
 print(result)

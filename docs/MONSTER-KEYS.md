@@ -1,6 +1,14 @@
 # Seamonster Choir release notes
 
-**2.8.1 beta** for the M-VAVE FM-1. [Project and player](../README.md) · [Illustrated 2.8.1 User Manual](MANUAL.md) · [Button combinations](MANUAL.md#button-map-and-combinations) · [Feature definition](FEATURES.md)
+**2.8.2 beta** for the M-VAVE FM-1. [Project and player](../README.md) · [Illustrated 2.8.2 User Manual](MANUAL.md) · [Button combinations](MANUAL.md#button-map-and-combinations) · [Feature definition](FEATURES.md)
+
+## Sampler SAVE fix beta 2.8.2
+
+A hardware playtest reported a persistent watery pluck in the choir. Two ways to get that sound were reproduced on 2.8.1. SAVE on a fresh sampler could assign its factory chirp without recording, and SAVE immediately after EDIT REMOVE GUEST could assign it again.
+
+The fresh sampler now shows **SAVE: RETURN**. Recording, importing or pressing PLAY to audition enables **SAVE >** with the singer’s name. In an older song, select the seat with the waveform, press **SEQ → EDIT → SAVE**, then save the stopped choir to its original shell. Stored songs and intentional guest recordings can still be recalled. The factory quartet and startup score are unchanged.
+
+A four-voice song made by 2.8.1 was opened on both simulator models. The 2.8.2 chord matched the guest-free reference through its first 125 ms and first 500 ms, both immediately after removal and after saving and rebooting. Confirmation of the reported sound on the physical unit is pending. [DAC comparison](../evidence/choir/2.8.2/choir-comparison.wav) · [Measurements](../evidence/choir/2.8.2/results.json) · [Player instructions](MANUAL.md#catch-a-sound) · [Reproduce](../BUILDING.md#reproduce-the-sampler-save-regression)
 
 ## Quartet opening beta 2.8.1
 

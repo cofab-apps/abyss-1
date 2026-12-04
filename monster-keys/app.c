@@ -398,7 +398,8 @@ static void adopt_guest(void)
 void app_render(int32_t *lr,uint32_t n,uint32_t master)
 {
     if(import_ready) {
-        sample_bank^=1; sample_len=import_ready; sample_pos=-1; import_ready=0;
+        sample_bank^=1; sample_len=import_ready; sample_pos=-1;
+        sample_has_take=sample_assign=1; import_ready=0;
     }
     if(sample_mode) render_sampler(lr,n,master);
     else { render_monsters(lr,n,master); render_drums(lr,n,master); }
@@ -476,10 +477,13 @@ static void input_monster(void)
     if(shelf && choir_mode) { choir_input(now,keys,press); return; }
     if(sample_mode && sample_origin && !sample_arm && !import_ready && transfer_id<0 &&
        (press&(1u<<B_EDIT)) && song.guest_seat==(unsigned)(sample_target+1)) {
-        detach_guest(sample_target); redraw=1; return;
+        detach_guest(sample_target); sample_assign=0; redraw=1; return;
     }
     if(sample_mode && (press&(1u<<B_SAVE)) && !sample_arm && !sample_stop &&
-       !import_ready && transfer_id<0 && sample_len>=CLIP_MIN) { adopt_guest(); return; }
+       !import_ready && transfer_id<0 && sample_len>=CLIP_MIN) {
+        if(sample_assign) { adopt_guest(); return; }
+        press|=1u<<B_SEQ;
+    }
     if((press&(1u<<B_SEQ)) || (sample_mode && (press&(1u<<B_HOME)))) {
         if(sample_mode) {
             transfer_id=-1; sample_mode=0; sample_arm=sample_count=sample_stop=0;
@@ -492,7 +496,7 @@ static void input_monster(void)
             sample_origin=choir_mode; sample_target=choir_mode?selected:0;
             if(choir_mode) toggle_choir();
             park_voice();
-            sample_mode=1; plat_usb_audio_route(sample_usb);
+            sample_assign=sample_has_take; sample_mode=1; plat_usb_audio_route(sample_usb);
         }
         app_panic(); redraw=1; return;
     }

@@ -409,9 +409,11 @@ static void paint_sampler(void)
     cv_begin(240,42,OCEAN);
     cv_text(8,1,&FONT_S,sample_origin && song.guest_seat==(unsigned)(sample_target+1)?
             "EDIT REMOVE GUEST":"SEL SOURCE     ARP STYLE",FOAM);
-    cv_text(8,22,&FONT_S,"SAVE >",ink[3]);
-    int target=sample_origin?song.seats[sample_target].species:initialized?song.seats[0].species:animal;
-    cv_text(72,22,&FONT_S,creatures[target==EMPTY?animal:target].name,FOAM);
+    if(sample_assign) {
+        cv_text(8,22,&FONT_S,"SAVE >",ink[3]);
+        int target=sample_origin?song.seats[sample_target].species:initialized?song.seats[0].species:animal;
+        cv_text(72,22,&FONT_S,creatures[target==EMPTY?animal:target].name,FOAM);
+    } else cv_text(8,22,&FONT_S,"SAVE: RETURN   PLAY: TRY",ink[3]);
     cv_blit(0,196);
     plat_lights((sample_arm?(1u<<B_REC):0)|(sample_pos>=0?LED_PLAY_GREEN:0),musical_keys,0,0,0);
     redraw=0;

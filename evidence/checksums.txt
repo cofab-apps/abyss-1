@@ -104,3 +104,8 @@ ca3b19c356d06687e07b9a9304576acab3b970a5f72ee4c44193453fc1497450  evidence/choir
 814e7ae3907a7a42714c922baa13423d6a71cdec60b31b533d9211c092cbe52e  evidence/choir/2.8.1/quartet.mp4
 feb9b2bc8b956a237cb51bfb89362ecca405275ca7d5a17375f9c69a918c676f  evidence/choir/2.8.1/quartet.png
 1c4e5a125ca754263d2d929e8fea1ea0d569d4887b0e03c653b652292df673ee  evidence/choir/2.8.1/results.json
+119ae455684352ed00eaacfa26f289898143bb2c5e81f025603d6891b98ebbea  builds/seamonster-choir-2.8.2.fwsc
+90542ab62f13d6c6821e7cf6fcea28e428e5b329553bd51d3cb6a3d22bb8bbcb  evidence/choir/2.8.2/choir-comparison.wav
+437979bbe42933ca302f416be8ec653953f9d95e432557646b661c0d9abcaa56  evidence/choir/2.8.2/credits.png
+e1f73e96d0f1012be42282a1c3e9b90f600b9362fb0c76417b9bc29a0833de8a  evidence/choir/2.8.2/results.json
+197ba946a08c21eb40c1ca189ea08c02c5288df11f90e3a03a5734a418494da6  evidence/choir/2.8.2/sampler.png

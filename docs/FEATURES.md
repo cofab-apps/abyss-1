@@ -1,6 +1,6 @@
-# Seamonster Choir 2.8.1 beta — feature definition
+# Seamonster Choir 2.8.2 beta — feature definition
 
-Seamonster Choir turns the M-VAVE FM-1 into an instrument for playing by ear. A child can give each creature a voice, decide who enters a chord, record a musical exchange, and arrange three short songs into a performance. This page defines the behavior of the downloadable beta. The player manual gives the button sequences. [Illustrated 2.8.1 User Manual](MANUAL.md) · [Play or download](../README.md) · [Release measurements](MONSTER-KEYS.md#quartet-opening-beta-281)
+Seamonster Choir turns the M-VAVE FM-1 into an instrument for playing by ear. A child can give each creature a voice, decide who enters a chord, record a musical exchange, and arrange three short songs into a performance. This page defines the behavior of the downloadable beta. The player manual gives the button sequences. [Illustrated 2.8.2 User Manual](MANUAL.md) · [Play or download](../README.md) · [Release measurements](MONSTER-KEYS.md#sampler-save-fix-beta-282)
 
 ## Five-second opening and retrievable credits
 
@@ -68,7 +68,7 @@ The solo keyboard can play four notes, including four independent Hydra chords. 
 
 **Seat replacement.** Turning SELECT or changing a different seat keeps the guest attached. Turning PRESETS or ALGORITHM to put a new monster in the guest seat clears its sample and waveform. The replacement sings the same recorded line. A saved shell keeps its previous version until it is explicitly saved again. [Compare both builds](../evidence/choir/2.8.1/guest-swap.mp4)
 
-**Behavior.** SAVE in the sampler assigns a copy of the current clip and returns to the choir. One seat per arrangement can use the guest. The seat keeps its recorded notes, so a sampled reply can follow the same melody and rests as the original singer. Choir notes play the guest forwards at a speed set by pitch. A higher pitch shortens its duration. A sustained gate cannot extend a finite clip. The sampler’s reverse and slice modes apply to its own keyboard. The guest still feeds the seat’s echo and the shared sea effects.
+**Behavior.** On a fresh sampler visit, the factory chirp is available at the keys. SAVE returns to the originating screen until PLAY explicitly auditions the starter or a capture or import completes. The footer then names the destination and SAVE assigns the clip. A recorded or imported take stays available on later visits in the same session. EDIT on a marked guest removes it from the working song and resets SAVE to RETURN for that visit. PLAY can opt the current clip back in. One seat per arrangement can use the guest. The seat keeps its recorded notes, so a sampled reply can follow the same melody and rests as the original singer. Choir notes play the guest forwards at a speed set by pitch. A higher pitch shortens its duration. A sustained gate cannot extend a finite clip. The sampler’s reverse and slice modes apply to its own keyboard. The guest still feeds the seat’s echo and the shared sea effects.
 
 **Acceptance.** Assign Crab’s captured click to bottom-left Bloop. Compare the reply against the captured waveform and audition all four seats individually. The other three voices should retain their sound. Save three songs with different clips, restart and recall each shell. Each guest should reproduce its own recording, including a two-second clip. A missing or damaged legacy recording leaves that seat silent. Reattach a clip with sampler SAVE, or use sampler EDIT on that guest’s seat to restore its synth voice. [Illustrated walkthrough](MANUAL.md#give-bloop-your-sound) · [Regression test](../scripts/test-ensemble.mjs)
 
@@ -96,4 +96,4 @@ With the solo recorder empty, PLAY starts the full quartet from the first step. 
 
 ## Verification and hardware scope
 
-The 2.8.1 package is `FM-1_85020801`. The guest-save and factory-performance checks exercise the actual packaged binary through the simulated panel and DAC. Physical 2.8.1 acceptance is pending. The preceding 2.7.2 boot screen, credits and installation were tested on a physical Puya FM-1. [Versioned measurements](../evidence/choir/2.8.1/results.json) · [Run the checks](../BUILDING.md)
+The 2.8.2 package is `FM-1_85020802`. The guest-save and factory-performance checks exercise the actual packaged binary through the simulated panel and DAC. Hardware confirmation of the 2.8.2 removal sequence is pending. The preceding 2.7.2 boot screen, credits and installation were tested on a physical Puya FM-1. [Versioned measurements](../evidence/choir/2.8.2/results.json) · [Run the checks](../BUILDING.md)

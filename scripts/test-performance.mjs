@@ -119,6 +119,10 @@ if (process.argv.includes('--before-title')) {
     const {checkGuestSwap}=await import('./test-songbook.mjs');
     checkGuestSwap({boot,chip,run,btn,enc,screen,shots,movieStart,movieEnd,out,hash:hash(file),flashPart,clock},
         process.argv.includes('--before-guest-swap'));
+} else if (process.argv.includes('--pluck') || process.argv.includes('--before-pluck')) {
+    const {checkPluck}=await import('./test-pluck.mjs');
+    checkPluck({boot,chip,run,btn,enc,shots,screen,out,hash:hash(file),flashPart,clock},
+               process.argv.includes('--before-pluck'));
 } else if (process.argv.includes('--songbook')) {
     const {checkSongbook}=await import('./test-songbook.mjs');
     checkSongbook({boot,chip,run,btn,enc,shots,out,movieStart,movieEnd,hash:hash(file),flashPart,clock});

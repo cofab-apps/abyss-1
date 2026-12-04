@@ -1,0 +1,278 @@
+{
+  "version": "2.8.2 beta",
+  "firmwareSha256": "119ae455684352ed00eaacfa26f289898143bb2c5e81f025603d6891b98ebbea",
+  "packageBytes": 677991,
+  "firmwareId": "FM-1_85020802",
+  "physical": "Player reported a persistent pluck. Physical confirmation of this candidate is pending.",
+  "regression": {
+    "previous": {
+      "hash": "4830ca8ab79ca760c45309e7986453d34d87b6916880ea762af0e693828d9931",
+      "flashPart": "p25q80",
+      "clock": 60,
+      "baseline": true,
+      "correlations": {
+        "attack125ms": {
+          "afterRemoval": 0.860449929697058,
+          "afterReboot": 0.860449929697058,
+          "sampled": 0.860449929697058
+        },
+        "held500ms": {
+          "afterRemoval": 0.8839419091209099,
+          "afterReboot": 0.8839419091209099,
+          "sampled": 0.8839419091209099
+        }
+      }
+    },
+    "candidate": [
+      {
+        "hash": "119ae455684352ed00eaacfa26f289898143bb2c5e81f025603d6891b98ebbea",
+        "flashPart": "p25q80",
+        "clock": 60,
+        "baseline": false,
+        "correlations": {
+          "attack125ms": {
+            "afterRemoval": 1,
+            "afterReboot": 1,
+            "sampled": 0.860449929697058
+          },
+          "held500ms": {
+            "afterRemoval": 1,
+            "afterReboot": 1,
+            "sampled": 0.8839419091209099
+          }
+        }
+      },
+      {
+        "hash": "119ae455684352ed00eaacfa26f289898143bb2c5e81f025603d6891b98ebbea",
+        "flashPart": "uc25hq80",
+        "clock": 100,
+        "baseline": false,
+        "correlations": {
+          "attack125ms": {
+            "afterRemoval": 1,
+            "afterReboot": 1,
+            "sampled": 0.860449929697058
+          },
+          "held500ms": {
+            "afterRemoval": 1,
+            "afterReboot": 1,
+            "sampled": 0.8839419091209099
+          }
+        }
+      }
+    ],
+    "method": "Seat an existing guest in a four-singer 2.8.1 song. Remove it on 2.8.2 using SEQ, EDIT and SAVE. Compare the left DAC channel of the held choir chord with a guest-free control, aligned on first audible sample. Save A and reboot. Also check a fresh sampler SAVE, intentional PLAY and SAVE, idle release and surviving previous song."
+  },
+  "virtualUsb": [
+    {
+      "flashPart": "p25q80",
+      "mhz": 60,
+      "enumerated": "Seamonster Choir",
+      "drumRms": [
+        0.024737300894959437,
+        0.09154603158772825,
+        0.05482324135136624,
+        0.021454695085652762,
+        0.0397641870924264
+      ],
+      "transferAcknowledgements": 232,
+      "samplesAccepted": 22050,
+      "guestPlaybackRms": 0.0443240971386119,
+      "usbCallRms": 0.052307376603314276,
+      "usbGapRms": 0.0,
+      "usbAnswerRms": 0.07658616938335329,
+      "afterStopRms": 0.0,
+      "importedGuestAfterRebootRms": 0.04970142527421389,
+      "importedGuestEndRms": 0.0
+    },
+    {
+      "flashPart": "uc25hq80",
+      "mhz": 100,
+      "enumerated": "Seamonster Choir",
+      "drumRms": [
+        0.024737997072411613,
+        0.09154736381968778,
+        0.05482310739108899,
+        0.02145486586191418,
+        0.039763985908790656
+      ],
+      "transferAcknowledgements": 232,
+      "samplesAccepted": 22050,
+      "guestPlaybackRms": 0.0443236874761674,
+      "usbCallRms": 0.052307376603314276,
+      "usbGapRms": 0.0,
+      "usbAnswerRms": 0.07658616938335329,
+      "afterStopRms": 0.0,
+      "importedGuestAfterRebootRms": 0.049968941392694935,
+      "importedGuestEndRms": 0.0
+    }
+  ],
+  "suites": [
+    {
+      "mhz": 60,
+      "suite": "pluck",
+      "passed": true
+    },
+    {
+      "mhz": 100,
+      "suite": "pluck",
+      "passed": true
+    },
+    {
+      "mhz": 60,
+      "suite": "guest-swap",
+      "passed": true
+    },
+    {
+      "mhz": 100,
+      "suite": "guest-swap",
+      "passed": true
+    },
+    {
+      "mhz": 60,
+      "suite": "intro",
+      "passed": true
+    },
+    {
+      "mhz": 100,
+      "suite": "intro",
+      "passed": true
+    },
+    {
+      "mhz": 60,
+      "suite": "songbook",
+      "passed": true
+    },
+    {
+      "mhz": 100,
+      "suite": "songbook",
+      "passed": true
+    },
+    {
+      "mhz": 60,
+      "suite": "ensemble",
+      "passed": true
+    },
+    {
+      "mhz": 100,
+      "suite": "ensemble",
+      "passed": true
+    },
+    {
+      "mhz": 60,
+      "suite": "choir",
+      "passed": true
+    },
+    {
+      "mhz": 100,
+      "suite": "choir",
+      "passed": true
+    },
+    {
+      "mhz": 60,
+      "suite": "guide",
+      "passed": true
+    },
+    {
+      "mhz": 100,
+      "suite": "guide",
+      "passed": true
+    },
+    {
+      "mhz": 60,
+      "suite": "sea",
+      "passed": true
+    },
+    {
+      "mhz": 100,
+      "suite": "sea",
+      "passed": true
+    },
+    {
+      "mhz": 60,
+      "suite": "sample",
+      "passed": true
+    },
+    {
+      "mhz": 100,
+      "suite": "sample",
+      "passed": true
+    },
+    {
+      "mhz": 60,
+      "suite": "sound",
+      "passed": true
+    },
+    {
+      "mhz": 100,
+      "suite": "sound",
+      "passed": true
+    },
+    {
+      "mhz": 60,
+      "suite": "voices",
+      "passed": true
+    },
+    {
+      "mhz": 100,
+      "suite": "voices",
+      "passed": true
+    },
+    {
+      "mhz": 60,
+      "suite": "dorian",
+      "passed": true
+    },
+    {
+      "mhz": 100,
+      "suite": "dorian",
+      "passed": true
+    },
+    {
+      "mhz": 60,
+      "suite": "first-song",
+      "passed": true
+    },
+    {
+      "mhz": 100,
+      "suite": "first-song",
+      "passed": true
+    },
+    {
+      "mhz": 60,
+      "suite": "finale",
+      "passed": true
+    },
+    {
+      "mhz": 100,
+      "suite": "finale",
+      "passed": true
+    },
+    {
+      "mhz": 60,
+      "suite": "rows",
+      "passed": true
+    },
+    {
+      "mhz": 100,
+      "suite": "rows",
+      "passed": true
+    },
+    {
+      "mhz": 60,
+      "suite": "monsters",
+      "passed": true
+    },
+    {
+      "mhz": 100,
+      "suite": "monsters",
+      "passed": true
+    }
+  ],
+  "browser": {
+    "localCatalogDefault": true,
+    "exactPackageChecked": true,
+    "nativeHydraPortrait": true,
+    "touchNoteAndRelease": true
+  }
+}

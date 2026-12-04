@@ -1,8 +1,8 @@
-# Seamonster Choir 2.8.1 User Manual
+# Seamonster Choir 2.8.2 User Manual
 
-**Illustrated guide to the 2.8.1 beta for the M-VAVE FM-1.** The five-second opening leads to Hydra’s large portrait. Tap **GLO**, then follow the lit white keys at your own pace. To bring a second monster into the music, tap **GLO** to leave the trail and try [Call & Answer](#trade-calls).
+**Illustrated guide to the 2.8.2 beta for the M-VAVE FM-1.** The five-second opening leads to Hydra’s large portrait. Tap **GLO**, then follow the lit white keys at your own pace. To bring a second monster into the music, tap **GLO** to leave the trail and try [Call & Answer](#trade-calls).
 
-[ABYSS-1 project page, player and firmware](../README.md) · [Button map and combinations](#button-map-and-combinations) · [2.8.1 feature definition](FEATURES.md) · [2.8.1 release notes](MONSTER-KEYS.md#quartet-opening-beta-281)
+[ABYSS-1 project page, player and firmware](../README.md) · [Button map and combinations](#button-map-and-combinations) · [2.8.2 feature definition](FEATURES.md) · [2.8.2 release notes](MONSTER-KEYS.md#sampler-save-fix-beta-282)
 
 **SELECT** is the rotary knob beside MASTER. **SEL** is a separate button on the right, labeled **SCL** on the simulator. **PLAY** means the physical **PLAY/STOP** button. In this guide, count **white keys** along the long bottom row of 16, starting at the left. The shorter raised keys above them are separate expressive keys.
 
@@ -21,7 +21,7 @@
 | Make a loop and arrange three songs | [Loop a phrase](#loop-a-phrase) · [Put three songs in shells](#put-three-songs-in-shells) |
 | Work out why a control did something unexpected | [Controls by screen](#controls-by-screen) · [Troubleshooting](#when-something-sounds-wrong) |
 
-The opening and one-button quartet pictures come from the packaged 2.8.1 firmware in the FM-1 simulator. The shelf and restored guest pictures come from 2.8.0. Earlier images illustrate controls that still work the same way. Physical testing of these additions is open.
+The sampler and credits pictures come from 2.8.2. The opening and one-button quartet pictures come from the packaged 2.8.1 firmware in the FM-1 simulator. The shelf and restored guest pictures come from 2.8.0. Earlier images illustrate controls that still work the same way. Physical testing of these additions is open.
 
 ## Opening and credits
 
@@ -42,7 +42,7 @@ When Hydra appears, Ningen and Bloop start the first phrase of *Midnight Roll Ca
 | Tap HOME | Return to the portrait you opened the credits from. |
 | Press a piano key | Return to that monster and play the note immediately. |
 
-![All three retrievable pages from the FM-1 display, showing creator, artwork and technology credits.](../evidence/choir/2.8.1/credits.png)
+![All three retrievable pages from the FM-1 display, showing creator, artwork and technology credits.](../evidence/choir/2.8.2/credits.png)
 
 Opening the credits keeps the current monster, its edits, and the saved songs. The page position lasts only while the credits are open. The next visit starts on the creator page. [Watch with the captured instrument sound](../evidence/choir/2.8.1/opening.mp4) · [Full credits, individual SCP authors and license notices](../LICENSING.md)
 
@@ -106,7 +106,7 @@ Press **ARP**, play your call and release the keys. Bloop answers in your rhythm
 
 Each saved shell remembers its own guest seat and the audio it sings. Reload the shell after a restart, play the seat or start its recorded line, and listen for the same clip at the same pitch. A song saved by 2.7.2 or earlier may have only the seat assignment. **GUEST MISSING** and a red marker mean the original audio is unavailable. Reattach the original clip in SEQ and save the song once to keep it. You can also use an uploaded sound. [Load a sound from a computer](#load-a-sound-from-a-computer)
 
-**A watery pluck follows the picture.** A small waveform just to the right of a seat marks a sampled singer. The sampler’s starter sound is a bubbling pluck. Turn **SELECT** to that seat, then turn **PRESETS** or **ALGORITHM** to choose a different creature. The waveform clears and the replacement sings the existing notes. To keep the same creature and remove its sample, press **SEQ**, tap **EDIT** at **EDIT REMOVE GUEST**, then press **SEQ** to return. These edits affect the working choir. Save to the same shell to keep the change after a restart. Loading an earlier saved copy restores its guest.
+**A watery pluck in one corner.** Look for the small waveform to the right of a singer’s portrait. Turn **SELECT** until the arrow is beside that same portrait. Press **SEQ**, then **EDIT** at **EDIT REMOVE GUEST**. At **SAVE: RETURN**, press **SAVE**. The waveform clears. Hold a white key to hear the same monster sing its original part. Release the key. To keep the change in shell A, press **SAVE** in the stopped choir. For B or C, hold **GLO**, select the original shell and press **SAVE** there. Opening an older saved arrangement can bring its guest back. [Hear the four-singer comparison](../evidence/choir/2.8.2/choir-comparison.wav)
 
 ![The same replacement portrait on 2.8.0 and 2.8.1. The waveform beside the upper-left seat disappears on 2.8.1.](../evidence/choir/2.8.1/guest-swap.png)
 
@@ -301,9 +301,9 @@ Press **SEQ** from a solo monster or the choir. Shell Sampler starts with a play
 2. Press **REC** again to finish, or let the two-second recording fill. The waveform shows the new clip. A silent or cancelled recording keeps the preceding clip.
 3. Press **ARP** to cycle through **Pitched Keys**, **Backwards** and **Four Slices**. In Four Slices the first four white keys play the four quarters of the clip. The pattern repeats across the keyboard. The four sea knobs colour sample playback.
 
-The sampler holds one mono clip in RAM at 11,025 samples per second. It plays one sample voice at a time. Switching out of the sampler keeps the clip for this session. Switching off reloads the starter chirp. **SAVE in the sampler assigns the clip and returns to the choir. SAVE in the stopped choir writes the assigned audio, arrangement and sea settings to shell A.** Keep original recordings on the computer.
+The sampler holds one mono clip in RAM at 11,025 samples per second. It plays one sample voice at a time. Switching out of the sampler keeps the clip for this session. Switching off reloads the starter chirp. When **SAVE: RETURN** appears, SAVE closes the sampler. A fresh visit with only the starter chirp, or pressing EDIT to remove a guest, gives you that return action. Press **PLAY** to audition the current clip if you want it in the choir. A completed recording or import is ready to assign immediately. At **SAVE >** followed by a monster’s name, SAVE gives that singer the clip. The next SAVE in the stopped choir writes shell A. Keep original recordings on the computer.
 
-![Shell Sampler showing a monster source in Pitched Keys and a USB Audio source in Four Slices. SAVE names the destination singer on both screens.](../evidence/choir/2.7.0/manual/sampler.png)
+![Left, the sampler offers SAVE RETURN. Right, the same sampler after audition shows SAVE and the destination singer.](../evidence/choir/2.8.2/sampler.png)
 
 ### Load a sound from a computer
 
@@ -347,4 +347,4 @@ A solo take holds up to 30 seconds or 512 changes of gesture, whichever comes fi
 | Shelf PLAY gives no song. | **NO NOTES: RECORD IN CHOIR** means the order has no recorded notes to play. Exit with GLO, tap REC in the choir, play a phrase, stop it and save it in a shell. A saved cast by itself is silent. |
 | The recording plays once, or stops sooner than expected. | The large portrait replays a solo take once. Use HOME and the four-seat recorder for a continuous 32-step loop. Shelf PLAY ends after the last playable entry in the order. |
 
-[ABYSS-1 project page](../README.md) · [2.8.1 feature definition](FEATURES.md) · [2.8.1 test results and hardware playtest](MONSTER-KEYS.md#quartet-opening-beta-281)
+[ABYSS-1 project page](../README.md) · [2.8.2 feature definition](FEATURES.md) · [2.8.2 test results and hardware playtest](MONSTER-KEYS.md#sampler-save-fix-beta-282)

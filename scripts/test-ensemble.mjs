@@ -69,7 +69,7 @@ export function checkEnsemble({boot,chip,run,enc,btn,shots,screen,out,movieStart
 
     // Compare the full pitched guest clip at two roots with per-seat echo
     // turned down. The four synth parts start independently in the next trial.
-    boot();btn(8);enc(5,-24);btn(11);btn(9);
+    boot();btn(8);enc(5,-24);btn(11);btn(12);btn(9);
     function clipDuration(k) {
         key(k,true);const pcm=run(240,true);key(k,false);run(180);
         const first=pcm.findIndex(v=>Math.abs(v)>.002);
@@ -91,7 +91,7 @@ export function checkEnsemble({boot,chip,run,enc,btn,shots,screen,out,movieStart
         }
         return levels;
     }
-    const before=isolatedLevels();enc(0,-1);btn(11);btn(9);hold(6);
+    const before=isolatedLevels();enc(0,-1);btn(11);btn(12);btn(9);hold(6);
     const after=isolatedLevels();
     for(const i of [0,1,3]) {
         assert.ok(before[i]>.002 && Math.abs(after[i]/before[i]-1)<.08,'other singers keep their voice levels');

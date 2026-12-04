@@ -5,6 +5,9 @@ static int16_t clips[2][CLIP_MAX] __attribute__((section(".pool")));
 static volatile int sample_mode, sample_usb, sample_style, sample_arm, sample_stop, sample_audition;
 static volatile int sample_bank, sample_len, sample_count, sample_pos=-1;
 static int sample_origin;
+/* A captured or imported clip stays available between visits. Auditioning
+ * the factory chirp opts it in for this visit only. */
+static volatile int sample_has_take, sample_assign;
 #include "sample-transfer.h"
 
 /* The render loop owns the live bank. A silent or aborted pass leaves the
@@ -13,6 +16,7 @@ static void finish_sample(void)
 {
     if(sample_count>=CLIP_MIN) {
         sample_len=sample_count; sample_bank^=1;
+        sample_has_take=sample_assign=1;
     }
     sample_arm=sample_count=0;
 }
@@ -117,7 +121,9 @@ static void sampler_input(uint32_t keys,uint32_t press,uint32_t now)
         sample_usb=!sample_usb; plat_usb_audio_route(sample_usb);
     }
     if(press&(1u<<B_ARP)) { sample_style=(sample_style+1)%3; sample_pos=-1; }
-    if(press&(1u<<B_PLAY)) ++sample_audition;
+    if(press&(1u<<B_PLAY)) {
+        ++sample_audition; sample_assign=1;
+    }
     if(press&(1u<<B_OCTDN)) register_shift=clamp(register_shift-1,-1,1);
     if(press&(1u<<B_OCTUP)) register_shift=clamp(register_shift+1,-1,1);
     int move=plat_enc(EN_SELECT)+plat_enc(EN_PRESET)+plat_enc(EN_ALGO);
